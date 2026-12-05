@@ -30,6 +30,7 @@ jobs:
         shell: bash
         env:
           REPORT_URL: https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json
+          DEPLOYED_REVISION_URL: https://perf.rustsbi.com/deployment.json
         run: |
           set -euo pipefail
           candidate="$RUNNER_TEMP/cnb-mbench.json"
@@ -57,8 +58,17 @@ jobs:
             echo '::warning::The CNB report is unavailable. Keeping the last snapshot.'
           fi
 
+          jq -n --arg revision "$(git rev-parse HEAD)" '{revision: $revision}' > dist/deployment.json
           if [[ "$GITHUB_EVENT_NAME" != schedule ]]; then
             deploy=true
+          elif [[ "$deploy" == false ]]; then
+            # Retry publication when the snapshot commit exists but deployment failed.
+            published="$RUNNER_TEMP/deployment.json"
+            if ! curl --fail --silent --show-error --location --max-time 15 \
+              -o "$published" "$DEPLOYED_REVISION_URL" \
+              || ! cmp -s "$published" dist/deployment.json; then
+              deploy=true
+            fi
           fi
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
