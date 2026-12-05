@@ -231,8 +231,10 @@ const sidebarToggle = byId('sidebar-toggle');
 sidebarToggle.addEventListener('click', () => {
   const collapsed = document.body.classList.toggle('sidebar-collapsed');
   byId('sidebar').hidden = collapsed;
+  const label = collapsed ? '显示侧栏' : '隐藏侧栏';
   sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
-  sidebarToggle.textContent = collapsed ? '显示侧栏' : '隐藏侧栏';
+  sidebarToggle.setAttribute('aria-label', label);
+  sidebarToggle.title = label;
 });
 sidebarToggle.hidden = false;
 

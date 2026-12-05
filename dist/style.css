@@ -93,6 +93,31 @@ button { cursor: pointer; }
   text-decoration: none;
 }
 .control-link:hover { background: var(--surface); }
+.sidebar-toggle { flex: none; justify-content: center; width: 36px; padding: 0; }
+.sidebar-icon { position: relative; width: 18px; height: 15px; border: 1.5px solid; border-radius: 4px; }
+.sidebar-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 4px;
+  border-left: 1.5px solid;
+}
+.sidebar-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 5px;
+  height: 5px;
+  border-left: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-50%) rotate(45deg);
+}
+.sidebar-toggle[aria-expanded="false"] .sidebar-icon::after { transform: translateY(-50%) rotate(225deg); }
+
+@media (min-width: 761px) {
+  .topbar { padding-inline-start: 8px; }
+}
+
 .dashboard { width: min(100%, 1160px); margin: 0 auto; padding: 43px clamp(20px, 4vw, 52px) 30px; }
 .page-heading h1 { margin: 0; font-size: clamp(2.1rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 720; }
 .page-heading p { margin: 10px 0 0; color: var(--muted); }
