@@ -101,7 +101,7 @@ button { cursor: pointer; }
 .totals div + div { border-left: 1px solid var(--line); }
 .totals dt, .revisions dt { font-size: .875rem; color: var(--muted); }
 .totals dd { margin: 2px 0 0; font-size: 1.85rem; font-weight: 690; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.revisions { grid-template-columns: 1fr 1fr minmax(0, 1.4fr); gap: 10px 22px; padding: 13px 20px; background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+.revisions { grid-template-columns: 1fr 1fr minmax(0, 1.4fr) 1fr; gap: 10px 18px; padding: 13px 20px; background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
 .revisions div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
 .revisions dd { margin: 0; font: .875rem var(--mono); overflow-wrap: anywhere; }
 
@@ -127,7 +127,7 @@ button { cursor: pointer; }
 .segmented button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px #0002; font-weight: 650; }
 .segmented button:not([aria-pressed="true"]):hover { background: #ffffff80; }
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-table { width: 100%; min-width: 540px; border-collapse: collapse; text-align: start; font-size: .9rem; }
+table { width: 100%; min-width: 780px; border-collapse: collapse; text-align: start; font-size: .9rem; }
 th, td { padding: 11px 14px; text-align: start; border-bottom: 1px solid var(--line); }
 th { background: var(--surface); font-weight: 650; white-space: nowrap; }
 th button { border: 0; padding: 1px 0; background: transparent; font-weight: inherit; }
@@ -135,9 +135,13 @@ th button:hover, th[aria-sort="ascending"] button, th[aria-sort="descending"] bu
 th button span { color: var(--muted); font-size: .8125rem; font-weight: 400; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover { background: #fafafb; }
-.number { text-align: end; font-variant-numeric: tabular-nums; }
+.number { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.comparison-unit { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+.delta { display: inline-block; margin-inline-start: 4px; color: var(--muted); font-size: .8125rem; }
+.delta-faster { color: #176641; }
+.delta-slower { color: #a32637; }
 td code { font: .875rem var(--mono); overflow-wrap: anywhere; }
-td:first-child { width: 46%; }
+td:first-child { width: 38%; min-width: 11rem; }
 .status-label { font-size: .875rem; white-space: nowrap; }
 .status-effective { color: #176641; }
 .status-skipped { color: var(--muted); }
@@ -157,6 +161,5 @@ footer p { margin: 0; }
   .totals div { padding: 12px 10px; }
   .totals dd { font-size: 1.55rem; }
   .revisions { padding: 11px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .revisions div:last-child { grid-column: 1 / -1; }
   .measurements { margin-top: 28px; }
 }

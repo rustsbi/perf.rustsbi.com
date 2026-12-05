@@ -53,6 +53,7 @@
             <div><dt>RustSBI</dt><dd><a id="rustsbi-commit"></a></dd></div>
             <div><dt>mbench</dt><dd><a id="mbench-commit"></a></dd></div>
             <div><dt>QEMU</dt><dd><a id="qemu-commit"></a></dd></div>
+            <div><dt>OpenSBI</dt><dd id="opensbi-version">—</dd></div>
           </dl>
         </section>
 
@@ -89,16 +90,19 @@
                   <th scope="col" class="number" id="p95-header">
                     <button type="button" data-sort="p95_x100">P95 <span id="p95-unit"></span></button>
                   </th>
+                  <th scope="col" class="number">OpenSBI 对比 <span class="comparison-unit">中位数 / P95</span></th>
+                  <th scope="col" class="number">前一日对比 <span class="comparison-unit">中位数 / P95</span></th>
                 </tr>
               </thead>
               <tbody id="benchmarks"></tbody>
             </table>
           </div>
           <p class="table-note" id="table-note" aria-live="polite"></p>
+          <p class="table-note" id="previous-note"></p>
         </section>
 
         <footer>
-          <p>数值按每次操作统计。QEMU 模拟环境的计数和耗时会受宿主机调度影响。</p>
+          <p>数值按每次操作统计。周期变化以 OpenSBI 中位数为基准。QEMU 模拟环境的计数和耗时会受宿主机调度影响。</p>
         </footer>
       </div>
     </main>
