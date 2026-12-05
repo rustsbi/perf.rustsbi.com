@@ -139,7 +139,7 @@ button { cursor: pointer; }
 .section-heading a { font-size: .875rem; }
 .filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; }
 .search { flex: 1 1 210px; min-width: 0; }
-.search input, .group-filter select {
+.search input, .filter-select select {
   width: 100%;
   min-height: 40px;
   padding: 7px 12px;
@@ -149,10 +149,12 @@ button { cursor: pointer; }
   color: var(--ink);
   font-size: .9rem;
 }
-.group-filter { display: none; flex: 1 1 130px; min-width: 0; position: relative; }
+.filter-select { min-width: 0; position: relative; }
+.group-filter { display: none; flex: 1 1 130px; }
+.change-filter { flex: 0 1 154px; }
 .sidebar-collapsed .group-filter { display: block; }
-.group-filter select { appearance: none; padding-right: 29px; }
-.group-filter::after { content: ""; position: absolute; right: 12px; top: 15px; width: 8px; height: 8px; pointer-events: none; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); }
+.filter-select select { appearance: none; padding-right: 29px; }
+.filter-select::after { content: ""; position: absolute; right: 12px; top: 15px; width: 8px; height: 8px; pointer-events: none; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); }
 .segmented { display: flex; flex: none; align-items: center; gap: 2px; padding: 3px; background: var(--selected); border-radius: 8px; }
 .segmented button { min-width: 62px; min-height: 34px; padding: 3px 10px; border: 0; border-radius: 6px; background: transparent; font-size: .875rem; }
 .segmented button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px #0002; font-weight: 650; }
@@ -193,6 +195,7 @@ footer p { margin: 0; }
   .sidebar, .sidebar-toggle { display: none; }
   .dashboard { padding-top: 32px; }
   .group-filter { display: block; }
+  .segmented button { min-width: 58px; }
   .totals div { padding: 12px 10px; }
   .totals dd { font-size: 1.55rem; }
   .revisions { padding: 11px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }

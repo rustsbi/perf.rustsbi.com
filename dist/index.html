@@ -73,9 +73,19 @@
               <span class="sr-only">查找基准项目</span>
               <input id="search" type="search" placeholder="查找基准项目" autocomplete="off">
             </label>
-            <label class="group-filter">
+            <label class="filter-select group-filter">
               <span class="sr-only">基准分类</span>
               <select id="group-select"></select>
+            </label>
+            <label class="filter-select change-filter">
+              <span class="sr-only">性能变化</span>
+              <select id="change-filter">
+                <option value="">全部性能变化</option>
+                <option value="opensbi-change:-1">较 OpenSBI 提升</option>
+                <option value="opensbi-change:1">较 OpenSBI 下降</option>
+                <option value="previous-change:-1">较前一日提升</option>
+                <option value="previous-change:1">较前一日下降</option>
+              </select>
             </label>
             <div id="metrics" class="segmented" role="group" aria-label="计量单位">
               <button type="button" data-metric="cycles" aria-pressed="true">周期</button>

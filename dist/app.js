@@ -90,12 +90,15 @@ function medianDelta(entry, baseline) {
   return current !== null && reference !== null && reference > 0 ? current / reference - 1 : null;
 }
 
+function roundedPercent(ratio) {
+  return ratio === null ? null : Math.round(ratio * 1000) / 10;
+}
+
 function medianChange(entry, baseline, label) {
-  const ratio = medianDelta(entry, baseline);
+  const delta = roundedPercent(medianDelta(entry, baseline));
   const line = element('div', undefined, 'relative-change');
   const change = element('span', '—', 'delta');
-  if (ratio !== null) {
-    const delta = Math.round(ratio * 1000) / 10;
+  if (delta !== null) {
     const sign = delta < 0 ? '−' : delta > 0 ? '+' : '';
     change.textContent = sign + number.format(Math.abs(delta)) + '%';
     if (delta < 0) change.classList.add('delta-faster');
@@ -105,10 +108,10 @@ function medianChange(entry, baseline, label) {
   return line;
 }
 
-function sortValue(entry) {
-  if (state.sort === 'opensbi-change') return medianDelta(entry, state.baseline.get(benchmarkKey(entry)));
-  if (state.sort === 'previous-change') return medianDelta(entry, state.previous.get(benchmarkKey(entry)));
-  return metricFor(entry, state.sort);
+function columnValue(entry, column) {
+  if (column === 'opensbi-change') return medianDelta(entry, state.baseline.get(benchmarkKey(entry)));
+  if (column === 'previous-change') return medianDelta(entry, state.previous.get(benchmarkKey(entry)));
+  return metricFor(entry, column);
 }
 
 function comparisonCell(reference) {
@@ -134,14 +137,17 @@ function showPreviousDay(report) {
 
 function renderRows() {
   const query = byId('search').value.trim().toLowerCase();
+  const [comparison, sign] = byId('change-filter').value.split(':');
+  const direction = Number(sign);
   const rows = state.report.benchmarks.filter(entry =>
     (!state.group || entry.group === state.group)
     && [entry.id, entry.group, entry.status, entry.note].some(value => value?.toLowerCase().includes(query))
+    && (!comparison || Math.sign(roundedPercent(columnValue(entry, comparison)) ?? 0) === direction)
   );
   if (state.sort) {
     rows.sort((first, second) => {
-      const a = sortValue(first);
-      const b = sortValue(second);
+      const a = columnValue(first, state.sort);
+      const b = columnValue(second, state.sort);
       if (a === null) return Number(b !== null);
       if (b === null) return -1;
       return state.descending ? b - a : a - b;
@@ -240,6 +246,7 @@ sidebarToggle.hidden = false;
 
 byId('search').addEventListener('input', renderRows);
 byId('group-select').addEventListener('change', event => selectGroup(event.target.value));
+byId('change-filter').addEventListener('change', renderRows);
 byId('metrics').addEventListener('click', event => {
   const metric = event.target.dataset.metric;
   if (!metric) return;
