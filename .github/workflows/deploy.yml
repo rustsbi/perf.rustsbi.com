@@ -1,0 +1,74 @@
+name: Publish performance site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '9,24,39,54 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: performance-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Refresh the CNB report
+        id: refresh
+        shell: bash
+        env:
+          REPORT_URL: https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/cnb-mbench.json"
+          deploy=false
+
+          if curl --fail --silent --show-error --location --retry 2 \
+            --connect-timeout 10 --max-time 35 -o "$candidate" "$REPORT_URL"; then
+            jq -e '
+              .schemaVersion == 1 and
+              (.finishedAt | type == "string") and
+              (.buildUrl | startswith("https://cnb.cool/rustsbi/rustsbi/-/build/logs/")) and
+              (.benchmarks | type == "array" and length > 0) and
+              .summary.total == (.benchmarks | length)
+            ' "$candidate" > /dev/null
+            if ! cmp -s "$candidate" dist/latest.json; then
+              cp "$candidate" dist/latest.json
+              git add -- dist/latest.json
+              git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'Update the CNB mbench snapshot'
+              git push origin HEAD:main
+              deploy=true
+            fi
+          else
+            echo '::warning::The CNB report is unavailable. Keeping the last snapshot.'
+          fi
+
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]]; then
+            deploy=true
+          fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
+      - name: Upload static site
+        if: steps.refresh.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        if: steps.refresh.outputs.deploy == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4

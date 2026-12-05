@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RustSBI 每日 mbench 性能测试结果，由 CNB 云原生构建发布。">
+  <title>RustSBI 性能测试</title>
+  <link rel="icon" href="./rustsbi-logo.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#dashboard">跳到测试结果</a>
+  <aside class="sidebar">
+    <a class="brand" href="./">
+      <img src="./rustsbi-logo.png" width="36" height="36" alt="">
+      <strong>RustSBI</strong>
+    </a>
+    <nav aria-label="基准分类" id="group-navigation" hidden>
+      <h2>基准分类</h2>
+      <div id="groups"></div>
+    </nav>
+    <nav class="sidebar-links" aria-label="相关链接">
+      <a href="https://github.com/rustsbi/rustsbi">RustSBI 源码</a>
+      <a href="https://github.com/rustsbi/mbench">mbench</a>
+      <a href="https://github.com/rustsbi/perf.rustsbi.com">本站源码</a>
+    </nav>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <span class="section-name">RustSBI 性能测试</span>
+      <a class="control-link" id="build-link" href="https://cnb.cool/rustsbi/rustsbi/-/build/logs">CNB 构建日志</a>
+    </header>
+
+    <main id="dashboard" class="dashboard" tabindex="-1">
+      <header class="page-heading">
+        <h1>SBI 性能</h1>
+        <p id="run-subtitle" aria-live="polite">正在读取 CNB 测试结果…</p>
+      </header>
+
+      <p id="load-error" class="notice" hidden></p>
+
+      <div id="results" hidden>
+        <section class="run-overview" aria-label="最新测试概况">
+          <dl class="totals">
+            <div><dt>基准项目</dt><dd id="total"></dd></div>
+            <div><dt>有效结果</dt><dd id="effective"></dd></div>
+            <div><dt>跳过</dt><dd id="skipped"></dd></div>
+            <div><dt>Hart 数</dt><dd id="harts"></dd></div>
+          </dl>
+          <dl class="revisions">
+            <div><dt>RustSBI</dt><dd><a id="rustsbi-commit"></a></dd></div>
+            <div><dt>mbench</dt><dd><a id="mbench-commit"></a></dd></div>
+            <div><dt>QEMU</dt><dd><a id="qemu-commit"></a></dd></div>
+          </dl>
+        </section>
+
+        <section class="measurements" aria-labelledby="measurements-heading">
+          <div class="section-heading">
+            <h2 id="measurements-heading">测试结果</h2>
+            <a href="https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json">原始 JSON</a>
+          </div>
+          <div class="filters">
+            <label class="search">
+              <span class="sr-only">查找基准项目</span>
+              <input id="search" type="search" placeholder="查找基准项目" autocomplete="off">
+            </label>
+            <label class="mobile-group">
+              <span class="sr-only">基准分类</span>
+              <select id="group-select"></select>
+            </label>
+            <div id="metrics" class="segmented" role="group" aria-label="计量单位">
+              <button type="button" data-metric="cycles" aria-pressed="true">周期</button>
+              <button type="button" data-metric="instret" aria-pressed="false">指令</button>
+              <button type="button" data-metric="ns" aria-pressed="false">纳秒</button>
+            </div>
+          </div>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-label="性能基准表格">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">基准项目</th>
+                  <th scope="col">状态</th>
+                  <th scope="col" class="number" id="median-header">
+                    <button type="button" data-sort="median_x100">中位数 <span id="median-unit"></span></button>
+                  </th>
+                  <th scope="col" class="number" id="p95-header">
+                    <button type="button" data-sort="p95_x100">P95 <span id="p95-unit"></span></button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="benchmarks"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="table-note" aria-live="polite"></p>
+        </section>
+
+        <footer>
+          <p>数值按每次操作统计。QEMU 模拟环境的计数和耗时会受宿主机调度影响。</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
