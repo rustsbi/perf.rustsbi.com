@@ -34,7 +34,7 @@ function element(tag, text, className) {
 
 function setCommit(id, repository, commit, label) {
   const link = byId(id);
-  link.textContent = label || commit.slice(0, 12);
+  link.textContent = label || commit.slice(0, 8);
   link.href = 'https://github.com/' + repository + '/commit/' + encodeURIComponent(commit);
   link.title = commit;
 }
@@ -178,6 +178,10 @@ function showReport(report) {
   state.report = report;
   state.baseline = new Map((report.openSbi?.benchmarks || []).map(entry => [benchmarkKey(entry), entry]));
   byId('opensbi-version').textContent = report.openSbi?.version?.replace(/^OpenSBI\s+/, '') || '—';
+  if (/^[0-9a-f]{40}$/.test(report.openSbi?.commit || '')) {
+    setCommit('opensbi-commit', 'riscv-software-src/opensbi', report.openSbi.commit);
+    byId('opensbi-commit').hidden = false;
+  }
   const format = report.qemuVersion.match(/\bversion\s+([\d.]+)/i);
   const qemuLabel = (format ? format[1] + ' · ' : '') + report.qemuCommit.slice(0, 8);
   byId('run-subtitle').textContent = timestamp.format(date) + ' 北京时间 · QEMU ' + report.machine
