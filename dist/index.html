@@ -11,7 +11,7 @@
 </head>
 <body>
   <a class="skip-link" href="#dashboard">跳到测试结果</a>
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <a class="brand" href="./">
       <img src="./rustsbi-logo.png" width="36" height="36" alt="">
       <strong>RustSBI</strong>
@@ -29,7 +29,11 @@
 
   <div class="workspace">
     <header class="topbar">
-      <span class="section-name">RustSBI 性能测试</span>
+      <div class="topbar-leading">
+        <button id="sidebar-toggle" class="control-link sidebar-toggle" type="button"
+          aria-controls="sidebar" aria-expanded="true" hidden>隐藏侧栏</button>
+        <span class="section-name">RustSBI 性能测试</span>
+      </div>
       <a class="control-link" id="build-link" href="https://cnb.cool/rustsbi/rustsbi/-/build/logs">CNB 构建日志</a>
     </header>
 
@@ -47,7 +51,7 @@
             <div><dt>基准项目</dt><dd id="total"></dd></div>
             <div><dt>有效结果</dt><dd id="effective"></dd></div>
             <div><dt>跳过</dt><dd id="skipped"></dd></div>
-            <div><dt>Hart 数</dt><dd id="harts"></dd></div>
+            <div><dt>QEMU hart 数</dt><dd id="harts"></dd></div>
           </dl>
           <dl class="revisions">
             <div><dt>RustSBI</dt><dd><a id="rustsbi-commit"></a></dd></div>
@@ -67,7 +71,7 @@
               <span class="sr-only">查找基准项目</span>
               <input id="search" type="search" placeholder="查找基准项目" autocomplete="off">
             </label>
-            <label class="mobile-group">
+            <label class="group-filter">
               <span class="sr-only">基准分类</span>
               <select id="group-select"></select>
             </label>
@@ -78,31 +82,41 @@
             </div>
           </div>
 
-          <div class="table-scroll" tabindex="0" role="region" aria-label="性能基准表格">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="性能基准表格" aria-describedby="hart-note">
             <table>
               <thead>
                 <tr>
                   <th scope="col">基准项目</th>
+                  <th scope="col" class="number">并行 hart</th>
                   <th scope="col">状态</th>
-                  <th scope="col" class="number" id="median-header">
+                  <th scope="col" class="number">
                     <button type="button" data-sort="median_x100">中位数 <span id="median-unit"></span></button>
                   </th>
-                  <th scope="col" class="number" id="p95-header">
+                  <th scope="col" class="number">
                     <button type="button" data-sort="p95_x100">P95 <span id="p95-unit"></span></button>
                   </th>
-                  <th scope="col" class="number">OpenSBI 对比 <span class="comparison-unit">中位数 / P95</span></th>
-                  <th scope="col" class="number">前一日对比 <span class="comparison-unit">中位数 / P95</span></th>
+                  <th scope="col" class="number">
+                    OpenSBI 对比 <span class="comparison-unit">中位数 / P95</span>
+                    <button class="comparison-sort" type="button" data-sort="opensbi-change"
+                      aria-label="按 OpenSBI 对比百分比排序">按百分比排序</button>
+                  </th>
+                  <th scope="col" class="number">
+                    前一日对比 <span class="comparison-unit">中位数 / P95</span>
+                    <button class="comparison-sort" type="button" data-sort="previous-change"
+                      aria-label="按前一日对比百分比排序">按百分比排序</button>
+                  </th>
                 </tr>
               </thead>
               <tbody id="benchmarks"></tbody>
             </table>
           </div>
           <p class="table-note" id="table-note" aria-live="polite"></p>
+          <p class="table-note" id="hart-note">并行 hart 数表示同时发起操作的 hart 数。「跨核」表示操作涉及其他 hart。</p>
           <p class="table-note" id="previous-note"></p>
         </section>
 
         <footer>
-          <p>数值按每次操作统计。周期变化以 OpenSBI 中位数为基准。QEMU 模拟环境的计数和耗时会受宿主机调度影响。</p>
+          <p>数值按每次操作统计。百分比以对应基线的中位数计算。QEMU 模拟环境的计数和耗时会受宿主机调度影响。</p>
         </footer>
       </div>
     </main>

@@ -10,6 +10,13 @@ const groupNames = {
   baseline: '基线', base: 'BASE', time: 'TIME', spi: 'IPI', rfnc: 'RFENCE',
   hsm: 'HSM', scale: '多核扩展', pmu: 'PMU', trap: 'Trap',
 };
+const crossHartCases = new Set([
+  'spi/send_ipi.one', 'spi/send_ipi.all', 'spi/pingpong',
+  'rfnc/fence_i.all', 'rfnc/sfence_vma.page.all', 'rfnc/sfence_vma.range.all',
+  'rfnc/sfence_vma.all', 'rfnc/sfence_vma_asid.page.all', 'rfnc/sfence_vma_asid.all',
+  'rfnc/hfence_gvma', 'rfnc/hfence_gvma_vmid', 'rfnc/hfence_vvma', 'rfnc/hfence_vvma_asid',
+  'hsm/start_stop', 'hsm/suspend.retentive', 'hsm/suspend.non_retentive',
+]);
 const statuses = { PASS: '通过', HW_NATIVE: '硬件原生', DELEGATED_TO_S: 'S 态执行' };
 const skipReasons = {
   extension_unsupported: '固件未提供此扩展',
@@ -17,7 +24,7 @@ const skipReasons = {
   no_usable_resource: '缺少可用测试资源',
 };
 const state = {
-  report: null, baseline: new Map(), previous: new Map(), previousComparable: false,
+  report: null, baseline: new Map(), previous: new Map(),
   group: '', metric: 'cycles', sort: null, descending: false,
 };
 
@@ -77,26 +84,38 @@ function measure(entry, key) {
   return value === null ? '—' : number.format(value / 100);
 }
 
-function cycleDelta(entry, baseline, referenceLabel) {
-  if (state.metric !== 'cycles') return null;
+function medianDelta(entry, baseline) {
   const current = metricFor(entry, 'median_x100');
   const reference = metricFor(baseline, 'median_x100');
-  if (current === null || reference === null || reference <= 0) return null;
-  const delta = Math.round((current / reference - 1) * 1000) / 10;
-  const sign = delta < 0 ? '−' : delta > 0 ? '+' : '';
-  const tone = delta < 0 ? ' delta-faster' : delta > 0 ? ' delta-slower' : '';
-  const change = element('span', '(' + sign + number.format(Math.abs(delta)) + '%)', 'delta' + tone);
-  change.title = '相对' + referenceLabel + '的中位数周期变化';
-  return change;
+  return current !== null && reference !== null && reference > 0 ? current / reference - 1 : null;
 }
 
-function comparisonCell(reference, change) {
+function medianChange(entry, baseline, label) {
+  const ratio = medianDelta(entry, baseline);
+  const line = element('div', undefined, 'relative-change');
+  const change = element('span', '—', 'delta');
+  if (ratio !== null) {
+    const delta = Math.round(ratio * 1000) / 10;
+    const sign = delta < 0 ? '−' : delta > 0 ? '+' : '';
+    change.textContent = sign + number.format(Math.abs(delta)) + '%';
+    if (delta < 0) change.classList.add('delta-faster');
+    if (delta > 0) change.classList.add('delta-slower');
+  }
+  line.append(element('span', label), change);
+  return line;
+}
+
+function sortValue(entry) {
+  if (state.sort === 'opensbi-change') return medianDelta(entry, state.baseline.get(benchmarkKey(entry)));
+  if (state.sort === 'previous-change') return medianDelta(entry, state.previous.get(benchmarkKey(entry)));
+  return metricFor(entry, state.sort);
+}
+
+function comparisonCell(reference) {
   const text = metricFor(reference, 'median_x100') === null
     ? '—'
     : measure(reference, 'median_x100') + ' / ' + measure(reference, 'p95_x100');
-  const cell = element('td', text, 'number');
-  if (change) cell.append(change);
-  return cell;
+  return element('td', text, 'number');
 }
 
 function showPreviousDay(report) {
@@ -108,9 +127,9 @@ function showPreviousDay(report) {
   }
   const fields = ['qemuCommit', 'qemuVersion', 'mbenchCommit', 'machine', 'bootMode', 'hartCount', 'profile'];
   state.previous = new Map(previous.benchmarks.map(entry => [benchmarkKey(entry), entry]));
-  state.previousComparable = fields.every(field => previous[field] === report[field]);
+  const sameConfiguration = fields.every(field => previous[field] === report[field]);
   note.textContent = '前一日基准：' + previous.runDate + '（北京时间）'
-    + (state.previousComparable ? '。' : '。测试配置有变化，仅显示原始测量值。');
+    + (sameConfiguration ? '。' : '。两日测试配置不同，变化幅度包含环境差异。');
 }
 
 function renderRows() {
@@ -121,16 +140,18 @@ function renderRows() {
   );
   if (state.sort) {
     rows.sort((first, second) => {
-      const a = metricFor(first, state.sort);
-      const b = metricFor(second, state.sort);
+      const a = sortValue(first);
+      const b = sortValue(second);
       if (a === null) return Number(b !== null);
       if (b === null) return -1;
       return state.descending ? b - a : a - b;
     });
   }
-  for (const [id, key] of [['median-header', 'median_x100'], ['p95-header', 'p95_x100']]) {
-    const heading = byId(id);
-    if (state.sort === key) heading.setAttribute('aria-sort', state.descending ? 'descending' : 'ascending');
+  for (const button of document.querySelectorAll('[data-sort]')) {
+    const heading = button.closest('th');
+    if (state.sort === button.dataset.sort) {
+      heading.setAttribute('aria-sort', state.descending ? 'descending' : 'ascending');
+    }
     else heading.removeAttribute('aria-sort');
   }
   byId('median-unit').textContent = metricNames[state.metric];
@@ -141,8 +162,12 @@ function renderRows() {
   for (const entry of rows) {
     const row = element('tr');
     const name = element('td');
+    const parallel = element('td', entry.parallel ?? '—', 'number');
     const status = element('td');
     name.append(element('code', entry.id));
+    if (crossHartCases.has(entry.id) || (entry.id === 'scale/sfence_vma' && entry.parallel > 1)) {
+      parallel.append(element('span', '跨核', 'row-note'));
+    }
     const kind = statuses[entry.status];
     status.append(element('span', kind || (entry.status.startsWith('SKIP') ? '跳过' : entry.status),
       'status-label ' + (kind ? 'status-effective' : 'status-skipped')));
@@ -153,17 +178,15 @@ function renderRows() {
     const baseline = state.baseline.get(key);
     const previous = state.previous.get(key);
     const median = element('td', measure(entry, 'median_x100'), 'number');
-    const baselineDelta = cycleDelta(entry, baseline, ' OpenSBI ');
-    if (baselineDelta) median.append(baselineDelta);
-    const previousDelta = state.previousComparable ? cycleDelta(entry, previous, '前一日') : null;
-    row.append(name, status, median, element('td', measure(entry, 'p95_x100'), 'number'),
-      comparisonCell(baseline), comparisonCell(previous, previousDelta));
+    median.append(medianChange(entry, baseline, '对 OpenSBI'), medianChange(entry, previous, '对前一日'));
+    row.append(name, parallel, status, median, element('td', measure(entry, 'p95_x100'), 'number'),
+      comparisonCell(baseline), comparisonCell(previous));
     tbody.append(row);
   }
   if (!rows.length) {
     const row = element('tr');
     const empty = element('td', '未找到匹配的基准项目。');
-    empty.colSpan = 6;
+    empty.colSpan = 7;
     row.append(empty);
     tbody.append(row);
   }
@@ -203,6 +226,15 @@ function showReport(report) {
   byId('group-navigation').hidden = false;
   byId('results').hidden = false;
 }
+
+const sidebarToggle = byId('sidebar-toggle');
+sidebarToggle.addEventListener('click', () => {
+  const collapsed = document.body.classList.toggle('sidebar-collapsed');
+  byId('sidebar').hidden = collapsed;
+  sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+  sidebarToggle.textContent = collapsed ? '显示侧栏' : '隐藏侧栏';
+});
+sidebarToggle.hidden = false;
 
 byId('search').addEventListener('input', renderRows);
 byId('group-select').addEventListener('change', event => selectGroup(event.target.value));
