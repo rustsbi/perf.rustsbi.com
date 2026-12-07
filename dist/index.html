@@ -7,7 +7,7 @@
   <title>RustSBI 性能测试</title>
   <link rel="icon" href="./rustsbi-logo.png">
   <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <script src="./app.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#dashboard">跳到测试结果</a>
@@ -61,6 +61,51 @@
             <div><dt>QEMU</dt><dd><a id="qemu-commit"></a></dd></div>
             <div><dt>OpenSBI</dt><dd><span id="opensbi-version">—</span> <a id="opensbi-commit" hidden></a></dd></div>
           </dl>
+        </section>
+
+        <section class="chart-overview" aria-labelledby="chart-heading">
+          <div class="section-heading">
+            <h2 id="chart-heading">性能对比</h2>
+            <div id="chart-metrics" class="segmented" role="group" aria-label="图表计量单位">
+              <button type="button" data-metric="cycles" aria-pressed="true" aria-label="图表单位：周期">周期</button>
+              <button type="button" data-metric="instret" aria-pressed="false" aria-label="图表单位：指令">指令</button>
+              <button type="button" data-metric="ns" aria-pressed="false" aria-label="图表单位：纳秒">纳秒</button>
+            </div>
+          </div>
+          <div class="comparison-figures">
+            <figure class="bench-figure" aria-labelledby="bar-heading" aria-describedby="bar-note">
+              <div class="figure-heading">
+                <h3 id="bar-heading">同项基准对比</h3>
+                <label class="filter-select figure-select">
+                  <span class="sr-only">对比图范围</span>
+                  <select id="bar-scope"></select>
+                </label>
+              </div>
+              <div id="comparison-bars" class="comparison-bars" role="region" aria-label="分组条形图"></div>
+              <figcaption id="bar-note" class="figure-note">中位数越低越好。每组柱长按该组最大值缩放。选择柱条可定位到结果表。</figcaption>
+            </figure>
+            <figure class="bench-figure history-figure" aria-labelledby="history-heading" aria-describedby="history-note">
+              <div class="figure-heading"><h3 id="history-heading">每日趋势</h3></div>
+              <label class="filter-select history-select">
+                <span class="sr-only">趋势图基准</span>
+                <select id="history-benchmark"></select>
+              </label>
+              <div class="history-legend" aria-label="图例">
+                <span class="series-current">RustSBI</span><span class="series-opensbi">OpenSBI</span>
+              </div>
+              <p id="history-unit" class="history-unit"></p>
+              <div id="history-chart" class="history-chart" hidden>
+                <div id="trend-plot" class="trend-plot">
+                  <div id="trend-ticks" class="trend-ticks" aria-hidden="true"></div>
+                  <canvas id="trend-lines" aria-hidden="true"></canvas>
+                  <div id="trend-points" class="trend-points"></div>
+                  <div id="trend-dates" class="trend-dates" aria-hidden="true"></div>
+                </div>
+              </div>
+              <p id="history-empty" class="figure-note" hidden></p>
+              <figcaption id="history-note" class="figure-note"></figcaption>
+            </figure>
+          </div>
         </section>
 
         <section class="measurements" aria-labelledby="measurements-heading">
@@ -133,5 +178,6 @@
       </div>
     </main>
   </div>
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 </body>
 </html>

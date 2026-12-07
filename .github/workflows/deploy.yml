@@ -72,6 +72,18 @@ jobs:
           fi
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
+      - name: Build the chart history
+        if: steps.refresh.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/cnb-perf-history"
+          if ! git clone --quiet --depth 1 --single-branch --branch perf-results \
+            https://cnb.cool/rustsbi/rustsbi.git "$archive"; then
+            echo '::warning::CNB history unavailable. Using the latest report and its embedded comparison.'
+          fi
+          python3 .github/scripts/build-history.py dist/latest.json "$archive/reports" dist/history.json
+
       - name: Upload static site
         if: steps.refresh.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v4

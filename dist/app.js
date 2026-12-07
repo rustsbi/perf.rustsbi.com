@@ -1,11 +1,13 @@
-'use strict';
+import { createOverview } from './charts.js';
+import {
+  benchmarkKey, formatMeasurement, formatPercent, measurement, medianDelta, metricNames,
+  roundedPercent, sameConfiguration,
+} from './metrics.js';
 
 const byId = id => document.getElementById(id);
-const number = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
 const timestamp = new Intl.DateTimeFormat('zh-CN', {
   timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short',
 });
-const metricNames = { cycles: '周期', instret: '指令', ns: 'ns' };
 const groupNames = {
   baseline: '基线', base: 'BASE', time: 'TIME', spi: 'IPI', rfnc: 'RFENCE',
   hsm: 'HSM', scale: '多核扩展', pmu: 'PMU', trap: 'Trap',
@@ -27,9 +29,10 @@ const state = {
   report: null, baseline: new Map(), previous: new Map(),
   group: '', metric: 'cycles', sort: null, descending: false,
 };
+let renderOverview;
 
-function benchmarkKey(entry) {
-  return JSON.stringify([entry.id, entry.unit, entry.parallel]);
+function groupLabel(group) {
+  return group ? groupNames[group] || group.toUpperCase() : '全部基准';
 }
 
 function element(tag, text, className) {
@@ -61,7 +64,7 @@ function createGroups(benchmarks) {
   const buttons = byId('groups');
   const select = byId('group-select');
   for (const [group, count] of counts) {
-    const name = group ? groupNames[group] || group.toUpperCase() : '全部基准';
+    const name = groupLabel(group);
     const button = element('button');
     button.type = 'button';
     button.dataset.group = group;
@@ -75,42 +78,26 @@ function createGroups(benchmarks) {
 }
 
 function metricFor(entry, key) {
-  const measurement = entry?.metrics?.[state.metric]?.[key];
-  return Number.isFinite(measurement) ? measurement : null;
+  return measurement(entry, state.metric, key);
 }
 
 function measure(entry, key) {
-  const value = metricFor(entry, key);
-  return value === null ? '—' : number.format(value / 100);
-}
-
-function medianDelta(entry, baseline) {
-  const current = metricFor(entry, 'median_x100');
-  const reference = metricFor(baseline, 'median_x100');
-  return current !== null && reference !== null && reference > 0 ? current / reference - 1 : null;
-}
-
-function roundedPercent(ratio) {
-  return ratio === null ? null : Math.round(ratio * 1000) / 10;
+  return formatMeasurement(metricFor(entry, key));
 }
 
 function medianChange(entry, baseline, label) {
-  const delta = roundedPercent(medianDelta(entry, baseline));
+  const delta = roundedPercent(medianDelta(entry, baseline, state.metric));
   const line = element('div', undefined, 'relative-change');
-  const change = element('span', '—', 'delta');
-  if (delta !== null) {
-    const sign = delta < 0 ? '−' : delta > 0 ? '+' : '';
-    change.textContent = sign + number.format(Math.abs(delta)) + '%';
-    if (delta < 0) change.classList.add('delta-faster');
-    if (delta > 0) change.classList.add('delta-slower');
-  }
+  const change = element('span', formatPercent(delta), 'delta');
+  if (delta < 0) change.classList.add('delta-faster');
+  if (delta > 0) change.classList.add('delta-slower');
   line.append(element('span', label), change);
   return line;
 }
 
 function columnValue(entry, column) {
-  if (column === 'opensbi-change') return medianDelta(entry, state.baseline.get(benchmarkKey(entry)));
-  if (column === 'previous-change') return medianDelta(entry, state.previous.get(benchmarkKey(entry)));
+  if (column === 'opensbi-change') return medianDelta(entry, state.baseline.get(benchmarkKey(entry)), state.metric);
+  if (column === 'previous-change') return medianDelta(entry, state.previous.get(benchmarkKey(entry)), state.metric);
   return metricFor(entry, column);
 }
 
@@ -128,11 +115,29 @@ function showPreviousDay(report) {
     note.textContent = '前一日暂无成功的基准记录。';
     return;
   }
-  const fields = ['qemuCommit', 'qemuVersion', 'mbenchCommit', 'machine', 'bootMode', 'hartCount', 'profile'];
   state.previous = new Map(previous.benchmarks.map(entry => [benchmarkKey(entry), entry]));
-  const sameConfiguration = fields.every(field => previous[field] === report[field]);
   note.textContent = '前一日基准：' + previous.runDate + '（北京时间）'
-    + (sameConfiguration ? '。' : '。两日测试配置不同，变化幅度包含环境差异。');
+    + (sameConfiguration(previous, report) ? '。' : '。两日测试配置不同，变化幅度包含环境差异。');
+}
+
+function benchmarkRowId(entry) {
+  return 'benchmark-' + encodeURIComponent(benchmarkKey(entry));
+}
+
+function jumpToBenchmark(entry) {
+  const target = benchmarkRowId(entry);
+  if (!byId(target)) {
+    byId('search').value = '';
+    byId('change-filter').value = '';
+    selectGroup(entry.group);
+  }
+  const row = byId(target);
+  if (!row) return;
+  document.querySelector('.benchmark-selected')?.classList.remove('benchmark-selected');
+  row.classList.add('benchmark-selected');
+  row.tabIndex = -1;
+  row.focus({ preventScroll: true });
+  row.scrollIntoView({ block: 'center', inline: 'nearest' });
 }
 
 function renderRows() {
@@ -167,6 +172,7 @@ function renderRows() {
   tbody.replaceChildren();
   for (const entry of rows) {
     const row = element('tr');
+    row.id = benchmarkRowId(entry);
     const name = element('td');
     const parallel = element('td', entry.parallel ?? '—', 'number');
     const status = element('td');
@@ -231,6 +237,8 @@ function showReport(report) {
   selectGroup('');
   byId('group-navigation').hidden = false;
   byId('results').hidden = false;
+  renderOverview = createOverview(report, state.baseline, state.previous, groupLabel, jumpToBenchmark);
+  renderOverview(state.metric);
 }
 
 const sidebarToggle = byId('sidebar-toggle');
@@ -247,15 +255,17 @@ sidebarToggle.hidden = false;
 byId('search').addEventListener('input', renderRows);
 byId('group-select').addEventListener('change', event => selectGroup(event.target.value));
 byId('change-filter').addEventListener('change', renderRows);
-byId('metrics').addEventListener('click', event => {
-  const metric = event.target.dataset.metric;
-  if (!metric) return;
-  state.metric = metric;
-  for (const button of byId('metrics').children) {
-    button.setAttribute('aria-pressed', String(button.dataset.metric === metric));
-  }
-  renderRows();
-});
+const metricButtons = document.querySelectorAll('[data-metric]');
+for (const button of metricButtons) {
+  button.addEventListener('click', () => {
+    state.metric = button.dataset.metric;
+    for (const option of metricButtons) {
+      option.setAttribute('aria-pressed', String(option.dataset.metric === state.metric));
+    }
+    renderRows();
+    renderOverview(state.metric);
+  });
+}
 for (const button of document.querySelectorAll('[data-sort]')) {
   button.addEventListener('click', () => {
     state.descending = state.sort === button.dataset.sort && !state.descending;
