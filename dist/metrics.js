@@ -21,6 +21,12 @@ export function medianDelta(entry, baseline, metric) {
   return current !== null && reference !== null && reference > 0 ? current / reference - 1 : null;
 }
 
+export function comparisonDelta(entry, reference, metric, paired) {
+  if (!paired) return medianDelta(entry, reference, metric);
+  const value = entry?.pairedMetrics?.[metric]?.medianDelta;
+  return Number.isFinite(value) ? value : null;
+}
+
 export function roundedPercent(ratio) {
   return ratio === null ? null : Math.round(ratio * 1000) / 10;
 }
@@ -36,5 +42,6 @@ export const configurationFields = [
 ];
 
 export function sameConfiguration(first, second) {
-  return configurationFields.every(field => first[field] === second[field]);
+  return configurationFields.every(field => first[field] === second[field])
+    && (first.sampling?.boots ?? 1) === (second.sampling?.boots ?? 1);
 }

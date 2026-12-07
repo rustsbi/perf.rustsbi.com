@@ -128,8 +128,8 @@
                 <option value="">全部性能变化</option>
                 <option value="opensbi-change:-1">较 OpenSBI 提升</option>
                 <option value="opensbi-change:1">较 OpenSBI 下降</option>
-                <option value="previous-change:-1">较前一日提升</option>
-                <option value="previous-change:1">较前一日下降</option>
+                <option id="comparison-faster" value="previous-change:-1">较前一日提升</option>
+                <option id="comparison-slower" value="previous-change:1">较前一日下降</option>
               </select>
             </label>
             <div id="metrics" class="segmented" role="group" aria-label="计量单位">
@@ -158,7 +158,7 @@
                       aria-label="按 OpenSBI 对比百分比排序">按百分比排序</button>
                   </th>
                   <th scope="col" class="number">
-                    前一日对比 <span class="comparison-unit">中位数 / P95</span>
+                    <span id="comparison-caption">前一日对比</span> <span class="comparison-unit">中位数 / P95</span>
                     <button class="comparison-sort" type="button" data-sort="previous-change"
                       aria-label="按前一日对比百分比排序">按百分比排序</button>
                   </th>
@@ -170,6 +170,7 @@
           <p class="table-note" id="table-note" aria-live="polite"></p>
           <p class="table-note" id="hart-note">并行 hart 数表示同时发起操作的 hart 数。「跨核」表示操作涉及其他 hart。</p>
           <p class="table-note" id="previous-note"></p>
+          <p class="table-note" id="paired-note" hidden></p>
         </section>
 
         <footer>

@@ -1,6 +1,6 @@
 import { createOverview } from './charts.js';
 import {
-  benchmarkKey, formatMeasurement, formatPercent, measurement, medianDelta, metricNames,
+  benchmarkKey, comparisonDelta, formatMeasurement, formatPercent, measurement, medianDelta, metricNames,
   roundedPercent, sameConfiguration,
 } from './metrics.js';
 
@@ -26,7 +26,7 @@ const skipReasons = {
   no_usable_resource: '缺少可用测试资源',
 };
 const state = {
-  report: null, baseline: new Map(), previous: new Map(),
+  report: null, baseline: new Map(), previous: new Map(), comparison: new Map(),
   group: '', metric: 'cycles', sort: null, descending: false,
 };
 let renderOverview;
@@ -85,19 +85,27 @@ function measure(entry, key) {
   return formatMeasurement(metricFor(entry, key));
 }
 
-function medianChange(entry, baseline, label) {
-  const delta = roundedPercent(medianDelta(entry, baseline, state.metric));
+function medianChange(ratio, label, spread) {
+  const delta = roundedPercent(ratio);
   const line = element('div', undefined, 'relative-change');
   const change = element('span', formatPercent(delta), 'delta');
   if (delta < 0) change.classList.add('delta-faster');
   if (delta > 0) change.classList.add('delta-slower');
+  if (spread && Number.isFinite(spread.q1Delta) && Number.isFinite(spread.q3Delta)) {
+    const q1 = formatPercent(roundedPercent(spread.q1Delta));
+    const q3 = formatPercent(roundedPercent(spread.q3Delta));
+    line.title = '配对变化的四分位范围 ' + q1 + ' 至 ' + q3;
+  }
   line.append(element('span', label), change);
   return line;
 }
 
 function columnValue(entry, column) {
   if (column === 'opensbi-change') return medianDelta(entry, state.baseline.get(benchmarkKey(entry)), state.metric);
-  if (column === 'previous-change') return medianDelta(entry, state.previous.get(benchmarkKey(entry)), state.metric);
+  if (column === 'previous-change') {
+    return comparisonDelta(entry, state.comparison.get(benchmarkKey(entry)), state.metric,
+      Boolean(state.report.comparisonBaseline));
+  }
   return metricFor(entry, column);
 }
 
@@ -118,6 +126,26 @@ function showPreviousDay(report) {
   state.previous = new Map(previous.benchmarks.map(entry => [benchmarkKey(entry), entry]));
   note.textContent = '前一日基准：' + previous.runDate + '（北京时间）'
     + (sameConfiguration(previous, report) ? '。' : '。两日测试配置不同，变化幅度包含环境差异。');
+}
+
+function configureComparison(report) {
+  const baseline = report.comparisonBaseline;
+  state.comparison = baseline
+    ? new Map(baseline.benchmarks.map(entry => [benchmarkKey(entry), entry]))
+    : state.previous;
+  if (!baseline) return;
+  byId('comparison-caption').textContent = '同次基准对比';
+  const sort = document.querySelector('[data-sort="previous-change"]');
+  sort.setAttribute('aria-label', '按同次基准配对百分比排序');
+  byId('comparison-faster').textContent = '较同次基准提升';
+  byId('comparison-slower').textContent = '较同次基准下降';
+  const repeat = report.sampling.boots;
+  const note = byId('paired-note');
+  note.hidden = false;
+  note.textContent =
+    '基准提交 ' + baseline.rustsbiCommit.slice(0, 8)
+    + '，每版启动 ' + repeat + ' 次。变化百分比取配对比值的中位数，'
+    + '表中的中位数与 P95 均为每轮对应指标的中位数。';
 }
 
 function benchmarkRowId(entry) {
@@ -188,11 +216,17 @@ function renderRows() {
     if (note) name.append(element('span', note, 'row-note'));
     const key = benchmarkKey(entry);
     const baseline = state.baseline.get(key);
-    const previous = state.previous.get(key);
+    const reference = state.comparison.get(key);
+    const paired = Boolean(state.report.comparisonBaseline);
     const median = element('td', measure(entry, 'median_x100'), 'number');
-    median.append(medianChange(entry, baseline, '对 OpenSBI'), medianChange(entry, previous, '对前一日'));
+    median.append(
+      medianChange(medianDelta(entry, baseline, state.metric), '对 OpenSBI'),
+      medianChange(comparisonDelta(entry, reference, state.metric, paired),
+        paired ? '对同次基准' : '对前一日',
+        paired ? entry.pairedMetrics?.[state.metric] : null),
+    );
     row.append(name, parallel, status, median, element('td', measure(entry, 'p95_x100'), 'number'),
-      comparisonCell(baseline), comparisonCell(previous));
+      comparisonCell(baseline), comparisonCell(reference));
     tbody.append(row);
   }
   if (!rows.length) {
@@ -233,6 +267,7 @@ function showReport(report) {
     byId('build-link').href = build.href;
   }
   showPreviousDay(report);
+  configureComparison(report);
   createGroups(report.benchmarks);
   selectGroup('');
   byId('group-navigation').hidden = false;

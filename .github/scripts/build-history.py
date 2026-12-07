@@ -14,16 +14,22 @@ def valid_snapshot(report, expected_day):
 
 
 def project_benchmarks(entries):
-    return [
-        {key: entry[key] for key in ("id", "unit", "parallel", "metrics") if key in entry}
-        for entry in entries
-    ]
+    projected = []
+    for entry in entries:
+        point = {key: entry[key] for key in ("id", "unit", "parallel") if key in entry}
+        if "metrics" in entry:
+            point["metrics"] = {
+                name: {key: value for key, value in stats.items() if key != "bootMediansX100"}
+                for name, stats in entry["metrics"].items()
+            }
+        projected.append(point)
+    return projected
 
 
 def project(report):
     fields = (
         "runDate", "rustsbiCommit", "mbenchCommit", "qemuCommit", "qemuVersion",
-        "machine", "bootMode", "hartCount", "profile",
+        "machine", "bootMode", "hartCount", "profile", "sampling",
     )
     snapshot = {key: report[key] for key in fields if key in report}
     snapshot["benchmarks"] = project_benchmarks(report["benchmarks"])
