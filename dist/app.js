@@ -266,6 +266,12 @@ function showReport(report) {
   if (build.origin === 'https://cnb.cool' && build.pathname.startsWith('/rustsbi/rustsbi/-/build/logs/')) {
     byId('build-link').href = build.href;
   }
+  const capture = report.sampling?.captureArchive;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(report.runDate) && capture === `raw/${report.runDate}.tar.gz`) {
+    const download = byId('capture-download');
+    download.href = 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/' + capture;
+    download.hidden = false;
+  }
   showPreviousDay(report);
   configureComparison(report);
   createGroups(report.benchmarks);

@@ -37,7 +37,8 @@ jobs:
           deploy=false
 
           if curl --fail --silent --show-error --location --retry 2 \
-            --connect-timeout 10 --max-time 35 -o "$candidate" "$REPORT_URL"; then
+            --connect-timeout 10 --max-time 35 -o "$candidate" \
+            "$REPORT_URL?run=$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"; then
             jq -e '
               .schemaVersion == 1 and
               (.finishedAt | type == "string") and

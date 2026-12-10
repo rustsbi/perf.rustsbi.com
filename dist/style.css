@@ -137,6 +137,7 @@ button { cursor: pointer; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
 .section-heading h2 { margin: 0; font-size: 1.38rem; letter-spacing: -.02em; }
 .section-heading a { font-size: .875rem; }
+.result-downloads { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; }
 .filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; }
 .search { flex: 1 1 210px; min-width: 0; }
 .search input, .filter-select select {
