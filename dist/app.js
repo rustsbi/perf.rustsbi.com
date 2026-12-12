@@ -335,7 +335,7 @@ fetch(reportPath)
   })
   .then(showReport)
   .catch(() => {
-    byId('run-subtitle').textContent = k3 ? 'SpacemiT K3 · QEMU k3-pico-itx' : 'CNB 每日 mbench 基准测试';
+    byId('run-subtitle').textContent = k3 ? 'QEMU SpacemiT K3 · k3-pico-itx' : 'CNB 每日 mbench 基准测试';
     const notice = byId('load-error');
     notice.textContent = k3
       ? '暂时没有可用的 K3 报告。请查看 K3 构建日志，或切换到 QEMU virt。'

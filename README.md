@@ -10,7 +10,7 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 
 [CNB 流水线](https://cnb.cool/rustsbi/rustsbi/-/blob/cnb-ci/.cnb.yml) · [CNB 原始报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json)
 
-## SpacemiT K3
+## QEMU SpacemiT K3
 
 [切换到 K3](https://perf.rustsbi.com/?machine=k3-pico-itx) 可查看独立的测试结果、串口日志和 14 天趋势。跨平台的 hart 数、时钟和宿主机不同，百分比仅在同一平台内计算。
 
