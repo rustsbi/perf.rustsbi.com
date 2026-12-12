@@ -1,6 +1,6 @@
 # RustSBI 性能测试
 
-静态站展示 CNB 每日 mbench 流水线最近一次通过的结果，包含每个基准项目的中位数和 P95，以及同环境的 OpenSBI 对比和前一日结果。页面支持按 SBI 扩展分组、查找和切换计量单位。
+静态站默认展示 QEMU virt 平台的 CNB 每日 mbench 流水线最近一次通过的结果，包含每个基准项目的中位数和 P95，以及同环境的 OpenSBI 对比和前一日结果。页面支持按 SBI 扩展分组、查找和切换计量单位。
 
 CNB 在同一 runner 交错启动当前 RustSBI、参照 RustSBI 和 OpenSBI 各 10 次。表中的中位数和 P95 各取每轮对应指标的中位数。变化百分比取同一轮新旧耗时比值的中位数，悬停百分比可查看四分位范围。
 
@@ -9,3 +9,11 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 在仓库根目录运行 `python -m http.server 8000 --directory dist` 可以本地预览。将 CNB 的最新报告 保存为 dist/latest.json 即可预览真实数据。
 
 [CNB 流水线](https://cnb.cool/rustsbi/rustsbi/-/blob/cnb-ci/.cnb.yml) · [CNB 原始报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json)
+
+## SpacemiT K3
+
+[切换到 K3](https://perf.rustsbi.com/?machine=k3-pico-itx) 可查看独立的测试结果、串口日志和 14 天趋势。跨平台的 hart 数、时钟和宿主机不同，百分比仅在同一平台内计算。
+
+[GitHub Actions](https://github.com/rustsbi/perf.rustsbi.com/actions/workflows/k3.yml) 每天北京时间 04:37 定时运行，也可手动触发。测试取 virt 最新报告中的 RustSBI 提交和对应的 mbench 子模块，以最近一次成功的 K3 提交为基线，首次使用当前提交。每种固件预热一次，再交错采集十轮。
+
+使用 Process Mission QEMU 的 `k3-pico-itx` 默认 8 个 X100 hart 和 2 GiB RAM，加载校验过的 SDK 设备树。动态固件位于 `0x100000000`，mbench ELF 位于 `0x102000000`。验证通过后才更新 `dist/k3/latest.json`、每日归档和原始日志。Pages 部署时从各自的归档生成两份历史文件。

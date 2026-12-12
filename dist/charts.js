@@ -137,7 +137,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
 
   const days = new Map();
   function addDay(run) {
-    if (isDated(run) && Array.isArray(run.benchmarks)) {
+    if (isDated(run) && run.machine === report.machine && Array.isArray(run.benchmarks)) {
       days.set(run.runDate, { run, current: index(run.benchmarks), opensbi: index(run.openSbi?.benchmarks) });
     }
   }
@@ -311,7 +311,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
   });
   new ResizeObserver(() => drawLines(lines)).observe(byId('trend-plot'));
   window.addEventListener('scroll', hideTooltip, { passive: true, capture: true });
-  fetch('./history.json')
+  fetch(report.machine === 'k3-pico-itx' ? './k3/history.json' : './history.json')
     .then(response => response.ok ? response.json() : null)
     .then(history => {
       // Deployments publish both files together. Ignore a stale CDN response.

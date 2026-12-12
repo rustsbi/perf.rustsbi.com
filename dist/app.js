@@ -241,7 +241,7 @@ function renderRows() {
 
 function showReport(report) {
   const date = new Date(report.finishedAt);
-  if (report.schemaVersion !== 1 || !Array.isArray(report.benchmarks) || !Number.isFinite(date.valueOf())) {
+  if (report.machine !== machine || report.schemaVersion !== 1 || !Array.isArray(report.benchmarks) || !Number.isFinite(date.valueOf())) {
     throw new Error('Invalid benchmark report');
   }
   state.report = report;
@@ -263,13 +263,15 @@ function showReport(report) {
   setCommit('mbench-commit', 'rustsbi/mbench', report.mbenchCommit);
   setCommit('qemu-commit', 'processmission/qemu', report.qemuCommit, qemuLabel);
   const build = new URL(report.buildUrl);
-  if (build.origin === 'https://cnb.cool' && build.pathname.startsWith('/rustsbi/rustsbi/-/build/logs/')) {
+  if (k3 && build.href.startsWith(actions + 'runs/')) {
+    byId('build-link').href = build.href;
+  } else if (!k3 && build.origin === 'https://cnb.cool' && build.pathname.startsWith('/rustsbi/rustsbi/-/build/logs/')) {
     byId('build-link').href = build.href;
   }
   const capture = report.sampling?.captureArchive;
   if (/^\d{4}-\d{2}-\d{2}$/.test(report.runDate) && capture === `raw/${report.runDate}.tar.gz`) {
     const download = byId('capture-download');
-    download.href = 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/' + capture;
+    download.href = k3 ? './k3/' + capture : 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/' + capture;
     download.hidden = false;
   }
   showPreviousDay(report);
@@ -315,15 +317,28 @@ for (const button of document.querySelectorAll('[data-sort]')) {
   });
 }
 
-fetch('./latest.json', { cache: 'no-store' })
+const k3 = new URLSearchParams(location.search).get('machine') === 'k3-pico-itx';
+const machine = k3 ? 'k3-pico-itx' : 'virt';
+const reportPath = k3 ? './k3/latest.json' : './latest.json';
+const actions = 'https://github.com/rustsbi/perf.rustsbi.com/actions/';
+byId(machine).setAttribute('aria-current', 'page');
+byId('raw-report').href = reportPath;
+if (k3) {
+  byId('build-link').href = actions + 'workflows/k3.yml';
+  byId('build-link').textContent = 'K3 构建日志';
+}
+
+fetch(reportPath)
   .then(response => {
     if (!response.ok) throw new Error('Benchmark report unavailable');
     return response.json();
   })
   .then(showReport)
   .catch(() => {
-    byId('run-subtitle').textContent = 'CNB 每日 mbench 基准测试';
+    byId('run-subtitle').textContent = k3 ? 'SpacemiT K3 · QEMU k3-pico-itx' : 'CNB 每日 mbench 基准测试';
     const notice = byId('load-error');
-    notice.textContent = '暂时无法读取测试结果。你可以刷新页面，或查看 CNB 构建日志。';
+    notice.textContent = k3
+      ? '暂时没有可用的 K3 报告。请查看 K3 构建日志，或切换到 QEMU virt。'
+      : '暂时无法读取测试结果。你可以刷新页面，或查看 CNB 构建日志。';
     notice.hidden = false;
   });

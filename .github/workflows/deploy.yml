@@ -89,6 +89,10 @@ jobs:
             echo '::warning::CNB history unavailable. Using the latest report and its embedded comparison.'
           fi
           python3 .github/scripts/build-history.py dist/latest.json "$archive/reports" dist/history.json
+          if [[ -f dist/k3/latest.json ]]; then
+            python3 .github/scripts/build-history.py dist/k3/latest.json dist/k3/reports dist/k3/history.json
+            rm -r dist/k3/reports
+          fi
 
       - name: Upload static site
         if: steps.refresh.outputs.deploy == 'true'

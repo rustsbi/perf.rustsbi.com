@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RustSBI 每日 mbench 性能测试结果，由 CNB 云原生构建发布。">
+  <meta name="description" content="RustSBI 每日 mbench 性能测试结果，覆盖 QEMU virt 和 SpacemiT K3。">
   <title>RustSBI 性能测试</title>
   <link rel="icon" href="./rustsbi-logo.png">
   <link rel="stylesheet" href="./style.css">
+  <link rel="modulepreload" href="./metrics.js">
+  <link rel="modulepreload" href="./charts.js">
   <script src="./app.js" type="module"></script>
 </head>
 <body>
@@ -42,7 +44,11 @@
     <main id="dashboard" class="dashboard" tabindex="-1">
       <header class="page-heading">
         <h1>SBI 性能</h1>
-        <p id="run-subtitle" aria-live="polite">正在读取 CNB 测试结果…</p>
+        <nav class="platforms" aria-label="QEMU 模拟平台">
+          <a href="./" id="virt">QEMU virt</a>
+          <a href="?machine=k3-pico-itx" id="k3-pico-itx">SpacemiT K3</a>
+        </nav>
+        <p id="run-subtitle" aria-live="polite">正在读取测试结果…</p>
       </header>
 
       <p id="load-error" class="notice" hidden></p>
@@ -112,7 +118,7 @@
           <div class="section-heading">
             <h2 id="measurements-heading">测试结果</h2>
             <div class="result-downloads">
-              <a href="https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json">原始 JSON</a>
+              <a id="raw-report" href="./latest.json">原始 JSON</a>
               <a id="capture-download" hidden>完整串口日志</a>
             </div>
           </div>
