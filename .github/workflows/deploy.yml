@@ -30,38 +30,43 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Refresh the CNB report
+      - name: Refresh the CNB reports
         id: refresh
         shell: bash
         env:
-          REPORT_URL: https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json
+          RAW_URL: https://cnb.cool/rustsbi/rustsbi/-/git/raw
           DEPLOYED_REVISION_URL: https://perf.rustsbi.com/deployment.json
         run: |
           set -euo pipefail
-          candidate="$RUNNER_TEMP/cnb-mbench.json"
           deploy=false
-
-          if curl --fail --silent --show-error --location --retry 2 \
-            --connect-timeout 10 --max-time 35 -o "$candidate" \
-            "$REPORT_URL?run=$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"; then
-            jq -e '
-              .schemaVersion == 1 and
+          refresh() {
+            local branch=$1 machine=$2 snapshot=$3 candidate="$RUNNER_TEMP/$1.json"
+            if ! curl --fail --silent --show-error --location --retry 2 \
+              --connect-timeout 10 --max-time 35 -o "$candidate" \
+              "$RAW_URL/$branch/latest.json?run=$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"; then
+              echo "::warning::$branch unavailable. Keeping the last snapshot."
+              return
+            fi
+            jq -e --arg machine "$machine" '
+              .schemaVersion == 1 and .machine == $machine and
               (.finishedAt | type == "string") and
               (.buildUrl | startswith("https://cnb.cool/rustsbi/rustsbi/-/build/logs/")) and
               (.benchmarks | type == "array" and length > 0) and
               .summary.total == (.benchmarks | length)
             ' "$candidate" > /dev/null
-            if ! cmp -s "$candidate" dist/latest.json; then
-              cp "$candidate" dist/latest.json
-              git add -- dist/latest.json
-              git -c user.name='github-actions[bot]' \
-                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-                commit -m 'Update the CNB mbench snapshot'
-              git push origin HEAD:main
-              deploy=true
+            if ! cmp -s "$candidate" "$snapshot"; then
+              cp "$candidate" "$snapshot"
+              git add -- "$snapshot"
             fi
-          else
-            echo '::warning::The CNB report is unavailable. Keeping the last snapshot.'
+          }
+          refresh perf-results virt dist/latest.json
+          refresh perf-k3-results k3-pico-itx dist/k3/latest.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update CNB mbench snapshots'
+            git push origin HEAD:main
+            deploy=true
           fi
 
           jq -n --arg revision "$(git rev-parse HEAD)" '{revision: $revision}' > dist/deployment.json
@@ -83,16 +88,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/cnb-perf-history"
-          if ! git clone --quiet --depth 1 --single-branch --branch perf-results \
-            https://cnb.cool/rustsbi/rustsbi.git "$archive"; then
-            echo '::warning::CNB history unavailable. Using the latest report and its embedded comparison.'
-          fi
-          python3 .github/scripts/build-history.py dist/latest.json "$archive/reports" dist/history.json
-          if [[ -f dist/k3/latest.json ]]; then
-            python3 .github/scripts/build-history.py dist/k3/latest.json dist/k3/reports dist/k3/history.json
-            rm -r dist/k3/reports
-          fi
+          history() {
+            local branch=$1 site=$2 archive="$RUNNER_TEMP/$1"
+            if ! git clone --quiet --depth 1 --single-branch --branch "$branch" \
+              https://cnb.cool/rustsbi/rustsbi.git "$archive"; then
+              echo "::warning::$branch history unavailable. Using the latest report and its embedded comparison."
+            fi
+            python3 .github/scripts/build-history.py "$site/latest.json" "$archive/reports" "$site/history.json"
+          }
+          history perf-results dist
+          history perf-k3-results dist/k3
 
       - name: Upload static site
         if: steps.refresh.outputs.deploy == 'true'

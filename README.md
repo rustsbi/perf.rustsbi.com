@@ -14,6 +14,8 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 
 [切换到 K3](https://perf.rustsbi.com/?machine=qemu-k3-pico-itx) 可查看独立的测试结果、串口日志和 14 天趋势。跨平台的 hart 数、时钟和宿主机不同，百分比仅在同一平台内计算。
 
-[GitHub Actions](https://github.com/rustsbi/perf.rustsbi.com/actions/workflows/k3.yml) 每天北京时间 04:37 定时运行，也可手动触发。测试取 virt 最新报告中的 RustSBI 提交和对应的 mbench 子模块，以最近一次成功的 K3 提交为基线，首次使用当前提交。每种固件预热一次，再交错采集十轮。
+[CNB 流水线](https://cnb.cool/rustsbi/rustsbi/-/blob/cnb-ci/.cnb.yml) 每天北京时间 04:37 运行，也可通过 `web_trigger_k3` 手动触发。测试取 virt 最新报告中的 RustSBI 提交，以最近一次成功的 K3 提交为基线。三组固件共用修复了工作 hart 定时器的 mbench `1332c46`，每组预热一次，再交错采集十轮。
 
-使用 Process Mission QEMU 的 `k3-pico-itx` 默认 8 个 X100 hart 和 2 GiB RAM，加载校验过的 SDK 设备树。该版本的 X100 模型默认不提供 PMP，且不允许命令行开启。工作流编译 QEMU 时为 X100 启用 PMP，并在设备树中补充 32 MiB 固件 RAM。三组固件使用同一模拟器和设备树。动态固件位于 `0x100000000`，mbench ELF 位于 `0x102000000`。验证通过后才更新 `dist/k3/latest.json`、每日归档和原始日志。Pages 部署时从各自的归档生成两份历史文件。
+流水线申请 20 个逻辑 CPU，通过 QMP 将八个 vCPU 绑定到不同核心，另用一个核心运行 QEMU 辅助线程。报告的 `sampling.hostPlacement` 记录实际绑定情况。
+
+使用 Process Mission QEMU 的 `k3-pico-itx` 默认 8 个 X100 hart 和 2 GiB RAM，加载校验过的 SDK 设备树。该版本的 X100 模型默认不提供 PMP，且不允许命令行开启。工作流编译 QEMU 时为 X100 启用 PMP，并在设备树中补充 32 MiB 固件 RAM。三组固件使用同一模拟器和设备树。动态固件位于 `0x100000000`，mbench ELF 位于 `0x102000000`。验证通过后将[最新报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-k3-results/latest.json)、每日归档和原始日志写入 CNB 的 `perf-k3-results` 分支。Pages 部署时从各自的归档生成两份历史文件。

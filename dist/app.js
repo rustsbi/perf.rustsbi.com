@@ -263,15 +263,14 @@ function showReport(report) {
   setCommit('mbench-commit', 'rustsbi/mbench', report.mbenchCommit);
   setCommit('qemu-commit', 'processmission/qemu', report.qemuCommit, qemuLabel);
   const build = new URL(report.buildUrl);
-  if (k3 && build.href.startsWith(actions + 'runs/')) {
-    byId('build-link').href = build.href;
-  } else if (!k3 && build.origin === 'https://cnb.cool' && build.pathname.startsWith('/rustsbi/rustsbi/-/build/logs/')) {
+  if (build.origin === 'https://cnb.cool' && build.pathname.startsWith('/rustsbi/rustsbi/-/build/logs/')) {
     byId('build-link').href = build.href;
   }
   const capture = report.sampling?.captureArchive;
   if (/^\d{4}-\d{2}-\d{2}$/.test(report.runDate) && capture === `raw/${report.runDate}.tar.gz`) {
     const download = byId('capture-download');
-    download.href = k3 ? './k3/' + capture : 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/' + capture;
+    const branch = k3 ? 'perf-k3-results' : 'perf-results';
+    download.href = 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/' + branch + '/' + capture;
     download.hidden = false;
   }
   showPreviousDay(report);
@@ -320,13 +319,8 @@ for (const button of document.querySelectorAll('[data-sort]')) {
 const k3 = new URLSearchParams(location.search).get('machine') === 'qemu-k3-pico-itx';
 const machine = k3 ? 'k3-pico-itx' : 'virt';
 const reportPath = k3 ? './k3/latest.json' : './latest.json';
-const actions = 'https://github.com/rustsbi/perf.rustsbi.com/actions/';
 byId(machine).setAttribute('aria-current', 'page');
 byId('raw-report').href = reportPath;
-if (k3) {
-  byId('build-link').href = actions + 'workflows/k3.yml';
-  byId('build-link').textContent = 'K3 构建日志';
-}
 
 fetch(reportPath)
   .then(response => {
