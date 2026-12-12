@@ -2,6 +2,10 @@ set -euo pipefail
 export PATH="$PWD/qemu/bin:$PATH"
 curl -fLsS --retry 3 -o k3.dtb https://github.com/zevorn/spacemit-k3-qemu-images/releases/download/sdk-v1.0.2-qemu2/k3-pico-itx-qemu.dtb
 echo '35e2fc80a64e41963d091cb23b142ed6dfc1e56f9e808061c6e241d7da4bf56e  k3.dtb' | sha256sum -c -
+# RustSBI needs the fixed firmware RAM in the FDT as well as the SDK DRAM.
+fdtput -c k3.dtb /memory@100000000
+fdtput -t s k3.dtb /memory@100000000 device_type memory
+fdtput -t x k3.dtb /memory@100000000 reg 1 0 0 2000000
 current=$(jq -er .rustsbiCommit dist/latest.json)
 baseline=$current
 if test -f dist/k3/latest.json; then
@@ -33,5 +37,5 @@ python3 .github/scripts/export-k3.py captures dist/k3/latest.json \
   --rustsbi-commit "$current" --baseline-commit "$baseline" \
   --mbench-commit "$(git -C rustsbi/firmware/mbench rev-parse HEAD)" \
   --opensbi-commit "$(cat qemu/opensbi.commit)" --qemu-commit "$QEMU_COMMIT" \
-  --qemu-version "$(qemu-system-riscv64 --version | head -1)" \
+  --qemu-version "$(qemu-system-riscv64 --version | head -1) (X100 +PMP)" \
   --build-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

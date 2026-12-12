@@ -22,11 +22,13 @@ def boot(name, filename):
     ) as proc:
         # This board need not implement SBI shutdown. Wait for a complete END line.
         try:
-            deadline = time.monotonic() + 300
-            while time.monotonic() < deadline:
+            started = time.monotonic()
+            while time.monotonic() - started < 300:
                 data = log.read_bytes()
                 if b"@@MBENCH:END " in data and b"\n" in data.split(b"@@MBENCH:END ")[-1]:
                     return
+                if not data and time.monotonic() - started > 30:
+                    break
                 if proc.poll() is not None:
                     break
                 time.sleep(0.2)
@@ -39,7 +41,7 @@ def boot(name, filename):
 
 def main():
     CAPTURES.mkdir()
-    for name in IMAGES:
+    for name in ("opensbi", "current", "baseline"):
         boot(name, f"warmup-{name}.log")
     for index in range(BOOTS):
         pair = ("current", "baseline") if index % 2 == 0 else ("baseline", "current")

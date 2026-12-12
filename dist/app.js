@@ -253,7 +253,7 @@ function showReport(report) {
   }
   const format = report.qemuVersion.match(/\bversion\s+([\d.]+)/i);
   const qemuLabel = (format ? format[1] + ' · ' : '') + report.qemuCommit.slice(0, 8);
-  byId('run-subtitle').textContent = timestamp.format(date) + ' 北京时间 · QEMU ' + report.machine
+  byId('run-subtitle').textContent = timestamp.format(date) + ' 北京时间 · QEMU ' + report.machine + (k3 ? ' (X100 +PMP)' : '')
     + ' · ' + report.bootMode + ' · ' + report.profile;
   byId('total').textContent = report.summary.total;
   byId('effective').textContent = report.summary.passed + report.summary.native + report.summary.delegated;
