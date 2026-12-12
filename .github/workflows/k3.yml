@@ -1,0 +1,64 @@
+name: SpacemiT K3 mbench
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 20 * * *'
+permissions:
+  contents: read
+concurrency: k3-mbench
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      QEMU_COMMIT: f8601324acefbdb241707e226d6cbb36e1a39f2f
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: qemu
+        with:
+          path: qemu
+          key: k3-ubuntu24-v1-${{ env.QEMU_COMMIT }}
+      - run: sudo apt-get update && sudo apt-get install -y libfdt-dev libglib2.0-dev ninja-build meson u-boot-tools device-tree-compiler
+      - if: steps.qemu.outputs.cache-hit != 'true'
+        run: |
+          git init src
+          git -C src fetch --depth 1 https://github.com/processmission/qemu.git "$QEMU_COMMIT"
+          git -C src checkout FETCH_HEAD
+          cd src
+          git config --global url.https://github.com/qemu/.insteadOf https://gitlab.com/qemu-project/
+          meson subprojects download keycodemapdb berkeley-softfloat-3 berkeley-testfloat-3
+          ./configure --target-list=riscv64-softmmu --prefix="$GITHUB_WORKSPACE/qemu" \
+            --enable-fdt=system --disable-rust --disable-docs --disable-gtk --disable-sdl \
+            --disable-vnc --disable-tools --disable-guest-agent
+          make -j "$(nproc)" install
+          git rev-parse HEAD:roms/opensbi > ../qemu/opensbi.commit
+      - run: bash .github/scripts/k3.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k3
+          path: dist/k3
+          if-no-files-found: error
+  publish:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: k3
+          path: dist/k3
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add dist/k3
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update the K3 mbench snapshot'
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
