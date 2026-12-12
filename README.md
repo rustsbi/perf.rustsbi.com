@@ -12,7 +12,7 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 
 ## QEMU SpacemiT K3
 
-[切换到 K3](https://perf.rustsbi.com/?machine=k3-pico-itx) 可查看独立的测试结果、串口日志和 14 天趋势。跨平台的 hart 数、时钟和宿主机不同，百分比仅在同一平台内计算。
+[切换到 K3](https://perf.rustsbi.com/?machine=qemu-k3-pico-itx) 可查看独立的测试结果、串口日志和 14 天趋势。跨平台的 hart 数、时钟和宿主机不同，百分比仅在同一平台内计算。
 
 [GitHub Actions](https://github.com/rustsbi/perf.rustsbi.com/actions/workflows/k3.yml) 每天北京时间 04:37 定时运行，也可手动触发。测试取 virt 最新报告中的 RustSBI 提交和对应的 mbench 子模块，以最近一次成功的 K3 提交为基线，首次使用当前提交。每种固件预热一次，再交错采集十轮。
 

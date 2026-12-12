@@ -317,7 +317,12 @@ for (const button of document.querySelectorAll('[data-sort]')) {
   });
 }
 
-const k3 = new URLSearchParams(location.search).get('machine') === 'k3-pico-itx';
+const url = new URL(location.href);
+if (url.searchParams.get('machine') === 'k3-pico-itx') {
+  url.searchParams.set('machine', 'qemu-k3-pico-itx');
+  history.replaceState(history.state, '', url);
+}
+const k3 = url.searchParams.get('machine') === 'qemu-k3-pico-itx';
 const machine = k3 ? 'k3-pico-itx' : 'virt';
 const reportPath = k3 ? './k3/latest.json' : './latest.json';
 const actions = 'https://github.com/rustsbi/perf.rustsbi.com/actions/';
