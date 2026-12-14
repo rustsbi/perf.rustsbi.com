@@ -1,0 +1,3215 @@
+{
+  "schemaVersion": 1,
+  "finishedAt": "2026-12-14T05:50:26+00:00",
+  "buildUrl": "https://cnb.cool/rustsbi/rustsbi/-/build/logs/cnb-t5p-1k9phb70d",
+  "rustsbiCommit": "6942a9041309abf53e15054100d3f3fdfa276dee",
+  "mbenchCommit": "688b20e1804d0f4fc96ee969e79732c43b1ca579",
+  "machine": "k3-board",
+  "bootMode": "dynamic",
+  "hartCount": 16,
+  "profile": "quick",
+  "sampling": {
+    "boots": 1,
+    "runs": {
+      "rustsbi": {
+        "job": "cnb-cnb-t5p-1k9phb70d-rustsbi",
+        "sha256": {
+          "bios": "ec9f328ff144ffc26d4f8881449bebf6383cfbe1ac6d1f1c7871d20cce166ae9",
+          "kernel": "c32c16848f0863a1d563c75c288a23e6255495ad55b06d9419e707f63f5bf95b"
+        },
+        "power": "off",
+        "summary": {
+          "checks_total": 0,
+          "checks_passed": 0,
+          "checks_skipped": 0,
+          "checks_failed": 0,
+          "check_assertions_total": 0,
+          "check_assertions_passed": 0,
+          "check_assertions_failed": 0,
+          "benches_total": 74,
+          "benches_passed": 41,
+          "benches_skipped": 9,
+          "benches_hw_native": 2,
+          "benches_delegated": 0,
+          "benches_failed": 22,
+          "quarantine_warnings": 4
+        }
+      },
+      "opensbi": {
+        "job": "cnb-cnb-t5p-1k9phb70d-opensbi",
+        "sha256": {
+          "bios": "5a2a6464930e36c8e949b36181f1c8b4510be14bac707ce001ef9ae43ca9ce1b",
+          "kernel": "c32c16848f0863a1d563c75c288a23e6255495ad55b06d9419e707f63f5bf95b"
+        },
+        "power": "off",
+        "summary": {
+          "checks_total": 0,
+          "checks_passed": 0,
+          "checks_skipped": 0,
+          "checks_failed": 0,
+          "check_assertions_total": 0,
+          "check_assertions_passed": 0,
+          "check_assertions_failed": 0,
+          "benches_total": 74,
+          "benches_passed": 33,
+          "benches_skipped": 14,
+          "benches_hw_native": 0,
+          "benches_delegated": 0,
+          "benches_failed": 27,
+          "quarantine_warnings": 14
+        }
+      }
+    },
+    "captureArchive": "raw/2026-12-14.tar.gz"
+  },
+  "summary": {
+    "passed": 41,
+    "skipped": 9,
+    "failed": 22,
+    "total": 74,
+    "native": 2,
+    "delegated": 0
+  },
+  "benchmarks": [
+    {
+      "id": "baseline/loop",
+      "group": "baseline",
+      "status": "PASS",
+      "unit": "iter",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 0,
+          "p95_x100": 1,
+          "iqr_x100": 1,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 0,
+          "p95_x100": 0,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 0,
+          "p95_x100": 0,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 0,
+          "p95_x100": 0,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "baseline/counter",
+      "group": "baseline",
+      "status": "PASS",
+      "unit": "read",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 1711,
+          "p95_x100": 1712,
+          "iqr_x100": 5,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 202,
+          "p95_x100": 202,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 833,
+          "p95_x100": 833,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 20,
+          "p95_x100": 20,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "baseline/s_trap",
+      "group": "baseline",
+      "status": "PASS",
+      "unit": "trap",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 13234,
+          "p95_x100": 13240,
+          "iqr_x100": 9,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 4412,
+          "p95_x100": 4412,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 6583,
+          "p95_x100": 6583,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 158,
+          "p95_x100": 158,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "baseline/icache_thrash",
+      "group": "baseline",
+      "status": "PASS",
+      "unit": "sweep",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 448143,
+          "p95_x100": 448812,
+          "iqr_x100": 787,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 102625,
+          "p95_x100": 102625,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 223916,
+          "p95_x100": 224416,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 5374,
+          "p95_x100": 5386,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_spec_version",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 40131,
+          "p95_x100": 40175,
+          "iqr_x100": 63,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33131,
+          "p95_x100": 33131,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 20000,
+          "p95_x100": 20250,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 480,
+          "p95_x100": 486,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/probe.hit",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 40375,
+          "p95_x100": 40443,
+          "iqr_x100": 75,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 34131,
+          "p95_x100": 34131,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 20000,
+          "p95_x100": 20250,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 480,
+          "p95_x100": 486,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/probe.miss",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 40431,
+          "p95_x100": 40437,
+          "iqr_x100": 12,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 35131,
+          "p95_x100": 35131,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 20250,
+          "p95_x100": 20250,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 486,
+          "p95_x100": 486,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/invalid_eid",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 40168,
+          "p95_x100": 40181,
+          "iqr_x100": 81,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 32731,
+          "p95_x100": 32731,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 20250,
+          "p95_x100": 20250,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 486,
+          "p95_x100": 486,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_spec_version.cold",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 146850,
+          "p95_x100": 146918,
+          "iqr_x100": 143,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33312,
+          "p95_x100": 33312,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 73416,
+          "p95_x100": 73666,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 1762,
+          "p95_x100": 1768,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_impl_id",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 40637,
+          "p95_x100": 40743,
+          "iqr_x100": 143,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33543,
+          "p95_x100": 33543,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 20250,
+          "p95_x100": 20250,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 486,
+          "p95_x100": 486,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_impl_version",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 40556,
+          "p95_x100": 40693,
+          "iqr_x100": 162,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33543,
+          "p95_x100": 33543,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 20250,
+          "p95_x100": 20250,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 486,
+          "p95_x100": 486,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_mvendorid",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 43243,
+          "p95_x100": 43337,
+          "iqr_x100": 100,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33843,
+          "p95_x100": 33843,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 21541,
+          "p95_x100": 21833,
+          "iqr_x100": 291,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 517,
+          "p95_x100": 524,
+          "iqr_x100": 7,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_marchid",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 43143,
+          "p95_x100": 43181,
+          "iqr_x100": 50,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33843,
+          "p95_x100": 33843,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 21541,
+          "p95_x100": 21541,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 517,
+          "p95_x100": 517,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_mimpid",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 42368,
+          "p95_x100": 42568,
+          "iqr_x100": 225,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33743,
+          "p95_x100": 33743,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 21291,
+          "p95_x100": 21291,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 511,
+          "p95_x100": 511,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "time/set_timer",
+      "group": "time",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 57250,
+          "p95_x100": 57343,
+          "iqr_x100": 231,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 46231,
+          "p95_x100": 46231,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 28583,
+          "p95_x100": 28833,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 686,
+          "p95_x100": 692,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "time/irq.sbi",
+      "group": "time",
+      "status": "PASS",
+      "unit": "irq",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 69000,
+          "p95_x100": 69000,
+          "iqr_x100": 100,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 50300,
+          "p95_x100": 50300,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 33333,
+          "p95_x100": 33333,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 800,
+          "p95_x100": 800,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "time/irq.sstc",
+      "group": "time",
+      "status": "PASS",
+      "unit": "irq",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 14200,
+          "p95_x100": 14200,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 4300,
+          "p95_x100": 4300,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 8333,
+          "p95_x100": 8333,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 200,
+          "p95_x100": 200,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "pmu/num_counters",
+      "group": "pmu",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 42262,
+          "p95_x100": 42337,
+          "iqr_x100": 81,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 35331,
+          "p95_x100": 35331,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 21041,
+          "p95_x100": 21291,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 505,
+          "p95_x100": 511,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "pmu/get_info",
+      "group": "pmu",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 47875,
+          "p95_x100": 47887,
+          "iqr_x100": 25,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 41731,
+          "p95_x100": 41731,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 23916,
+          "p95_x100": 23916,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 574,
+          "p95_x100": 574,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "pmu/config_matching",
+      "group": "pmu",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 53000,
+          "p95_x100": 53000,
+          "iqr_x100": 200,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 57200,
+          "p95_x100": 57200,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 29166,
+          "p95_x100": 29166,
+          "iqr_x100": 4166,
+          "is_noisy": true
+        },
+        "ticks": {
+          "median_x100": 700,
+          "p95_x100": 700,
+          "iqr_x100": 100,
+          "is_noisy": true
+        }
+      }
+    },
+    {
+      "id": "pmu/start",
+      "group": "pmu",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 51800,
+          "p95_x100": 51800,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 55300,
+          "p95_x100": 55300,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 25000,
+          "p95_x100": 25000,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 600,
+          "p95_x100": 600,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "pmu/stop",
+      "group": "pmu",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 51600,
+          "p95_x100": 51700,
+          "iqr_x100": 200,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 55400,
+          "p95_x100": 55400,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 25000,
+          "p95_x100": 25000,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 600,
+          "p95_x100": 600,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "pmu/fw_read",
+      "group": "pmu",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 45481,
+          "p95_x100": 45512,
+          "iqr_x100": 75,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 41393,
+          "p95_x100": 41393,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 22875,
+          "p95_x100": 22875,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 549,
+          "p95_x100": 549,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "pmu/snapshot_set_shmem",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "function_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/hw_counter",
+      "group": "pmu",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 155200,
+          "p95_x100": 155200,
+          "iqr_x100": 100,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 161700,
+          "p95_x100": 161700,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 79166,
+          "p95_x100": 79166,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 1900,
+          "p95_x100": 1900,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "fwft/get",
+      "group": "fwft",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 48406,
+          "p95_x100": 48406,
+          "iqr_x100": 6,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 40731,
+          "p95_x100": 40731,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 24166,
+          "p95_x100": 24166,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 580,
+          "p95_x100": 580,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "fwft/set",
+      "group": "fwft",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 52900,
+          "p95_x100": 52931,
+          "iqr_x100": 38,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 46631,
+          "p95_x100": 46631,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 26500,
+          "p95_x100": 26500,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 636,
+          "p95_x100": 636,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "sta/set_shmem",
+      "group": "sta",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 55743,
+          "p95_x100": 56075,
+          "iqr_x100": 413,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 64425,
+          "p95_x100": 64425,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 27791,
+          "p95_x100": 28083,
+          "iqr_x100": 291,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 667,
+          "p95_x100": 674,
+          "iqr_x100": 7,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "nacl/probe_feature",
+      "group": "nacl",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "nacl/set_shmem",
+      "group": "nacl",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "cppc/probe",
+      "group": "cppc",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 40181,
+          "p95_x100": 40212,
+          "iqr_x100": 50,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 32931,
+          "p95_x100": 32931,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 20250,
+          "p95_x100": 20250,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 486,
+          "p95_x100": 486,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "cppc/read",
+      "group": "cppc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "no_usable_resource",
+      "metrics": {}
+    },
+    {
+      "id": "sse/read_attrs",
+      "group": "sse",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 71700,
+          "p95_x100": 71737,
+          "iqr_x100": 525,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 84431,
+          "p95_x100": 84431,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 35875,
+          "p95_x100": 35875,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 861,
+          "p95_x100": 861,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "sse/write_attrs",
+      "group": "sse",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 75656,
+          "p95_x100": 75743,
+          "iqr_x100": 131,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 95231,
+          "p95_x100": 95231,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 37708,
+          "p95_x100": 37958,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 905,
+          "p95_x100": 911,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "sse/inject.roundtrip",
+      "group": "sse",
+      "status": "PASS",
+      "unit": "event",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 202500,
+          "p95_x100": 202600,
+          "iqr_x100": 100,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 192700,
+          "p95_x100": 192700,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 100000,
+          "p95_x100": 104166,
+          "iqr_x100": 4166,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 2400,
+          "p95_x100": 2500,
+          "iqr_x100": 100,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "dbtr/num_triggers",
+      "group": "dbtr",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 46618,
+          "p95_x100": 46643,
+          "iqr_x100": 37,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 40131,
+          "p95_x100": 40131,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 23375,
+          "p95_x100": 23375,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 561,
+          "p95_x100": 561,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "dbtr/set_shmem",
+      "group": "dbtr",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 54900,
+          "p95_x100": 54900,
+          "iqr_x100": 100,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 54300,
+          "p95_x100": 54300,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 29166,
+          "p95_x100": 29166,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 700,
+          "p95_x100": 700,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "dbtr/read_triggers",
+      "group": "dbtr",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 72968,
+          "p95_x100": 73056,
+          "iqr_x100": 700,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 104293,
+          "p95_x100": 104293,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 36416,
+          "p95_x100": 36666,
+          "iqr_x100": 541,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 874,
+          "p95_x100": 880,
+          "iqr_x100": 13,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "dbtr/install_uninstall",
+      "group": "dbtr",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 542100,
+          "p95_x100": 542400,
+          "iqr_x100": 400,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 285700,
+          "p95_x100": 285700,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 270833,
+          "p95_x100": 270833,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 6500,
+          "p95_x100": 6500,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "dbtr/enable_disable",
+      "group": "dbtr",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 472700,
+          "p95_x100": 472900,
+          "iqr_x100": 400,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 121300,
+          "p95_x100": 121300,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 237500,
+          "p95_x100": 237500,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 5700,
+          "p95_x100": 5700,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "mpxy/get_shmem_size",
+      "group": "mpxy",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 39637,
+          "p95_x100": 39637,
+          "iqr_x100": 19,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33231,
+          "p95_x100": 33231,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 19750,
+          "p95_x100": 20000,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 474,
+          "p95_x100": 480,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "mpxy/set_shmem",
+      "group": "mpxy",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 47337,
+          "p95_x100": 47412,
+          "iqr_x100": 119,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 47250,
+          "p95_x100": 47250,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 23625,
+          "p95_x100": 23625,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 567,
+          "p95_x100": 567,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "mpxy/get_channel_ids",
+      "group": "mpxy",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 44325,
+          "p95_x100": 44437,
+          "iqr_x100": 150,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 43737,
+          "p95_x100": 43737,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 22083,
+          "p95_x100": 22083,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 530,
+          "p95_x100": 530,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "mpxy/read_attrs",
+      "group": "mpxy",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "no_usable_resource",
+      "metrics": {}
+    },
+    {
+      "id": "trap/illegal_csr",
+      "group": "trap_emul",
+      "status": "PASS",
+      "unit": "trap",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 76312,
+          "p95_x100": 76375,
+          "iqr_x100": 69,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 55725,
+          "p95_x100": 55725,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 38208,
+          "p95_x100": 38208,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 917,
+          "p95_x100": 917,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "trap/misaligned_load",
+      "group": "trap_emul",
+      "status": "HW_NATIVE",
+      "unit": "load",
+      "parallel": 1,
+      "note": "pmu-verified-hw-native",
+      "metrics": {
+        "cycles": {
+          "median_x100": 500,
+          "p95_x100": 500,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 400,
+          "p95_x100": 400,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 0,
+          "p95_x100": 0,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 0,
+          "p95_x100": 0,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "trap/misaligned_store",
+      "group": "trap_emul",
+      "status": "HW_NATIVE",
+      "unit": "store",
+      "parallel": 1,
+      "note": "UART interrupted by ROM output; measurements discarded",
+      "metrics": {}
+    },
+    {
+      "id": "spi/send_ipi.empty",
+      "group": "spi",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "spi/send_ipi.one",
+      "group": "spi",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "spi/send_ipi.all",
+      "group": "spi",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "spi/pingpong",
+      "group": "spi",
+      "status": "FAIL",
+      "unit": "one-way-ipi",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.empty",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/fence_i.self",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/fence_i.all",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.page.self",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.page.all",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.range.all",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.all",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma_asid.page.all",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma_asid.all",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/hfence_gvma",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/hfence_gvma_vmid",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/hfence_vvma",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/hfence_vvma_asid",
+      "group": "rfnc",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "scale/base_ecall",
+      "group": "scale",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "scale/sfence_vma",
+      "group": "scale",
+      "status": "FAIL",
+      "unit": "call",
+      "parallel": 1,
+      "note": "secondary-hart-bringup-failed",
+      "metrics": {}
+    },
+    {
+      "id": "hsm/get_status",
+      "group": "hsm",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 54106,
+          "p95_x100": 54125,
+          "iqr_x100": 32,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 42431,
+          "p95_x100": 42431,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 27041,
+          "p95_x100": 27041,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 649,
+          "p95_x100": 649,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "hsm/start_stop",
+      "group": "hsm",
+      "status": "FAIL",
+      "unit": "start",
+      "parallel": 1,
+      "metrics": {}
+    },
+    {
+      "id": "hsm/suspend.retentive",
+      "group": "hsm",
+      "status": "FAIL",
+      "unit": "wake",
+      "parallel": 1,
+      "metrics": {}
+    },
+    {
+      "id": "hsm/suspend.non_retentive",
+      "group": "hsm",
+      "status": "FAIL",
+      "unit": "wake",
+      "parallel": 1,
+      "metrics": {}
+    },
+    {
+      "id": "dbcn/write.16b",
+      "group": "dbcn",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "requires_io_flag",
+      "metrics": {}
+    },
+    {
+      "id": "dbcn/write_byte",
+      "group": "dbcn",
+      "status": "SKIPPED",
+      "unit": "byte",
+      "parallel": 1,
+      "skipReason": "requires_io_flag",
+      "metrics": {}
+    },
+    {
+      "id": "dbcn/read.nonblock",
+      "group": "dbcn",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "requires_io_flag",
+      "metrics": {}
+    },
+    {
+      "id": "susp/system_suspend",
+      "group": "susp",
+      "status": "SKIPPED",
+      "unit": "suspend",
+      "parallel": 1,
+      "skipReason": "requires_destructive_flag",
+      "metrics": {}
+    }
+  ],
+  "openSbi": {
+    "version": "OpenSBI v1.6",
+    "commit": "61cd5319681ead5d8cd025b64df1ef78a8731712",
+    "benchmarks": [
+      {
+        "id": "baseline/loop",
+        "group": "baseline",
+        "status": "PASS",
+        "unit": "iter",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 1,
+            "p95_x100": 1,
+            "iqr_x100": 1,
+            "is_noisy": true
+          },
+          "instret": {
+            "median_x100": 0,
+            "p95_x100": 0,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 0,
+            "p95_x100": 0,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 0,
+            "p95_x100": 0,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "baseline/counter",
+        "group": "baseline",
+        "status": "PASS",
+        "unit": "read",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 1711,
+            "p95_x100": 1712,
+            "iqr_x100": 5,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 202,
+            "p95_x100": 202,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 833,
+            "p95_x100": 833,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 20,
+            "p95_x100": 20,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "baseline/s_trap",
+        "group": "baseline",
+        "status": "PASS",
+        "unit": "trap",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 13231,
+            "p95_x100": 13234,
+            "iqr_x100": 22,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 4412,
+            "p95_x100": 4412,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 6583,
+            "p95_x100": 6708,
+            "iqr_x100": 125,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 158,
+            "p95_x100": 161,
+            "iqr_x100": 3,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "baseline/icache_thrash",
+        "group": "baseline",
+        "status": "PASS",
+        "unit": "sweep",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 436681,
+            "p95_x100": 436718,
+            "iqr_x100": 1300,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 102625,
+            "p95_x100": 102625,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 218166,
+            "p95_x100": 218166,
+            "iqr_x100": 250,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 5236,
+            "p95_x100": 5236,
+            "iqr_x100": 6,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/get_spec_version",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 44137,
+            "p95_x100": 44237,
+            "iqr_x100": 144,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 28331,
+            "p95_x100": 28331,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 22083,
+            "p95_x100": 22083,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 530,
+            "p95_x100": 530,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/probe.hit",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 47800,
+            "p95_x100": 47806,
+            "iqr_x100": 13,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 34531,
+            "p95_x100": 34531,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 23916,
+            "p95_x100": 23916,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 574,
+            "p95_x100": 574,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/probe.miss",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 50693,
+            "p95_x100": 50700,
+            "iqr_x100": 25,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 39431,
+            "p95_x100": 39431,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 25208,
+            "p95_x100": 25208,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 605,
+            "p95_x100": 605,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/invalid_eid",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 43000,
+            "p95_x100": 43231,
+            "iqr_x100": 275,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 29831,
+            "p95_x100": 29831,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 21541,
+            "p95_x100": 21833,
+            "iqr_x100": 291,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 517,
+            "p95_x100": 524,
+            "iqr_x100": 7,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/get_spec_version.cold",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 98550,
+            "p95_x100": 101450,
+            "iqr_x100": 2975,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 28512,
+            "p95_x100": 28512,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 49208,
+            "p95_x100": 50500,
+            "iqr_x100": 1291,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 1181,
+            "p95_x100": 1212,
+            "iqr_x100": 31,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/get_impl_id",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 45318,
+            "p95_x100": 45393,
+            "iqr_x100": 175,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 29943,
+            "p95_x100": 29943,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 22583,
+            "p95_x100": 22875,
+            "iqr_x100": 291,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 542,
+            "p95_x100": 549,
+            "iqr_x100": 7,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/get_impl_version",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 44300,
+            "p95_x100": 44431,
+            "iqr_x100": 144,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 28843,
+            "p95_x100": 28843,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 22333,
+            "p95_x100": 22333,
+            "iqr_x100": 250,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 536,
+            "p95_x100": 536,
+            "iqr_x100": 6,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/get_mvendorid",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 45043,
+            "p95_x100": 45131,
+            "iqr_x100": 138,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 28743,
+            "p95_x100": 28743,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 22583,
+            "p95_x100": 22583,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 542,
+            "p95_x100": 542,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/get_marchid",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 44956,
+            "p95_x100": 45043,
+            "iqr_x100": 156,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 28743,
+            "p95_x100": 28743,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 22333,
+            "p95_x100": 22333,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 536,
+            "p95_x100": 536,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "base/get_mimpid",
+        "group": "base",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 45075,
+            "p95_x100": 45312,
+            "iqr_x100": 237,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 28643,
+            "p95_x100": 28643,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 22583,
+            "p95_x100": 22583,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 542,
+            "p95_x100": 542,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "time/set_timer",
+        "group": "time",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 53181,
+            "p95_x100": 53375,
+            "iqr_x100": 194,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 33431,
+            "p95_x100": 33431,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 26500,
+            "p95_x100": 26750,
+            "iqr_x100": 250,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 636,
+            "p95_x100": 642,
+            "iqr_x100": 6,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "time/irq.sbi",
+        "group": "time",
+        "status": "PASS",
+        "unit": "irq",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 64800,
+            "p95_x100": 64800,
+            "iqr_x100": 100,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 37500,
+            "p95_x100": 37500,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 33333,
+            "p95_x100": 33333,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 800,
+            "p95_x100": 800,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "time/irq.sstc",
+        "group": "time",
+        "status": "PASS",
+        "unit": "irq",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 14200,
+            "p95_x100": 14200,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 4300,
+            "p95_x100": 4300,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 8333,
+            "p95_x100": 8333,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 200,
+            "p95_x100": 200,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "pmu/num_counters",
+        "group": "pmu",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 41050,
+            "p95_x100": 41318,
+            "iqr_x100": 325,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 26931,
+            "p95_x100": 26931,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 20500,
+            "p95_x100": 20791,
+            "iqr_x100": 291,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 492,
+            "p95_x100": 499,
+            "iqr_x100": 7,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "pmu/get_info",
+        "group": "pmu",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 44693,
+            "p95_x100": 44712,
+            "iqr_x100": 37,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 31231,
+            "p95_x100": 31231,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 22333,
+            "p95_x100": 22333,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 536,
+            "p95_x100": 536,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "pmu/config_matching",
+        "group": "pmu",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "no_usable_resource",
+        "metrics": {}
+      },
+      {
+        "id": "pmu/start",
+        "group": "pmu",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "no_usable_resource",
+        "metrics": {}
+      },
+      {
+        "id": "pmu/stop",
+        "group": "pmu",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "no_usable_resource",
+        "metrics": {}
+      },
+      {
+        "id": "pmu/fw_read",
+        "group": "pmu",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "no_usable_resource",
+        "metrics": {}
+      },
+      {
+        "id": "pmu/snapshot_set_shmem",
+        "group": "pmu",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "function_unsupported",
+        "metrics": {}
+      },
+      {
+        "id": "pmu/hw_counter",
+        "group": "pmu",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 131200,
+            "p95_x100": 131300,
+            "iqr_x100": 100,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 109700,
+            "p95_x100": 109700,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 66666,
+            "p95_x100": 66666,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 1600,
+            "p95_x100": 1600,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "fwft/get",
+        "group": "fwft",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 53081,
+            "p95_x100": 53300,
+            "iqr_x100": 282,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 36731,
+            "p95_x100": 36731,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 26500,
+            "p95_x100": 26500,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 636,
+            "p95_x100": 636,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "fwft/set",
+        "group": "fwft",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 53475,
+            "p95_x100": 53562,
+            "iqr_x100": 150,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 38031,
+            "p95_x100": 38031,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 26750,
+            "p95_x100": 26750,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 642,
+            "p95_x100": 642,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "sta/set_shmem",
+        "group": "sta",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "extension_unsupported",
+        "metrics": {}
+      },
+      {
+        "id": "nacl/probe_feature",
+        "group": "nacl",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "extension_unsupported",
+        "metrics": {}
+      },
+      {
+        "id": "nacl/set_shmem",
+        "group": "nacl",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "extension_unsupported",
+        "metrics": {}
+      },
+      {
+        "id": "cppc/probe",
+        "group": "cppc",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "extension_unsupported",
+        "metrics": {}
+      },
+      {
+        "id": "cppc/read",
+        "group": "cppc",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "extension_unsupported",
+        "metrics": {}
+      },
+      {
+        "id": "sse/read_attrs",
+        "group": "sse",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {}
+      },
+      {
+        "id": "sse/write_attrs",
+        "group": "sse",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {}
+      },
+      {
+        "id": "sse/inject.roundtrip",
+        "group": "sse",
+        "status": "PASS",
+        "unit": "event",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 168400,
+            "p95_x100": 168400,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 109800,
+            "p95_x100": 109800,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 83333,
+            "p95_x100": 83333,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 2000,
+            "p95_x100": 2000,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "dbtr/num_triggers",
+        "group": "dbtr",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 48962,
+            "p95_x100": 49037,
+            "iqr_x100": 81,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 34631,
+            "p95_x100": 34631,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 24416,
+            "p95_x100": 24416,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 586,
+            "p95_x100": 586,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "dbtr/set_shmem",
+        "group": "dbtr",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 77300,
+            "p95_x100": 77300,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 74100,
+            "p95_x100": 74100,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 37500,
+            "p95_x100": 37500,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 900,
+            "p95_x100": 900,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "dbtr/read_triggers",
+        "group": "dbtr",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 56043,
+            "p95_x100": 56362,
+            "iqr_x100": 325,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 40993,
+            "p95_x100": 40993,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 28083,
+            "p95_x100": 28083,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 674,
+            "p95_x100": 674,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "dbtr/install_uninstall",
+        "group": "dbtr",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 278500,
+            "p95_x100": 279100,
+            "iqr_x100": 700,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 108200,
+            "p95_x100": 108200,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 137500,
+            "p95_x100": 141666,
+            "iqr_x100": 4166,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 3300,
+            "p95_x100": 3400,
+            "iqr_x100": 100,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "dbtr/enable_disable",
+        "group": "dbtr",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 424100,
+            "p95_x100": 424200,
+            "iqr_x100": 100,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 100700,
+            "p95_x100": 100700,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 212500,
+            "p95_x100": 212500,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 5100,
+            "p95_x100": 5100,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "mpxy/get_shmem_size",
+        "group": "mpxy",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 45331,
+            "p95_x100": 45612,
+            "iqr_x100": 281,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 30131,
+            "p95_x100": 30131,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 22875,
+            "p95_x100": 22875,
+            "iqr_x100": 291,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 549,
+            "p95_x100": 549,
+            "iqr_x100": 7,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "mpxy/set_shmem",
+        "group": "mpxy",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {}
+      },
+      {
+        "id": "mpxy/get_channel_ids",
+        "group": "mpxy",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {}
+      },
+      {
+        "id": "mpxy/read_attrs",
+        "group": "mpxy",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {}
+      },
+      {
+        "id": "trap/illegal_csr",
+        "group": "trap_emul",
+        "status": "PASS",
+        "unit": "trap",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 81262,
+            "p95_x100": 81343,
+            "iqr_x100": 112,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 47825,
+            "p95_x100": 47825,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 40583,
+            "p95_x100": 40833,
+            "iqr_x100": 250,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 974,
+            "p95_x100": 980,
+            "iqr_x100": 6,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "trap/misaligned_load",
+        "group": "trap_emul",
+        "status": "PASS",
+        "unit": "load",
+        "parallel": 1,
+        "note": "unverified-no-pmu:heuristic-looks-native",
+        "metrics": {
+          "cycles": {
+            "median_x100": 43,
+            "p95_x100": 43,
+            "iqr_x100": 1,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 200,
+            "p95_x100": 200,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 0,
+            "p95_x100": 0,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 0,
+            "p95_x100": 0,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "trap/misaligned_store",
+        "group": "trap_emul",
+        "status": "PASS",
+        "unit": "store",
+        "parallel": 1,
+        "note": "unverified-no-pmu:heuristic-looks-native",
+        "metrics": {
+          "cycles": {
+            "median_x100": 100,
+            "p95_x100": 100,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 100,
+            "p95_x100": 100,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 41,
+            "p95_x100": 41,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 1,
+            "p95_x100": 1,
+            "iqr_x100": 0,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "spi/send_ipi.empty",
+        "group": "spi",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "spi/send_ipi.one",
+        "group": "spi",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "spi/send_ipi.all",
+        "group": "spi",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "spi/pingpong",
+        "group": "spi",
+        "status": "FAIL",
+        "unit": "one-way-ipi",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/sfence_vma.empty",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/fence_i.self",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/fence_i.all",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/sfence_vma.page.self",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/sfence_vma.page.all",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/sfence_vma.range.all",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/sfence_vma.all",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/sfence_vma_asid.page.all",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/sfence_vma_asid.all",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/hfence_gvma",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/hfence_gvma_vmid",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/hfence_vvma",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "rfnc/hfence_vvma_asid",
+        "group": "rfnc",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "scale/base_ecall",
+        "group": "scale",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "scale/sfence_vma",
+        "group": "scale",
+        "status": "FAIL",
+        "unit": "call",
+        "parallel": 1,
+        "note": "secondary-hart-bringup-failed",
+        "metrics": {}
+      },
+      {
+        "id": "hsm/get_status",
+        "group": "hsm",
+        "status": "PASS",
+        "unit": "call",
+        "parallel": 1,
+        "metrics": {
+          "cycles": {
+            "median_x100": 57868,
+            "p95_x100": 57893,
+            "iqr_x100": 31,
+            "is_noisy": false
+          },
+          "instret": {
+            "median_x100": 41531,
+            "p95_x100": 41531,
+            "iqr_x100": 0,
+            "is_noisy": false
+          },
+          "ns": {
+            "median_x100": 28833,
+            "p95_x100": 29125,
+            "iqr_x100": 291,
+            "is_noisy": false
+          },
+          "ticks": {
+            "median_x100": 692,
+            "p95_x100": 699,
+            "iqr_x100": 7,
+            "is_noisy": false
+          }
+        }
+      },
+      {
+        "id": "hsm/start_stop",
+        "group": "hsm",
+        "status": "FAIL",
+        "unit": "start",
+        "parallel": 1,
+        "metrics": {}
+      },
+      {
+        "id": "hsm/suspend.retentive",
+        "group": "hsm",
+        "status": "FAIL",
+        "unit": "wake",
+        "parallel": 1,
+        "metrics": {}
+      },
+      {
+        "id": "hsm/suspend.non_retentive",
+        "group": "hsm",
+        "status": "FAIL",
+        "unit": "wake",
+        "parallel": 1,
+        "metrics": {}
+      },
+      {
+        "id": "dbcn/write.16b",
+        "group": "dbcn",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "requires_io_flag",
+        "metrics": {}
+      },
+      {
+        "id": "dbcn/write_byte",
+        "group": "dbcn",
+        "status": "SKIPPED",
+        "unit": "byte",
+        "parallel": 1,
+        "skipReason": "requires_io_flag",
+        "metrics": {}
+      },
+      {
+        "id": "dbcn/read.nonblock",
+        "group": "dbcn",
+        "status": "SKIPPED",
+        "unit": "call",
+        "parallel": 1,
+        "skipReason": "requires_io_flag",
+        "metrics": {}
+      },
+      {
+        "id": "susp/system_suspend",
+        "group": "susp",
+        "status": "SKIPPED",
+        "unit": "suspend",
+        "parallel": 1,
+        "skipReason": "requires_destructive_flag",
+        "metrics": {}
+      }
+    ],
+    "summary": {
+      "passed": 33,
+      "skipped": 14,
+      "failed": 27,
+      "total": 74,
+      "native": 0,
+      "delegated": 0
+    }
+  },
+  "runDate": "2026-12-14",
+  "previousDay": null
+}
