@@ -110,6 +110,7 @@ function columnValue(entry, column) {
 }
 
 function comparisonCell(reference) {
+  if (reference?.status === 'FAIL') return element('td', '失败', 'number');
   const text = metricFor(reference, 'median_x100') === null
     ? '—'
     : measure(reference, 'median_x100') + ' / ' + measure(reference, 'p95_x100');
@@ -248,12 +249,11 @@ function showReport(report) {
   state.baseline = new Map((report.openSbi?.benchmarks || []).map(entry => [benchmarkKey(entry), entry]));
   byId('opensbi-version').textContent = report.openSbi?.version?.replace(/^OpenSBI\s+/, '') || '—';
   if (/^[0-9a-f]{40}$/.test(report.openSbi?.commit || '')) {
-    setCommit('opensbi-commit', 'riscv-software-src/opensbi', report.openSbi.commit);
+    setCommit('opensbi-commit', board ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
     byId('opensbi-commit').hidden = false;
   }
-  const format = report.qemuVersion.match(/\bversion\s+([\d.]+)/i);
-  const qemuLabel = (format ? format[1] + ' · ' : '') + report.qemuCommit.slice(0, 8);
-  byId('run-subtitle').textContent = timestamp.format(date) + ' 北京时间 · QEMU ' + report.machine + (k3 ? ' (X100 +PMP)' : '')
+  const target = board ? 'SpacemiT K3 实板' : 'QEMU ' + report.machine + (k3 ? ' (X100 +PMP)' : '');
+  byId('run-subtitle').textContent = timestamp.format(date) + ' 北京时间 · ' + target
     + ' · ' + report.bootMode + ' · ' + report.profile;
   byId('total').textContent = report.summary.total;
   byId('effective').textContent = report.summary.passed + report.summary.native + report.summary.delegated;
@@ -261,7 +261,18 @@ function showReport(report) {
   byId('harts').textContent = report.hartCount;
   setCommit('rustsbi-commit', 'rustsbi/rustsbi', report.rustsbiCommit);
   setCommit('mbench-commit', 'rustsbi/mbench', report.mbenchCommit);
-  setCommit('qemu-commit', 'processmission/qemu', report.qemuCommit, qemuLabel);
+  if (board) {
+    byId('qemu-revision').hidden = true;
+    byId('timing-note').textContent = '每种固件各冷启动一次，实测耗时可能受板上频率和温度变化影响。';
+    const note = byId('board-note');
+    note.hidden = false;
+    note.textContent = '两种固件各运行一次，共用同一份 mbench。RustSBI 失败 ' + report.summary.failed
+      + ' 项，OpenSBI 失败 ' + report.openSbi.summary.failed + ' 项。缺失的测量值不参与比较。';
+  } else {
+    const format = report.qemuVersion.match(/\bversion\s+([\d.]+)/i);
+    const qemuLabel = (format ? format[1] + ' · ' : '') + report.qemuCommit.slice(0, 8);
+    setCommit('qemu-commit', 'processmission/qemu', report.qemuCommit, qemuLabel);
+  }
   const build = new URL(report.buildUrl);
   if (build.origin === 'https://cnb.cool' && build.pathname.startsWith('/rustsbi/rustsbi/-/build/logs/')) {
     byId('build-link').href = build.href;
@@ -269,7 +280,7 @@ function showReport(report) {
   const capture = report.sampling?.captureArchive;
   if (/^\d{4}-\d{2}-\d{2}$/.test(report.runDate) && capture === `raw/${report.runDate}.tar.gz`) {
     const download = byId('capture-download');
-    const branch = k3 ? 'perf-k3-results' : 'perf-results';
+    const branch = board ? 'perf-k3-board-results' : k3 ? 'perf-k3-results' : 'perf-results';
     download.href = 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/' + branch + '/' + capture;
     download.hidden = false;
   }
@@ -316,9 +327,11 @@ for (const button of document.querySelectorAll('[data-sort]')) {
   });
 }
 
-const k3 = new URLSearchParams(location.search).get('machine') === 'qemu-k3-pico-itx';
-const machine = k3 ? 'k3-pico-itx' : 'virt';
-const reportPath = k3 ? './k3/latest.json' : './latest.json';
+const platform = new URLSearchParams(location.search).get('machine');
+const k3 = platform === 'qemu-k3-pico-itx';
+const board = platform === 'k3-board';
+const machine = board ? 'k3-board' : k3 ? 'k3-pico-itx' : 'virt';
+const reportPath = board ? './k3-board/latest.json' : k3 ? './k3/latest.json' : './latest.json';
 byId(machine).setAttribute('aria-current', 'page');
 byId('raw-report').href = reportPath;
 
@@ -329,9 +342,9 @@ fetch(reportPath)
   })
   .then(showReport)
   .catch(() => {
-    byId('run-subtitle').textContent = k3 ? 'QEMU SpacemiT K3 · k3-pico-itx' : 'CNB 每日 mbench 基准测试';
+    byId('run-subtitle').textContent = board ? 'SpacemiT K3 实板' : k3 ? 'QEMU SpacemiT K3 · k3-pico-itx' : 'CNB 每日 mbench 基准测试';
     const notice = byId('load-error');
-    notice.textContent = k3
+    notice.textContent = board ? '暂时没有可用的 K3 实板报告。' : k3
       ? '暂时没有可用的 K3 报告。请查看 K3 构建日志，或切换到 QEMU virt。'
       : '暂时无法读取测试结果。你可以刷新页面，或查看 CNB 构建日志。';
     notice.hidden = false;

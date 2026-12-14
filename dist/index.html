@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RustSBI 每日 mbench 性能测试结果，覆盖 QEMU virt 和 QEMU SpacemiT K3。">
+  <meta name="description" content="RustSBI 每日 mbench 性能测试结果，覆盖 QEMU virt、QEMU SpacemiT K3 和 SpacemiT K3 实板。">
   <title>RustSBI 性能测试</title>
   <link rel="icon" href="./rustsbi-logo.png">
   <link rel="stylesheet" href="./style.css">
@@ -44,9 +44,10 @@
     <main id="dashboard" class="dashboard" tabindex="-1">
       <header class="page-heading">
         <h1>SBI 性能</h1>
-        <nav class="platforms" aria-label="QEMU 模拟平台">
+        <nav class="platforms" aria-label="测试平台">
           <a href="./" id="virt">QEMU virt</a>
           <a href="?machine=qemu-k3-pico-itx" id="k3-pico-itx">QEMU SpacemiT K3</a>
+          <a href="?machine=k3-board" id="k3-board">SpacemiT K3 实板</a>
         </nav>
         <p id="run-subtitle" aria-live="polite">正在读取测试结果…</p>
       </header>
@@ -59,15 +60,17 @@
             <div><dt>基准项目</dt><dd id="total"></dd></div>
             <div><dt>有效结果</dt><dd id="effective"></dd></div>
             <div><dt>跳过</dt><dd id="skipped"></dd></div>
-            <div><dt>QEMU hart 数</dt><dd id="harts"></dd></div>
+            <div><dt>hart 数</dt><dd id="harts"></dd></div>
           </dl>
           <dl class="revisions">
             <div><dt>RustSBI</dt><dd><a id="rustsbi-commit"></a></dd></div>
             <div><dt>mbench</dt><dd><a id="mbench-commit"></a></dd></div>
-            <div><dt>QEMU</dt><dd><a id="qemu-commit"></a></dd></div>
+            <div id="qemu-revision"><dt>QEMU</dt><dd><a id="qemu-commit"></a></dd></div>
             <div><dt>OpenSBI</dt><dd><span id="opensbi-version">—</span> <a id="opensbi-commit" hidden></a></dd></div>
           </dl>
         </section>
+
+        <p class="notice" id="board-note" hidden></p>
 
         <section class="chart-overview" aria-labelledby="chart-heading">
           <div class="section-heading">
@@ -183,7 +186,7 @@
         </section>
 
         <footer>
-          <p>数值按每次操作统计。百分比以对应基线的中位数计算。QEMU 模拟环境的计数和耗时会受宿主机调度影响。</p>
+          <p>数值按每次操作统计。百分比以对应基线的中位数计算。<span id="timing-note">QEMU 模拟环境的计数和耗时会受宿主机调度影响。</span></p>
         </footer>
       </div>
     </main>

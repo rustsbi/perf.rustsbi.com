@@ -61,6 +61,8 @@ jobs:
           }
           refresh perf-results virt dist/latest.json
           refresh perf-k3-results k3-pico-itx dist/k3/latest.json
+          mkdir -p dist/k3-board
+          refresh perf-k3-board-results k3-board dist/k3-board/latest.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
@@ -98,6 +100,9 @@ jobs:
           }
           history perf-results dist
           history perf-k3-results dist/k3
+          if [[ -f dist/k3-board/latest.json ]]; then
+            history perf-k3-board-results dist/k3-board
+          fi
 
       - name: Upload static site
         if: steps.refresh.outputs.deploy == 'true'

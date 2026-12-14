@@ -119,7 +119,7 @@ button { cursor: pointer; }
 }
 
 .dashboard { width: min(100%, 1160px); margin: 0 auto; padding: 43px clamp(20px, 4vw, 52px) 30px; }
-.platforms { display: flex; gap: 6px; margin-top: 16px; }
+.platforms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .platforms a { padding: 7px 12px; border-radius: 8px; font-weight: 600; font-size: .9rem; }
 .platforms a:hover, .platforms a[aria-current] { background: var(--selected); text-decoration: none; }
 .platforms a[aria-current] { box-shadow: inset 0 -2px currentColor; }

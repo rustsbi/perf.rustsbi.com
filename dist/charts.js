@@ -59,7 +59,7 @@ function hideTooltip() {
 function configurationDetails(run, benchmark) {
   return [
     ['并行', `${benchmark.parallel} hart`],
-    ['QEMU', qemuLabel(run)],
+    run.machine === 'k3-board' ? ['实板', 'SpacemiT K3'] : ['QEMU', qemuLabel(run)],
     ['配置', [run.machine, run.bootMode, run.profile, run.hartCount && `${run.hartCount} hart`].filter(Boolean).join(' · ')],
     ['mbench', run.mbenchCommit?.slice(0, 8)],
   ];
@@ -311,7 +311,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
   });
   new ResizeObserver(() => drawLines(lines)).observe(byId('trend-plot'));
   window.addEventListener('scroll', hideTooltip, { passive: true, capture: true });
-  fetch(report.machine === 'k3-pico-itx' ? './k3/history.json' : './history.json')
+  fetch(report.machine === 'k3-board' ? './k3-board/history.json' : report.machine === 'k3-pico-itx' ? './k3/history.json' : './history.json')
     .then(response => response.ok ? response.json() : null)
     .then(history => {
       // Deployments publish both files together. Ignore a stale CDN response.
