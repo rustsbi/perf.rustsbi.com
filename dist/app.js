@@ -26,7 +26,7 @@ const skipReasons = {
   no_usable_resource: '缺少可用测试资源',
 };
 const state = {
-  report: null, baseline: new Map(), previous: new Map(), comparison: new Map(),
+  report: null, rows: [], baseline: new Map(), previous: new Map(), comparison: new Map(),
   group: '', metric: 'cycles', sort: null, descending: false,
 };
 let renderOverview;
@@ -173,7 +173,7 @@ function renderRows() {
   const query = byId('search').value.trim().toLowerCase();
   const [comparison, sign] = byId('change-filter').value.split(':');
   const direction = Number(sign);
-  const rows = state.report.benchmarks.filter(entry =>
+  const rows = state.rows.filter(entry =>
     (!state.group || entry.group === state.group)
     && [entry.id, entry.group, entry.status, entry.note].some(value => value?.toLowerCase().includes(query))
     && (!comparison || Math.sign(roundedPercent(columnValue(entry, comparison)) ?? 0) === direction)
@@ -210,7 +210,8 @@ function renderRows() {
       parallel.append(element('span', '跨核', 'row-note'));
     }
     const kind = statuses[entry.status];
-    status.append(element('span', kind || (entry.status.startsWith('SKIP') ? '跳过' : entry.status),
+    const label = entry.status === 'NOT_RUN' ? '未运行' : entry.status.startsWith('SKIP') ? '跳过' : entry.status;
+    status.append(element('span', kind || label,
       'status-label ' + (kind ? 'status-effective' : 'status-skipped')));
     if (!kind) status.title = entry.status;
     const note = skipReasons[entry.skipReason] || entry.skipReason || entry.note;
@@ -227,7 +228,7 @@ function renderRows() {
         paired ? entry.pairedMetrics?.[state.metric] : null),
     );
     row.append(name, parallel, status, median, element('td', measure(entry, 'p95_x100'), 'number'),
-      comparisonCell(baseline), comparisonCell(reference));
+      board && !baseline ? element('td', '未运行', 'number') : comparisonCell(baseline), comparisonCell(reference));
     tbody.append(row);
   }
   if (!rows.length) {
@@ -237,7 +238,7 @@ function renderRows() {
     row.append(empty);
     tbody.append(row);
   }
-  byId('table-note').textContent = '显示 ' + rows.length + ' / ' + state.report.summary.total + ' 项';
+  byId('table-note').textContent = '显示 ' + rows.length + ' / ' + state.rows.length + ' 项';
 }
 
 function showReport(report) {
@@ -247,6 +248,13 @@ function showReport(report) {
   }
   state.report = report;
   state.baseline = new Map((report.openSbi?.benchmarks || []).map(entry => [benchmarkKey(entry), entry]));
+  state.rows = [...report.benchmarks];
+  if (board) {
+    const current = new Set(state.rows.map(benchmarkKey));
+    for (const [key, { id, group, unit, parallel }] of state.baseline) {
+      if (!current.has(key)) state.rows.push({ id, group, unit, parallel, status: 'NOT_RUN' });
+    }
+  }
   byId('opensbi-version').textContent = report.openSbi?.version?.replace(/^OpenSBI\s+/, '') || '—';
   if (/^[0-9a-f]{40}$/.test(report.openSbi?.commit || '')) {
     setCommit('opensbi-commit', board ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
@@ -255,7 +263,7 @@ function showReport(report) {
   const target = board ? 'SpacemiT K3 实板' : 'QEMU ' + report.machine + (k3 ? ' (X100 +PMP)' : '');
   byId('run-subtitle').textContent = timestamp.format(date) + ' 北京时间 · ' + target
     + ' · ' + report.bootMode + ' · ' + report.profile;
-  byId('total').textContent = report.summary.total;
+  byId('total').textContent = state.rows.length;
   byId('effective').textContent = report.summary.passed + report.summary.native + report.summary.delegated;
   byId('skipped').textContent = report.summary.skipped;
   byId('harts').textContent = report.hartCount;
@@ -266,8 +274,9 @@ function showReport(report) {
     byId('timing-note').textContent = '每种固件各冷启动一次，实测耗时可能受板上频率和温度变化影响。';
     const note = byId('board-note');
     note.hidden = false;
-    note.textContent = '两种固件各运行一次，共用同一份 mbench。RustSBI 失败 ' + report.summary.failed
-      + ' 项，OpenSBI 失败 ' + report.openSbi.summary.failed + ' 项。缺失的测量值不参与比较。';
+    note.textContent = '两种固件各运行一次，共用同一份 mbench。RustSBI 报告 ' + report.summary.total
+      + ' 项，失败 ' + report.summary.failed + ' 项。OpenSBI 报告 ' + report.openSbi.summary.total
+      + ' 项，失败 ' + report.openSbi.summary.failed + ' 项。缺失的测量值不参与比较。';
   } else {
     const format = report.qemuVersion.match(/\bversion\s+([\d.]+)/i);
     const qemuLabel = (format ? format[1] + ' · ' : '') + report.qemuCommit.slice(0, 8);
@@ -286,7 +295,7 @@ function showReport(report) {
   }
   showPreviousDay(report);
   configureComparison(report);
-  createGroups(report.benchmarks);
+  createGroups(state.rows);
   selectGroup('');
   byId('group-navigation').hidden = false;
   byId('results').hidden = false;
