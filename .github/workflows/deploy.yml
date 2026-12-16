@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.final_deploy.outputs.page_url || steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -110,7 +110,28 @@ jobs:
         with:
           path: dist
 
+      # Pages may not see the artifact immediately after a successful upload.
       - name: Deploy to GitHub Pages
         if: steps.refresh.outputs.deploy == 'true'
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait 10 seconds before retrying Pages
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 10
+
+      - name: Retry GitHub Pages deployment
+        if: steps.deployment.outcome == 'failure'
+        id: retry
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait 30 seconds before the final Pages attempt
+        if: steps.retry.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry GitHub Pages deployment one last time
+        if: steps.retry.outcome == 'failure'
+        id: final_deploy
         uses: actions/deploy-pages@v4
