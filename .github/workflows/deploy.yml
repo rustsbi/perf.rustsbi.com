@@ -108,6 +108,18 @@ jobs:
             history perf-k3-board-results dist/k3-board
           fi
 
+      - name: Version JavaScript modules for CDN caches
+        if: steps.refresh.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          # Keep the original paths available to cached copies of index.html.
+          version=$(cat app.js charts.js metrics.js | git hash-object --stdin)
+          mkdir "js-$version"
+          cp app.js charts.js metrics.js "js-$version/"
+          sed -i -E "s#[.]/(app[.]js|charts[.]js|metrics[.]js)#./js-$version/\1#g" index.html
+
       - name: Upload static site
         if: steps.refresh.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v4
