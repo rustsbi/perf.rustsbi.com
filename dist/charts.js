@@ -59,6 +59,7 @@ function hideTooltip() {
 function configurationDetails(run, benchmark) {
   return [
     ['并行', `${benchmark.parallel} hart`],
+    run.machine === 'k1-board' ? ['实板', 'SpacemiT K1 MUSE Card V20'] :
     run.machine === 'k3-board' ? ['实板', 'SpacemiT K3'] : ['QEMU', qemuLabel(run)],
     ['配置', [run.machine, run.bootMode, run.profile, run.hartCount && `${run.hartCount} hart`].filter(Boolean).join(' · ')],
     ['mbench', run.mbenchCommit?.slice(0, 8)],
@@ -169,6 +170,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
       group.append(heading);
 
       for (const [i, style] of series.entries()) {
+        if (style.id === 'opensbi' && !report.openSbi) continue;
         const value = values[i];
         const row = element(value === null ? 'div' : 'button', undefined, `bar-row series-${style.id}`);
         const track = element('span', undefined, 'bar-track');
@@ -311,7 +313,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
   });
   new ResizeObserver(() => drawLines(lines)).observe(byId('trend-plot'));
   window.addEventListener('scroll', hideTooltip, { passive: true, capture: true });
-  fetch(report.machine === 'k3-board' ? './k3-board/history.json' : report.machine === 'k3-pico-itx' ? './k3/history.json' : './history.json')
+  fetch(['k1-board', 'k3-board'].includes(report.machine) ? `./${report.machine}/history.json` : report.machine === 'k3-pico-itx' ? './k3/history.json' : './history.json')
     .then(response => response.ok ? response.json() : null)
     .then(history => {
       // Deployments publish both files together. Ignore a stale CDN response.

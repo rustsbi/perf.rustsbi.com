@@ -25,3 +25,9 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 [实板页面](https://perf.rustsbi.com/?machine=k3-board) 每天北京时间 03:15 与两个 QEMU 目标一起触发，也可通过 `web_trigger_k3_board` 手动运行。由 ci1 依次冷启动 RustSBI 和 [SpacemiT OpenSBI](https://github.com/spacemit-com/opensbi/tree/61cd5319681ead5d8cd025b64df1ef78a8731712)，每种固件运行一次，使用同一份 mbench。U-Boot 只加载到 RAM，每次结束后断电。
 
 [实板报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-k3-board-results/latest.json) 独立保存在 `perf-k3-board-results`。下载包只包含 mbench 串口帧与运行清单。测试失败与跳过分开计数。缺少完整结束记录、镜像校验失败或未确认断电时保留上次报告。
+
+## SpacemiT K1 实板
+
+[K1 页面](https://perf.rustsbi.com/?machine=k1-board) 展示 MUSE Card V20 的 RustSBI 单次实测。ci1 通过串口加载动态固件和 quick 模式的 mbench。板上配置为 8 hart、24 MHz 时基。从核启动超时时，报告保留失败和跳过的项目。没有完整的 OpenSBI 测量时不计算对照百分比。
+
+每天北京时间 03:15 触发，也可用 CNB 的 web_trigger_k1_board 手动运行。[独立归档](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-k1-board-results) 用于生成 14 天趋势。首份报告来自 2026-12-18 的 ci1 实测，随站点提供脱敏后的 mbench 帧和镜像摘要。后续 CNB 报告提供对应的构建和串口记录链接。
