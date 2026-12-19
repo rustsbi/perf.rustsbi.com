@@ -271,7 +271,9 @@ function showReport(report) {
   setCommit('mbench-commit', 'rustsbi/mbench', report.mbenchCommit);
   if (board) {
     byId('qemu-revision').hidden = true;
-    byId('timing-note').textContent = k1
+    byId('timing-note').textContent = neko
+      ? '串口加载到内存，在玄铁 C907 单核上运行 RV64 quick 测试。'
+      : k1
       ? '串口加载，使用适配 K1 的 mbench。8 hart 为板上配置，实际参与数视从核启动情况而定。'
       : '每种固件各冷启动一次，实测耗时可能受板上频率和温度变化影响。';
     const note = byId('board-note');
@@ -303,7 +305,7 @@ function showReport(report) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(report.runDate) && capture === `raw/${report.runDate}.tar.gz`) {
     const download = byId('capture-download');
     const branch = board ? `perf-${machine}-results` : k3 ? 'perf-k3-results' : 'perf-results';
-    download.href = k1 && !build ? `./k1-board/${capture}` : 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/' + branch + '/' + capture;
+    download.href = board && !build ? `./${machine}/${capture}` : 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/' + branch + '/' + capture;
     download.hidden = false;
   }
   showPreviousDay(report);
@@ -352,8 +354,9 @@ for (const button of document.querySelectorAll('[data-sort]')) {
 const platform = new URLSearchParams(location.search).get('machine');
 const k3 = platform === 'qemu-k3-pico-itx';
 const k1 = platform === 'k1-board';
-const board = k1 || platform === 'k3-board';
-const boardLabel = k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
+const neko = platform === 'v821-board';
+const board = neko || k1 || platform === 'k3-board';
+const boardLabel = neko ? '全志 V821 实板 · Yuzuki Neko' : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
 const reportPath = board ? `./${machine}/latest.json` : k3 ? './k3/latest.json' : './latest.json';
 byId(machine).setAttribute('aria-current', 'page');

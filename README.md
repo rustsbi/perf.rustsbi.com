@@ -31,3 +31,7 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 [K1 页面](https://perf.rustsbi.com/?machine=k1-board) 展示 MUSE Card V20 的 RustSBI 单次实测。ci1 通过串口加载动态固件和 quick 模式的 mbench。板上配置为 8 hart、24 MHz 时基。从核启动超时时，报告保留失败和跳过的项目。没有完整的 OpenSBI 测量时不计算对照百分比。
 
 每天北京时间 03:15 触发，也可用 CNB 的 web_trigger_k1_board 手动运行。[独立归档](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-k1-board-results) 用于生成 14 天趋势。首份报告来自 2026-12-18 的 ci1 实测，随站点提供脱敏后的 mbench 帧和镜像摘要。后续 CNB 报告提供对应的构建和串口记录链接。
+
+## 全志 V821 实板
+
+[V821 页面](https://perf.rustsbi.com/?machine=v821-board) 展示 Yuzuki Neko 的单核 RV64 实测。ci1 通过串口将 RustSBI 动态固件、设备树和 quick 模式的 mbench 载入内存。测试结束后通过看门狗复位，确认返回 U-Boot 后发布结果。每天北京时间 03:15 触发，也可以手动运行 `web_trigger_v821_board`。结果分支为 `perf-v821-board-results`。

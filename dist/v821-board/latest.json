@@ -1,0 +1,1588 @@
+{
+  "schemaVersion": 1,
+  "finishedAt": "2026-12-19T07:21:04+00:00",
+  "buildUrl": null,
+  "rustsbiCommit": "651762a7fdfda77dac5e609ce081d908b3d489f4",
+  "mbenchCommit": "688b20e1804d0f4fc96ee969e79732c43b1ca579",
+  "machine": "v821-board",
+  "bootMode": "dynamic",
+  "hartCount": 1,
+  "profile": "quick",
+  "sampling": {
+    "boots": 1,
+    "runs": {
+      "rustsbi": {
+        "job": "neko-bench-1",
+        "sha256": {
+          "bios": "9ea712e83474eb03efeabff5fb30ed0db4d6c15de125713ad46914b0c475bf00",
+          "kernel": "ea02c3e3ceb6902e3a8c65bf92a757d1fa065ccaf88d2331183a4c1045ebb156",
+          "dtb": "9d9c0f82b0ab51a17e007c44b288bda69624416af0c290730b58711e97e20a0a"
+        },
+        "power": "unmanaged",
+        "consoleReady": true,
+        "summary": {
+          "checks_total": 0,
+          "checks_passed": 0,
+          "checks_skipped": 0,
+          "checks_failed": 0,
+          "check_assertions_total": 0,
+          "check_assertions_passed": 0,
+          "check_assertions_failed": 0,
+          "benches_total": 74,
+          "benches_passed": 36,
+          "benches_skipped": 38,
+          "benches_hw_native": 0,
+          "benches_delegated": 0,
+          "benches_failed": 0,
+          "quarantine_warnings": 0
+        }
+      }
+    },
+    "captureArchive": "raw/2026-12-19.tar.gz"
+  },
+  "summary": {
+    "passed": 36,
+    "skipped": 38,
+    "failed": 0,
+    "total": 74,
+    "native": 0,
+    "delegated": 0
+  },
+  "benchmarks": [
+    {
+      "id": "baseline/loop",
+      "group": "baseline",
+      "status": "PASS",
+      "unit": "iter",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 32,
+          "p95_x100": 32,
+          "iqr_x100": 32,
+          "is_noisy": true
+        },
+        "instret": {
+          "median_x100": 6,
+          "p95_x100": 6,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 291,
+          "p95_x100": 291,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 7,
+          "p95_x100": 7,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "baseline/counter",
+      "group": "baseline",
+      "status": "PASS",
+      "unit": "read",
+      "parallel": 1,
+      "note": "rdtime-emulated-in-m-mode",
+      "metrics": {
+        "cycles": {
+          "median_x100": 3469,
+          "p95_x100": 3469,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 219,
+          "p95_x100": 219,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 7833,
+          "p95_x100": 7833,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 188,
+          "p95_x100": 188,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "baseline/s_trap",
+      "group": "baseline",
+      "status": "PASS",
+      "unit": "trap",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 625750,
+          "p95_x100": 625869,
+          "iqr_x100": 244,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 4406,
+          "p95_x100": 4406,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 1046875,
+          "p95_x100": 1046875,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 25125,
+          "p95_x100": 25125,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "baseline/icache_thrash",
+      "group": "baseline",
+      "status": "PASS",
+      "unit": "sweep",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 18583294,
+          "p95_x100": 18583294,
+          "iqr_x100": 31,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 102606,
+          "p95_x100": 102606,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 30973958,
+          "p95_x100": 30973958,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 743375,
+          "p95_x100": 743375,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_spec_version",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3340138,
+          "p95_x100": 3340138,
+          "iqr_x100": 475,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33413,
+          "p95_x100": 33413,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5568750,
+          "p95_x100": 5568750,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 133650,
+          "p95_x100": 133650,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/probe.hit",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3464857,
+          "p95_x100": 3464944,
+          "iqr_x100": 119,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 34513,
+          "p95_x100": 34513,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5776833,
+          "p95_x100": 5777083,
+          "iqr_x100": 250,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 138644,
+          "p95_x100": 138650,
+          "iqr_x100": 6,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/probe.miss",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3682863,
+          "p95_x100": 3683013,
+          "iqr_x100": 269,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 35413,
+          "p95_x100": 35413,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 6140125,
+          "p95_x100": 6140375,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 147363,
+          "p95_x100": 147369,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/invalid_eid",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3429975,
+          "p95_x100": 3430332,
+          "iqr_x100": 507,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 32913,
+          "p95_x100": 32913,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5718750,
+          "p95_x100": 5719291,
+          "iqr_x100": 791,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 137250,
+          "p95_x100": 137263,
+          "iqr_x100": 19,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_spec_version.cold",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3358587,
+          "p95_x100": 3358618,
+          "iqr_x100": 268,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33612,
+          "p95_x100": 33612,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5599208,
+          "p95_x100": 5599458,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 134381,
+          "p95_x100": 134387,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_impl_id",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3445213,
+          "p95_x100": 3445425,
+          "iqr_x100": 418,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33825,
+          "p95_x100": 33825,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5741666,
+          "p95_x100": 5741958,
+          "iqr_x100": 791,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 137800,
+          "p95_x100": 137807,
+          "iqr_x100": 19,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_impl_version",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3444532,
+          "p95_x100": 3445007,
+          "iqr_x100": 744,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33825,
+          "p95_x100": 33825,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5740375,
+          "p95_x100": 5741166,
+          "iqr_x100": 1291,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 137769,
+          "p95_x100": 137788,
+          "iqr_x100": 31,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_mvendorid",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3483757,
+          "p95_x100": 3483757,
+          "iqr_x100": 325,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 34125,
+          "p95_x100": 34125,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5806000,
+          "p95_x100": 5806000,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 139344,
+          "p95_x100": 139344,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_marchid",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3483757,
+          "p95_x100": 3483757,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 34125,
+          "p95_x100": 34125,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5806000,
+          "p95_x100": 5806000,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 139344,
+          "p95_x100": 139344,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "base/get_mimpid",
+      "group": "base",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3463788,
+          "p95_x100": 3463788,
+          "iqr_x100": 31,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 34025,
+          "p95_x100": 34025,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5772416,
+          "p95_x100": 5772416,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 138538,
+          "p95_x100": 138538,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "time/set_timer",
+      "group": "time",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 4974507,
+          "p95_x100": 4975107,
+          "iqr_x100": 625,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 49513,
+          "p95_x100": 49513,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 8289083,
+          "p95_x100": 8290125,
+          "iqr_x100": 1041,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 198938,
+          "p95_x100": 198963,
+          "iqr_x100": 25,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "time/irq.sbi",
+      "group": "time",
+      "status": "PASS",
+      "unit": "irq",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 5454800,
+          "p95_x100": 5454800,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 53500,
+          "p95_x100": 53500,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 9062500,
+          "p95_x100": 9062500,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 217500,
+          "p95_x100": 217500,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "time/irq.sstc",
+      "group": "time",
+      "status": "SKIPPED",
+      "unit": "irq",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/num_counters",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/get_info",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/config_matching",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/start",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/stop",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/fw_read",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/snapshot_set_shmem",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "pmu/hw_counter",
+      "group": "pmu",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "fwft/get",
+      "group": "fwft",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 5001107,
+          "p95_x100": 5001225,
+          "iqr_x100": 237,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 46513,
+          "p95_x100": 46513,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 8337250,
+          "p95_x100": 8337500,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 200094,
+          "p95_x100": 200100,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "fwft/set",
+      "group": "fwft",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 5237100,
+          "p95_x100": 5237369,
+          "iqr_x100": 387,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 50113,
+          "p95_x100": 50113,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 8721375,
+          "p95_x100": 8721625,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 209313,
+          "p95_x100": 209319,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "sta/set_shmem",
+      "group": "sta",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 7491032,
+          "p95_x100": 7491032,
+          "iqr_x100": 150,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 75206,
+          "p95_x100": 75206,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 12476833,
+          "p95_x100": 12477875,
+          "iqr_x100": 1041,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 299444,
+          "p95_x100": 299469,
+          "iqr_x100": 25,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "nacl/probe_feature",
+      "group": "nacl",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "nacl/set_shmem",
+      "group": "nacl",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "cppc/probe",
+      "group": "cppc",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3506119,
+          "p95_x100": 3506119,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33413,
+          "p95_x100": 33413,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5841958,
+          "p95_x100": 5841958,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 140207,
+          "p95_x100": 140207,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "cppc/read",
+      "group": "cppc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "no_usable_resource",
+      "metrics": {}
+    },
+    {
+      "id": "sse/read_attrs",
+      "group": "sse",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "sse/write_attrs",
+      "group": "sse",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "sse/inject.roundtrip",
+      "group": "sse",
+      "status": "SKIPPED",
+      "unit": "event",
+      "parallel": 1,
+      "skipReason": "extension_unsupported",
+      "metrics": {}
+    },
+    {
+      "id": "dbtr/num_triggers",
+      "group": "dbtr",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3939288,
+          "p95_x100": 3939288,
+          "iqr_x100": 238,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 38913,
+          "p95_x100": 38913,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 6567458,
+          "p95_x100": 6567708,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 157619,
+          "p95_x100": 157625,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "dbtr/set_shmem",
+      "group": "dbtr",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 4915200,
+          "p95_x100": 4915700,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 49100,
+          "p95_x100": 49100,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 8179166,
+          "p95_x100": 8179166,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 196300,
+          "p95_x100": 196300,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "dbtr/read_triggers",
+      "group": "dbtr",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 6329469,
+          "p95_x100": 6329588,
+          "iqr_x100": 238,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 55675,
+          "p95_x100": 55675,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 10546625,
+          "p95_x100": 10546625,
+          "iqr_x100": 500,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 253119,
+          "p95_x100": 253119,
+          "iqr_x100": 12,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "dbtr/install_uninstall",
+      "group": "dbtr",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "no_usable_resource",
+      "metrics": {}
+    },
+    {
+      "id": "dbtr/enable_disable",
+      "group": "dbtr",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "no_usable_resource",
+      "metrics": {}
+    },
+    {
+      "id": "mpxy/get_shmem_size",
+      "group": "mpxy",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3454763,
+          "p95_x100": 3455038,
+          "iqr_x100": 275,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33813,
+          "p95_x100": 33813,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5758083,
+          "p95_x100": 5758625,
+          "iqr_x100": 541,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 138194,
+          "p95_x100": 138207,
+          "iqr_x100": 13,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "mpxy/set_shmem",
+      "group": "mpxy",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 4521175,
+          "p95_x100": 4521300,
+          "iqr_x100": 862,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 43831,
+          "p95_x100": 43831,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 7527375,
+          "p95_x100": 7528916,
+          "iqr_x100": 1833,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 180657,
+          "p95_x100": 180694,
+          "iqr_x100": 44,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "mpxy/get_channel_ids",
+      "group": "mpxy",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 4681107,
+          "p95_x100": 4681613,
+          "iqr_x100": 869,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 44119,
+          "p95_x100": 44119,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 7805750,
+          "p95_x100": 7806541,
+          "iqr_x100": 1583,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 187338,
+          "p95_x100": 187357,
+          "iqr_x100": 38,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "mpxy/read_attrs",
+      "group": "mpxy",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "no_usable_resource",
+      "metrics": {}
+    },
+    {
+      "id": "trap/illegal_csr",
+      "group": "trap_emul",
+      "status": "PASS",
+      "unit": "trap",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 4267382,
+          "p95_x100": 4267625,
+          "iqr_x100": 362,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 39006,
+          "p95_x100": 39006,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 7116166,
+          "p95_x100": 7116666,
+          "iqr_x100": 750,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 170788,
+          "p95_x100": 170800,
+          "iqr_x100": 18,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "trap/misaligned_load",
+      "group": "trap_emul",
+      "status": "PASS",
+      "unit": "load",
+      "parallel": 1,
+      "note": "unverified-no-pmu:heuristic-looks-native",
+      "metrics": {
+        "cycles": {
+          "median_x100": 11194,
+          "p95_x100": 11194,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 275,
+          "p95_x100": 275,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 18000,
+          "p95_x100": 18000,
+          "iqr_x100": 291,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 432,
+          "p95_x100": 432,
+          "iqr_x100": 7,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "trap/misaligned_store",
+      "group": "trap_emul",
+      "status": "PASS",
+      "unit": "store",
+      "parallel": 1,
+      "note": "unverified-no-pmu:heuristic-looks-native",
+      "metrics": {
+        "cycles": {
+          "median_x100": 9450,
+          "p95_x100": 9482,
+          "iqr_x100": 32,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 163,
+          "p95_x100": 163,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 13041,
+          "p95_x100": 13041,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 313,
+          "p95_x100": 313,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "spi/send_ipi.empty",
+      "group": "spi",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 5124900,
+          "p95_x100": 5124925,
+          "iqr_x100": 25,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 49213,
+          "p95_x100": 49213,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 8539583,
+          "p95_x100": 8539583,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 204950,
+          "p95_x100": 204950,
+          "iqr_x100": 0,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "spi/send_ipi.one",
+      "group": "spi",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "spi/send_ipi.all",
+      "group": "spi",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "spi/pingpong",
+      "group": "spi",
+      "status": "SKIPPED",
+      "unit": "one-way-ipi",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.empty",
+      "group": "rfnc",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 7784663,
+          "p95_x100": 7785138,
+          "iqr_x100": 594,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 75013,
+          "p95_x100": 75013,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 12976333,
+          "p95_x100": 12977083,
+          "iqr_x100": 750,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 311432,
+          "p95_x100": 311450,
+          "iqr_x100": 18,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "rfnc/fence_i.self",
+      "group": "rfnc",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 10743244,
+          "p95_x100": 10743275,
+          "iqr_x100": 300,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 102863,
+          "p95_x100": 102863,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 17902875,
+          "p95_x100": 17903125,
+          "iqr_x100": 750,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 429669,
+          "p95_x100": 429675,
+          "iqr_x100": 18,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "rfnc/fence_i.all",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.page.self",
+      "group": "rfnc",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 11751388,
+          "p95_x100": 11751688,
+          "iqr_x100": 481,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 114219,
+          "p95_x100": 114219,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 19583083,
+          "p95_x100": 19583625,
+          "iqr_x100": 791,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 469994,
+          "p95_x100": 470007,
+          "iqr_x100": 19,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "rfnc/sfence_vma.page.all",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.range.all",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma.all",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma_asid.page.all",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/sfence_vma_asid.all",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/hfence_gvma",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/hfence_gvma_vmid",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/hfence_vvma",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "rfnc/hfence_vvma_asid",
+      "group": "rfnc",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "scale/base_ecall",
+      "group": "scale",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 3342819,
+          "p95_x100": 3342875,
+          "iqr_x100": 1400,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 33081,
+          "p95_x100": 33081,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 5568000,
+          "p95_x100": 5568000,
+          "iqr_x100": 2375,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 133632,
+          "p95_x100": 133632,
+          "iqr_x100": 57,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "scale/sfence_vma",
+      "group": "scale",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 11580750,
+          "p95_x100": 11581582,
+          "iqr_x100": 1519,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 112900,
+          "p95_x100": 112900,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 19301583,
+          "p95_x100": 19302875,
+          "iqr_x100": 2583,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 463238,
+          "p95_x100": 463269,
+          "iqr_x100": 62,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "hsm/get_status",
+      "group": "hsm",
+      "status": "PASS",
+      "unit": "call",
+      "parallel": 1,
+      "metrics": {
+        "cycles": {
+          "median_x100": 4247669,
+          "p95_x100": 4247907,
+          "iqr_x100": 269,
+          "is_noisy": false
+        },
+        "instret": {
+          "median_x100": 42613,
+          "p95_x100": 42613,
+          "iqr_x100": 0,
+          "is_noisy": false
+        },
+        "ns": {
+          "median_x100": 7081541,
+          "p95_x100": 7081791,
+          "iqr_x100": 541,
+          "is_noisy": false
+        },
+        "ticks": {
+          "median_x100": 169957,
+          "p95_x100": 169963,
+          "iqr_x100": 13,
+          "is_noisy": false
+        }
+      }
+    },
+    {
+      "id": "hsm/start_stop",
+      "group": "hsm",
+      "status": "SKIPPED",
+      "unit": "start",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "hsm/suspend.retentive",
+      "group": "hsm",
+      "status": "SKIPPED",
+      "unit": "wake",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "hsm/suspend.non_retentive",
+      "group": "hsm",
+      "status": "SKIPPED",
+      "unit": "wake",
+      "parallel": 1,
+      "skipReason": "single_hart_only",
+      "metrics": {}
+    },
+    {
+      "id": "dbcn/write.16b",
+      "group": "dbcn",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "requires_io_flag",
+      "metrics": {}
+    },
+    {
+      "id": "dbcn/write_byte",
+      "group": "dbcn",
+      "status": "SKIPPED",
+      "unit": "byte",
+      "parallel": 1,
+      "skipReason": "requires_io_flag",
+      "metrics": {}
+    },
+    {
+      "id": "dbcn/read.nonblock",
+      "group": "dbcn",
+      "status": "SKIPPED",
+      "unit": "call",
+      "parallel": 1,
+      "skipReason": "requires_io_flag",
+      "metrics": {}
+    },
+    {
+      "id": "susp/system_suspend",
+      "group": "susp",
+      "status": "SKIPPED",
+      "unit": "suspend",
+      "parallel": 1,
+      "skipReason": "requires_destructive_flag",
+      "metrics": {}
+    }
+  ],
+  "runDate": "2026-12-19",
+  "previousDay": null
+}
