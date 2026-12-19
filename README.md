@@ -37,3 +37,5 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 [EIC7700X 页面](https://perf.rustsbi.com/?machine=eic7700x-board) 展示 EBC7700 SBC A1 的四核 RustSBI 实测。ci1 通过串口加载动态固件、精简设备树和 quick 模式的 mbench。首份报告在 WayEnable 为 0 时采集，L3 启用一路（256 KiB）。mbench 的板级补丁在输出结束后触发冷复位，CI 确认串口返回 M 模式 U-Boot。CNB 每天北京时间 03:15 依次运行 RustSBI 和上游 OpenSBI，也可用 web_trigger_eic7700x_board 手动触发。结果保存在 [perf-eic7700x-board-results](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-eic7700x-board-results)。
 
 [V821 页面](https://perf.rustsbi.com/?machine=v821-board) 展示 Yuzuki Neko 的单核 RV64 实测。ci1 通过串口将 RustSBI 动态固件、设备树和 quick 模式的 mbench 载入内存。测试结束后通过看门狗复位，确认返回 U-Boot 后发布结果。每天北京时间 03:15 触发，也可以手动运行 `web_trigger_v821_board`。结果分支为 `perf-v821-board-results`。
+
+[V821 RV32 页面](https://perf.rustsbi.com/?machine=v821-rv32-board) 展示同一块板上的 RV32 RustSBI 和 OpenSBI 数据。每天北京时间 03:15 与 RV64 任务一起触发，共用串口队列。可手动运行 `web_trigger_v821_rv32_board`，结果分支为 `perf-v821-rv32-board-results`。

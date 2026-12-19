@@ -51,7 +51,7 @@ jobs:
               .schemaVersion == 1 and .machine == $machine and
               (.finishedAt | type == "string") and
               (((.buildUrl // "") | startswith("https://cnb.cool/rustsbi/rustsbi/-/build/logs/")) or
-               (($machine == "k1-board" or $machine == "v821-board" or $machine == "eic7700x-board") and .source == "ci1" and .buildUrl == null and
+               (($machine == "k1-board" or $machine == "v821-board" or $machine == "v821-rv32-board" or $machine == "eic7700x-board") and .source == "ci1" and .buildUrl == null and
                 .sampling.runs.opensbi.consoleReady == true and .sampling.runs.rustsbi.consoleReady == true and
                 .sampling.runs.opensbi.sha256.kernel == .sampling.runs.rustsbi.sha256.kernel)) and
               (.benchmarks | type == "array" and length > 0) and
@@ -64,9 +64,10 @@ jobs:
           }
           refresh perf-results virt dist/latest.json
           refresh perf-k3-results k3-pico-itx dist/k3/latest.json
-          mkdir -p dist/eic7700x-board dist/v821-board dist/k1-board dist/k3-board
+          mkdir -p dist/eic7700x-board dist/v821-board dist/v821-rv32-board dist/k1-board dist/k3-board
           refresh perf-eic7700x-board-results eic7700x-board dist/eic7700x-board/latest.json
           refresh perf-v821-board-results v821-board dist/v821-board/latest.json
+          refresh perf-v821-rv32-board-results v821-rv32-board dist/v821-rv32-board/latest.json
           refresh perf-k1-board-results k1-board dist/k1-board/latest.json
           refresh perf-k3-board-results k3-board dist/k3-board/latest.json
           if ! git diff --cached --quiet; then
@@ -111,6 +112,9 @@ jobs:
           fi
           if [[ -f dist/v821-board/latest.json ]]; then
             history perf-v821-board-results dist/v821-board
+          fi
+          if [[ -f dist/v821-rv32-board/latest.json ]]; then
+            history perf-v821-rv32-board-results dist/v821-rv32-board
           fi
           if [[ -f dist/k1-board/latest.json ]]; then
             history perf-k1-board-results dist/k1-board

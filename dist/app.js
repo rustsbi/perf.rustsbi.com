@@ -274,7 +274,7 @@ function showReport(report) {
     byId('timing-note').textContent = eic
       ? '通过串口加载，在四核 SiFive P550 上运行 quick 测试。L3 保留上电配置，启用 1 路（256 KiB）。'
       : neko
-      ? '串口加载到内存，在玄铁 C907 单核上运行 RV64 quick 测试。'
+      ? `串口加载到内存，在玄铁 C907 单核上运行 ${rv32 ? 'RV32' : 'RV64'} quick 测试。`
       : k1
       ? '串口加载，使用适配 K1 的 mbench。两种固件的设备树仅串口配置不同。8 hart 为板上配置，实际参与数视从核启动情况而定。'
       : '每种固件各冷启动一次，实测耗时可能受板上频率和温度变化影响。';
@@ -356,10 +356,11 @@ for (const button of document.querySelectorAll('[data-sort]')) {
 const platform = new URLSearchParams(location.search).get('machine');
 const k3 = platform === 'qemu-k3-pico-itx';
 const k1 = platform === 'k1-board';
-const neko = platform === 'v821-board';
+const rv32 = platform === 'v821-rv32-board';
+const neko = rv32 || platform === 'v821-board';
 const eic = platform === 'eic7700x-board';
 const board = eic || neko || k1 || platform === 'k3-board';
-const boardLabel = eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? '全志 V821 实板 · Yuzuki Neko' : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
+const boardLabel = eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 V821 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
 const reportPath = board ? `./${machine}/latest.json` : k3 ? './k3/latest.json' : './latest.json';
 byId(machine).setAttribute('aria-current', 'page');
