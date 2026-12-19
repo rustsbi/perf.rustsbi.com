@@ -257,7 +257,7 @@ function showReport(report) {
   }
   byId('opensbi-version').textContent = report.openSbi?.version?.replace(/^OpenSBI\s+/, '') || '—';
   if (/^[0-9a-f]{40}$/.test(report.openSbi?.commit || '')) {
-    setCommit('opensbi-commit', board ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
+    setCommit('opensbi-commit', board && !k1 ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
     byId('opensbi-commit').hidden = false;
   }
   const target = board ? boardLabel : 'QEMU ' + report.machine + (k3 ? ' (X100 +PMP)' : '');
@@ -274,7 +274,7 @@ function showReport(report) {
     byId('timing-note').textContent = neko
       ? '串口加载到内存，在玄铁 C907 单核上运行 RV64 quick 测试。'
       : k1
-      ? '串口加载，使用适配 K1 的 mbench。8 hart 为板上配置，实际参与数视从核启动情况而定。'
+      ? '串口加载，使用适配 K1 的 mbench。两种固件的设备树仅串口配置不同。8 hart 为板上配置，实际参与数视从核启动情况而定。'
       : '每种固件各冷启动一次，实测耗时可能受板上频率和温度变化影响。';
     const note = byId('board-note');
     note.hidden = false;
