@@ -170,7 +170,9 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
       heading.append(element('code', entry.id), element('span', `${entry.parallel} hart`));
       group.append(heading);
 
-      for (const [i, style] of series.entries()) {
+      for (const [i, item] of series.entries()) {
+        const style = i === 2 && !report.previousDay && report.revisionBaseline
+          ? { ...item, label: '前日补测' } : item;
         if (style.id === 'opensbi' && !report.openSbi) continue;
         const value = values[i];
         const row = element(value === null ? 'div' : 'button', undefined, `bar-row series-${style.id}`);
@@ -192,7 +194,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
           row.type = 'button';
           row.dataset.benchmark = key;
           row.setAttribute('aria-label', `${entry.id}，${entry.parallel} hart，${style.label}，${formatMeasurement(value)} ${metricNames[metric]}，查看结果`);
-          const run = i === 2 ? report.previousDay : report;
+          const run = i === 2 ? (report.previousDay ?? report.revisionBaseline) : report;
           const commit = i === 1 ? report.openSbi?.commit : run.rustsbiCommit;
           attachTooltip(row, entry.id, [
             ['数据', style.label], ['日期', run.runDate],

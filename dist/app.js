@@ -118,13 +118,22 @@ function comparisonCell(reference) {
 }
 
 function showPreviousDay(report) {
-  const previous = report.previousDay;
+  const previous = report.previousDay ?? report.revisionBaseline;
   const note = byId('previous-note');
   if (!previous) {
     note.textContent = '前一日暂无成功的基准记录。';
     return;
   }
   state.previous = new Map(previous.benchmarks.map(entry => [benchmarkKey(entry), entry]));
+  if (!report.previousDay) {
+    note.textContent = previous.revisionDate + ' 版本于 ' + previous.runDate + ' 补测。'
+      + (previous.rustsbiCommit === report.rustsbiCommit ? '两次使用相同的 RustSBI 提交，差异反映运行波动。' : '');
+    byId('comparison-caption').textContent = '前日版本补测';
+    document.querySelector('[data-sort="previous-change"]').setAttribute('aria-label', '按前日版本补测对比百分比排序');
+    byId('comparison-faster').textContent = '较补测提升';
+    byId('comparison-slower').textContent = '较补测下降';
+    return;
+  }
   note.textContent = '前一日基准：' + previous.runDate + '（北京时间）'
     + (sameConfiguration(previous, report) ? '。' : '。两日测试配置不同，变化幅度包含环境差异。');
 }
@@ -224,7 +233,7 @@ function renderRows() {
     median.append(
       medianChange(medianDelta(entry, baseline, state.metric), '对 OpenSBI'),
       medianChange(comparisonDelta(entry, reference, state.metric, paired),
-        paired ? '对同次基准' : '对前一日',
+        paired ? '对同次基准' : state.report.revisionBaseline && !state.report.previousDay ? '对补测' : '对前一日',
         paired ? entry.pairedMetrics?.[state.metric] : null),
     );
     row.append(name, parallel, status, median, element('td', measure(entry, 'p95_x100'), 'number'),
@@ -257,7 +266,7 @@ function showReport(report) {
   }
   byId('opensbi-version').textContent = report.openSbi?.version?.replace(/^OpenSBI\s+/, '') || '—';
   if (/^[0-9a-f]{40}$/.test(report.openSbi?.commit || '')) {
-    setCommit('opensbi-commit', board && !k1 ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
+    setCommit('opensbi-commit', board && !k1 && !neko ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
     byId('opensbi-commit').hidden = false;
   }
   const target = board ? boardLabel : 'QEMU ' + report.machine + (k3 ? ' (X100 +PMP)' : '');
@@ -284,7 +293,7 @@ function showReport(report) {
         .forEach(control => { control.hidden = true; });
       note.textContent = `RustSBI 单次实测，共 ${report.summary.total} 项，失败 ${report.summary.failed} 项。暂无 OpenSBI 对照。`;
     } else {
-      note.textContent = '两种固件各运行一次，共用同一份 mbench。RustSBI 报告 ' + report.summary.total
+      note.textContent = '本次对照中两种固件各运行一次，共用同一份 mbench。RustSBI 报告 ' + report.summary.total
       + ' 项，失败 ' + report.summary.failed + ' 项。OpenSBI 报告 ' + report.openSbi.summary.total
       + ' 项，失败 ' + report.openSbi.summary.failed + ' 项。缺失的测量值不参与比较。';
     }
