@@ -125,16 +125,7 @@ function showPreviousDay(report) {
     return;
   }
   state.previous = new Map(previous.benchmarks.map(entry => [benchmarkKey(entry), entry]));
-  if (!report.previousDay) {
-    note.textContent = previous.revisionDate + ' 版本于 ' + previous.runDate + ' 补测。'
-      + (previous.rustsbiCommit === report.rustsbiCommit ? '两次使用相同的 RustSBI 提交，差异反映运行波动。' : '');
-    byId('comparison-caption').textContent = '前日版本补测';
-    document.querySelector('[data-sort="previous-change"]').setAttribute('aria-label', '按前日版本补测对比百分比排序');
-    byId('comparison-faster').textContent = '较补测提升';
-    byId('comparison-slower').textContent = '较补测下降';
-    return;
-  }
-  note.textContent = '前一日基准：' + previous.runDate + '（北京时间）'
+  note.textContent = '前一日基准：' + (previous.revisionDate ?? previous.runDate) + '（北京时间）'
     + (sameConfiguration(previous, report) ? '。' : '。两日测试配置不同，变化幅度包含环境差异。');
 }
 
@@ -233,7 +224,7 @@ function renderRows() {
     median.append(
       medianChange(medianDelta(entry, baseline, state.metric), '对 OpenSBI'),
       medianChange(comparisonDelta(entry, reference, state.metric, paired),
-        paired ? '对同次基准' : state.report.revisionBaseline && !state.report.previousDay ? '对补测' : '对前一日',
+        paired ? '对同次基准' : '对前一日',
         paired ? entry.pairedMetrics?.[state.metric] : null),
     );
     row.append(name, parallel, status, median, element('td', measure(entry, 'p95_x100'), 'number'),

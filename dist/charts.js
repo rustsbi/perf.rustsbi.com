@@ -170,9 +170,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
       heading.append(element('code', entry.id), element('span', `${entry.parallel} hart`));
       group.append(heading);
 
-      for (const [i, item] of series.entries()) {
-        const style = i === 2 && !report.previousDay && report.revisionBaseline
-          ? { ...item, label: '前日补测' } : item;
+      for (const [i, style] of series.entries()) {
         if (style.id === 'opensbi' && !report.openSbi) continue;
         const value = values[i];
         const row = element(value === null ? 'div' : 'button', undefined, `bar-row series-${style.id}`);
@@ -197,7 +195,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
           const run = i === 2 ? (report.previousDay ?? report.revisionBaseline) : report;
           const commit = i === 1 ? report.openSbi?.commit : run.rustsbiCommit;
           attachTooltip(row, entry.id, [
-            ['数据', style.label], ['日期', run.runDate],
+            ['数据', style.label], ['日期', run.revisionDate ?? run.runDate],
             ['中位数', tooltipValue(samples[i], metric, 'median_x100')],
             ['P95', tooltipValue(samples[i], metric, 'p95_x100')],
             ['提交', commit?.slice(0, 8)], ...configurationDetails(run, entry),
@@ -295,7 +293,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
       });
       button.setAttribute('aria-label', [run.runDate, ...details.map(([label, value]) => `${label} ${value}`)].join('，'));
       const show = attachTooltip(button, entry.id, [
-        ['日期', run.runDate], ...details,
+        ['日期', run.revisionDate ?? run.runDate], ...details,
         ['RustSBI 提交', run.rustsbiCommit?.slice(0, 8)],
         ['OpenSBI 提交', run.openSbi?.commit?.slice(0, 8)], ...configurationDetails(run, entry),
       ], anchor);
