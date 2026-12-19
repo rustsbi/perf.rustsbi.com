@@ -257,7 +257,7 @@ function showReport(report) {
   }
   byId('opensbi-version').textContent = report.openSbi?.version?.replace(/^OpenSBI\s+/, '') || '—';
   if (/^[0-9a-f]{40}$/.test(report.openSbi?.commit || '')) {
-    setCommit('opensbi-commit', board && !k1 && !neko ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
+    setCommit('opensbi-commit', board && !k1 && !neko && !eic ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
     byId('opensbi-commit').hidden = false;
   }
   const target = board ? boardLabel : 'QEMU ' + report.machine + (k3 ? ' (X100 +PMP)' : '');
@@ -271,7 +271,9 @@ function showReport(report) {
   setCommit('mbench-commit', 'rustsbi/mbench', report.mbenchCommit);
   if (board) {
     byId('qemu-revision').hidden = true;
-    byId('timing-note').textContent = neko
+    byId('timing-note').textContent = eic
+      ? '通过串口加载，在四核 SiFive P550 上运行 quick 测试。L3 保留上电配置，启用 1 路（256 KiB）。'
+      : neko
       ? '串口加载到内存，在玄铁 C907 单核上运行 RV64 quick 测试。'
       : k1
       ? '串口加载，使用适配 K1 的 mbench。两种固件的设备树仅串口配置不同。8 hart 为板上配置，实际参与数视从核启动情况而定。'
@@ -355,8 +357,9 @@ const platform = new URLSearchParams(location.search).get('machine');
 const k3 = platform === 'qemu-k3-pico-itx';
 const k1 = platform === 'k1-board';
 const neko = platform === 'v821-board';
-const board = neko || k1 || platform === 'k3-board';
-const boardLabel = neko ? '全志 V821 实板 · Yuzuki Neko' : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
+const eic = platform === 'eic7700x-board';
+const board = eic || neko || k1 || platform === 'k3-board';
+const boardLabel = eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? '全志 V821 实板 · Yuzuki Neko' : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
 const reportPath = board ? `./${machine}/latest.json` : k3 ? './k3/latest.json' : './latest.json';
 byId(machine).setAttribute('aria-current', 'page');
