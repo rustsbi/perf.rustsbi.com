@@ -110,6 +110,7 @@ function columnValue(entry, column) {
 }
 
 function comparisonCell(reference) {
+  if (reference?.status === 'MIXED') return element('td', '状态不一致', 'number');
   if (reference?.status === 'FAIL') return element('td', '失败', 'number');
   const text = metricFor(reference, 'median_x100') === null
     ? '—'
@@ -210,7 +211,7 @@ function renderRows() {
       parallel.append(element('span', '跨核', 'row-note'));
     }
     const kind = statuses[entry.status];
-    const label = entry.status === 'NOT_RUN' ? '未运行' : entry.status.startsWith('SKIP') ? '跳过' : entry.status;
+    const label = entry.status === 'MIXED' ? '状态不一致' : entry.status === 'NOT_RUN' ? '未运行' : entry.status.startsWith('SKIP') ? '跳过' : entry.status;
     status.append(element('span', kind || label,
       'status-label ' + (kind ? 'status-effective' : 'status-skipped')));
     if (!kind) status.title = entry.status;
@@ -277,7 +278,7 @@ function showReport(report) {
       ? `串口加载到内存，在玄铁 C907 单核上运行 ${rv32 ? 'RV32' : 'RV64'} quick 测试。`
       : k1
       ? '串口加载，使用适配 K1 的 mbench。两种固件的设备树仅串口配置不同。8 hart 为板上配置，实际参与数视从核启动情况而定。'
-      : '每种固件各冷启动一次，实测耗时可能受板上频率和温度变化影响。';
+      : '每次测试后断电，实测耗时可能受板上频率和温度变化影响。';
     const note = byId('board-note');
     note.hidden = false;
     if (!report.openSbi) {
@@ -286,11 +287,16 @@ function showReport(report) {
         .forEach(control => { control.hidden = true; });
       note.textContent = `RustSBI 单次实测，共 ${report.summary.total} 项，失败 ${report.summary.failed} 项。暂无 OpenSBI 对照。`;
     } else {
-      note.textContent = '本次对照中两种固件各运行一次，共用同一份 mbench。RustSBI 报告 ' + report.summary.total
-      + ' 项，失败 ' + report.summary.failed + ' 项。OpenSBI 报告 ' + report.openSbi.summary.total
-      + ' 项，失败 ' + report.openSbi.summary.failed + ' 项。缺失的测量值不参与比较。';
+      const boots = report.sampling?.boots ?? 1;
+      const sampling = boots > 1
+        ? `两种固件各预热 1 次，再交错测量 ${boots} 轮。中位数和 P95 分别取各轮对应指标的中位数。`
+        : '两种固件各运行一次。';
+      const describe = (name, summary) => `${name} 共 ${summary.total} 项，失败 ${summary.failed} 项`
+        + (summary.mixed ? `，跨轮状态不一致 ${summary.mixed} 项` : '') + '。';
+      note.textContent = sampling + describe('RustSBI', report.summary) + describe('OpenSBI', report.openSbi.summary)
+        + '缺失或状态不一致的项目不参与比较。';
     }
-    if (k1 && report.sampling?.runs?.rustsbi?.summary?.quarantine_warnings) {
+    if (k1 && Object.values(report.sampling?.runs ?? {}).some(run => run.summary?.quarantine_warnings)) {
       note.textContent += '本轮出现 hart 隔离警告，请结合串口记录解读多核结果。';
     }
   } else {

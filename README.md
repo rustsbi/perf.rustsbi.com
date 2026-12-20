@@ -20,15 +20,19 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 
 使用 Process Mission QEMU 的 `k3-pico-itx` 默认 8 个 X100 hart 和 2 GiB RAM，加载校验过的 SDK 设备树。该版本的 X100 模型默认不提供 PMP，且不允许命令行开启。工作流编译 QEMU 时为 X100 启用 PMP，并在设备树中补充 32 MiB 固件 RAM。三组固件使用同一模拟器和设备树。动态固件位于 `0x100000000`，mbench ELF 位于 `0x102000000`。验证通过后将[最新报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-k3-results/latest.json)、每日归档和原始日志写入 CNB 的 `perf-k3-results` 分支。Pages 部署时从各自的归档生成各平台的历史文件。
 
+## 实板采样
+
+K1、K3、EIC7700X、V821 RV32 和 V821 RV64 各自使用同一份 mbench 对比两种固件。RustSBI 和 OpenSBI 各预热一次，再交错测量十轮，每轮交换先启动的固件。预热不计入统计。每项的中位数与 P95 分别取十轮对应指标的中位数。跨轮状态不一致的项目不计算耗时。旧的单次报告仍按原采样次数展示。
+
 ## SpacemiT K3 实板
 
-[实板页面](https://perf.rustsbi.com/?machine=k3-board) 每天北京时间 03:15 与两个 QEMU 目标一起触发，也可通过 `web_trigger_k3_board` 手动运行。由 ci1 依次冷启动 RustSBI 和 [SpacemiT OpenSBI](https://github.com/spacemit-com/opensbi/tree/61cd5319681ead5d8cd025b64df1ef78a8731712)，每种固件运行一次，使用同一份 mbench。U-Boot 只加载到 RAM，每次结束后断电。
+[实板页面](https://perf.rustsbi.com/?machine=k3-board) 每天北京时间 03:15 与两个 QEMU 目标一起触发，也可通过 `web_trigger_k3_board` 手动运行。由 ci1 依次冷启动 RustSBI 和 [SpacemiT OpenSBI](https://github.com/spacemit-com/opensbi/tree/61cd5319681ead5d8cd025b64df1ef78a8731712)，使用同一份 mbench。U-Boot 只加载到 RAM，每次结束后断电。
 
 [实板报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-k3-board-results/latest.json) 独立保存在 `perf-k3-board-results`。下载包只包含 mbench 串口帧与运行清单。测试失败与跳过分开计数。缺少完整结束记录、镜像校验失败或未确认断电时保留上次报告。
 
 ## SpacemiT K1 实板
 
-[K1 页面](https://perf.rustsbi.com/?machine=k1-board) 展示 MUSE Card V20 的 RustSBI 单次实测。ci1 通过串口加载动态固件和 quick 模式的 mbench。板上配置为 8 hart、24 MHz 时基。从核启动超时时，报告保留失败和跳过的项目。没有完整的 OpenSBI 测量时不计算对照百分比。
+[K1 页面](https://perf.rustsbi.com/?machine=k1-board) 展示 MUSE Card V20 的 RustSBI 和 OpenSBI 实测。ci1 通过串口加载动态固件和 quick 模式的 mbench。板上配置为 8 hart、24 MHz 时基。从核启动超时时，报告保留失败和跳过的项目。没有完整的 OpenSBI 测量时不计算对照百分比。
 
 每天北京时间 03:15 触发，也可用 CNB 的 web_trigger_k1_board 手动运行。[独立归档](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-k1-board-results) 用于生成 14 天趋势。首份报告来自 2026-12-18 的 ci1 实测，随站点提供脱敏后的 mbench 帧和镜像摘要。后续 CNB 报告提供对应的构建和串口记录链接。
 
