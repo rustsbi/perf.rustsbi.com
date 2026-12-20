@@ -362,11 +362,11 @@ for (const button of document.querySelectorAll('[data-sort]')) {
 const platform = new URLSearchParams(location.search).get('machine');
 const k3 = platform === 'qemu-k3-pico-itx';
 const k1 = platform === 'k1-board';
-const rv32 = platform === 'v821-rv32-board';
-const neko = rv32 || platform === 'v821-board';
+const rv32 = platform === 'f101-rv32-board';
+const neko = rv32 || platform === 'f101-board';
 const eic = platform === 'eic7700x-board';
 const board = eic || neko || k1 || platform === 'k3-board';
-const boardLabel = eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 V821 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
+const boardLabel = eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
 const reportPath = board ? `./${machine}/latest.json` : k3 ? './k3/latest.json' : './latest.json';
 byId(machine).setAttribute('aria-current', 'page');

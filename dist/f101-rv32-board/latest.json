@@ -4,7 +4,7 @@
   "buildUrl": "https://cnb.cool/rustsbi/rustsbi/-/build/logs/cnb-ukv-1ka7rl89o",
   "rustsbiCommit": "82ea2429f5a6e5e64c4e5ac4dcfe86573e24a02b",
   "mbenchCommit": "edb1ec70109b5e585cfd88647b8802680c4b9ca3",
-  "machine": "v821-rv32-board",
+  "machine": "f101-rv32-board",
   "bootMode": "dynamic",
   "hartCount": 1,
   "profile": "quick",

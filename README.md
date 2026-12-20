@@ -22,7 +22,7 @@ CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json �
 
 ## 实板采样
 
-K1、K3、EIC7700X、V821 RV32 和 V821 RV64 各自使用同一份 mbench 对比两种固件。RustSBI 和 OpenSBI 各预热一次，再交错测量十轮，每轮交换先启动的固件。预热不计入统计。每项的中位数与 P95 分别取十轮对应指标的中位数。跨轮状态不一致的项目不计算耗时。旧的单次报告仍按原采样次数展示。
+K1、K3、EIC7700X、F101 RV32 和 F101 RV64 各自使用同一份 mbench 对比两种固件。RustSBI 和 OpenSBI 各预热一次，再交错测量十轮，每轮交换先启动的固件。预热不计入统计。每项的中位数与 P95 分别取十轮对应指标的中位数。跨轮状态不一致的项目不计算耗时。旧的单次报告仍按原采样次数展示。
 
 ## SpacemiT K3 实板
 
@@ -36,10 +36,10 @@ K1、K3、EIC7700X、V821 RV32 和 V821 RV64 各自使用同一份 mbench 对比
 
 每天北京时间 03:15 触发，也可用 CNB 的 web_trigger_k1_board 手动运行。[独立归档](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-k1-board-results) 用于生成 14 天趋势。首份报告来自 2026-12-18 的 ci1 实测，随站点提供脱敏后的 mbench 帧和镜像摘要。后续 CNB 报告提供对应的构建和串口记录链接。
 
-## 全志 V821 实板
+## 全志 F101 实板
 
 [EIC7700X 页面](https://perf.rustsbi.com/?machine=eic7700x-board) 展示 EBC7700 SBC A1 的四核 RustSBI 实测。ci1 通过串口加载动态固件、精简设备树和 quick 模式的 mbench。首份报告在 WayEnable 为 0 时采集，L3 启用一路（256 KiB）。mbench 的板级补丁在输出结束后触发冷复位，CI 确认串口返回 M 模式 U-Boot。CNB 每天北京时间 03:15 依次运行 RustSBI 和上游 OpenSBI，也可用 web_trigger_eic7700x_board 手动触发。结果保存在 [perf-eic7700x-board-results](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-eic7700x-board-results)。
 
-[V821 页面](https://perf.rustsbi.com/?machine=v821-board) 展示 Yuzuki Neko 的单核 RV64 实测。ci1 通过串口将 RustSBI 动态固件、设备树和 quick 模式的 mbench 载入内存。测试结束后通过看门狗复位，确认返回 U-Boot 后发布结果。每天北京时间 03:15 触发，也可以手动运行 `web_trigger_v821_board`。结果分支为 `perf-v821-board-results`。
+[F101 页面](https://perf.rustsbi.com/?machine=f101-board) 展示 Yuzuki Neko 的单核 RV64 实测。ci1 通过串口将 RustSBI 动态固件、设备树和 quick 模式的 mbench 载入内存。测试结束后通过看门狗复位，确认返回 U-Boot 后发布结果。每天北京时间 03:15 触发，也可以手动运行 `web_trigger_f101_board`。结果分支为 `perf-f101-board-results`。
 
-[V821 RV32 页面](https://perf.rustsbi.com/?machine=v821-rv32-board) 展示同一块板上的 RV32 RustSBI 和 OpenSBI 数据。每天北京时间 03:15 与 RV64 任务一起触发，共用串口队列。可手动运行 `web_trigger_v821_rv32_board`，结果分支为 `perf-v821-rv32-board-results`。
+[F101 RV32 页面](https://perf.rustsbi.com/?machine=f101-rv32-board) 展示同一块板上的 RV32 RustSBI 和 OpenSBI 数据。每天北京时间 03:15 与 RV64 任务一起触发，共用串口队列。可手动运行 `web_trigger_f101_rv32_board`，结果分支为 `perf-f101-rv32-board-results`。
