@@ -272,7 +272,9 @@ function showReport(report) {
   setCommit('mbench-commit', 'rustsbi/mbench', report.mbenchCommit);
   if (board) {
     byId('qemu-revision').hidden = true;
-    byId('timing-note').textContent = d1
+    byId('timing-note').textContent = k230
+      ? '通过 CPU0 调试串口加载，在玄铁 C908 单核上运行 RV64 quick 测试，时基为 27 MHz。'
+      : d1
       ? '通过串口加载，在玄铁 C906 单核上运行 RV64 quick 测试，时基为 24 MHz。'
       : eic
       ? '通过串口加载，在四核 SiFive P550 上运行 quick 测试。L3 保留上电配置，启用 1 路（256 KiB）。'
@@ -295,7 +297,8 @@ function showReport(report) {
         : '两种固件各运行一次。';
       const describe = (name, summary) => `${name} 共 ${summary.total} 项，失败 ${summary.failed} 项`
         + (summary.mixed ? `，跨轮状态不一致 ${summary.mixed} 项` : '') + '。';
-      note.textContent = sampling + describe('RustSBI', report.summary) + describe('OpenSBI', report.openSbi.summary)
+      const source = k230 && report.source === 'local' ? '本机串口实测。' : '';
+      note.textContent = source + sampling + describe('RustSBI', report.summary) + describe('OpenSBI', report.openSbi.summary)
         + '缺失或状态不一致的项目不参与比较。';
     }
     if (k1 && Object.values(report.sampling?.runs ?? {}).some(run => run.summary?.quarantine_warnings)) {
@@ -368,8 +371,9 @@ const rv32 = platform === 'f101-rv32-board';
 const neko = rv32 || platform === 'f101-board';
 const eic = platform === 'eic7700x-board';
 const d1 = platform === 'd1-board';
-const board = d1 || eic || neko || k1 || platform === 'k3-board';
-const boardLabel = d1 ? '全志 D1 实板 · LCPI D1 V1.3' : eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
+const k230 = platform === 'k230-board';
+const board = k230 || d1 || eic || neko || k1 || platform === 'k3-board';
+const boardLabel = k230 ? '嘉楠 K230 实板 · 01Studio CanMV CPU0' : d1 ? '全志 D1 实板 · LCPI D1 V1.3' : eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
 const reportPath = board ? `./${machine}/latest.json` : k3 ? './k3/latest.json' : './latest.json';
 byId(machine).setAttribute('aria-current', 'page');

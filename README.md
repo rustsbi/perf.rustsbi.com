@@ -49,3 +49,7 @@ CNB 每天北京时间 03:15 运行，也可手动触发 web_trigger_d1_board。
 [F101 页面](https://perf.rustsbi.com/?machine=f101-board) 展示 Yuzuki Neko 的单核 RV64 实测。ci1 通过串口将 RustSBI 动态固件、设备树和 quick 模式的 mbench 载入内存。测试结束后通过看门狗复位，确认返回 U-Boot 后发布结果。每天北京时间 03:15 触发，也可以手动运行 `web_trigger_f101_board`。结果分支为 `perf-f101-board-results`。
 
 [F101 RV32 页面](https://perf.rustsbi.com/?machine=f101-rv32-board) 展示同一块板上的 RV32 RustSBI 和 OpenSBI 数据。每天北京时间 03:15 与 RV64 任务一起触发，共用串口队列。可手动运行 `web_trigger_f101_rv32_board`，结果分支为 `perf-f101-rv32-board-results`。
+
+## 嘉楠 K230 实板
+
+[K230 页面](https://perf.rustsbi.com/?machine=k230-board) 从 CNB 的 `perf-k230-board-results` 分支读取报告和历史记录。使用 01Studio CanMV 的 CPU0（玄铁 C908），通过 UART0 加载固件，同一份设备树和 mbench 用于 RustSBI 与 OpenSBI。首份有效报告发布前，页面显示暂无报告。
