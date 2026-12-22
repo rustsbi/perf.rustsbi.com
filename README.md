@@ -36,6 +36,12 @@ K1、K3、EIC7700X、F101 RV32 和 F101 RV64 各自使用同一份 mbench 对比
 
 每天北京时间 03:15 触发，也可用 CNB 的 web_trigger_k1_board 手动运行。[独立归档](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-k1-board-results) 用于生成 14 天趋势。首份报告来自 2026-12-18 的 ci1 实测，随站点提供脱敏后的 mbench 帧和镜像摘要。后续 CNB 报告提供对应的构建和串口记录链接。
 
+## 全志 D1 实板
+
+[D1 页面](https://perf.rustsbi.com/?machine=d1-board) 展示 LCPI D1 V1.3 上玄铁 C906 单核的 RV64 quick 测试。ci1 使用同一份设备树和 mbench 镜像，分别预热 RustSBI 和 OpenSBI，再交错测量十轮。每次启动结束后检查串口是否返回 U-Boot。
+
+CNB 每天北京时间 03:15 运行，也可手动触发 web_trigger_d1_board。站点从 [perf-d1-board-results](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-d1-board-results) 刷新报告和历史曲线。
+
 ## 全志 F101 实板
 
 [EIC7700X 页面](https://perf.rustsbi.com/?machine=eic7700x-board) 展示 EBC7700 SBC A1 的四核 RustSBI 实测。ci1 通过串口加载动态固件、精简设备树和 quick 模式的 mbench。首份报告在 WayEnable 为 0 时采集，L3 启用一路（256 KiB）。mbench 的板级补丁在输出结束后触发冷复位，CI 确认串口返回 M 模式 U-Boot。CNB 每天北京时间 03:15 依次运行 RustSBI 和上游 OpenSBI，也可用 web_trigger_eic7700x_board 手动触发。结果保存在 [perf-eic7700x-board-results](https://cnb.cool/rustsbi/rustsbi/-/tree/perf-eic7700x-board-results)。

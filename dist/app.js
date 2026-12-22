@@ -258,7 +258,7 @@ function showReport(report) {
   }
   byId('opensbi-version').textContent = report.openSbi?.version?.replace(/^OpenSBI\s+/, '') || '—';
   if (/^[0-9a-f]{40}$/.test(report.openSbi?.commit || '')) {
-    setCommit('opensbi-commit', board && !k1 && !neko && !eic ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
+    setCommit('opensbi-commit', platform === 'k3-board' ? 'spacemit-com/opensbi' : 'riscv-software-src/opensbi', report.openSbi.commit);
     byId('opensbi-commit').hidden = false;
   }
   const target = board ? boardLabel : 'QEMU ' + report.machine + (k3 ? ' (X100 +PMP)' : '');
@@ -272,7 +272,9 @@ function showReport(report) {
   setCommit('mbench-commit', 'rustsbi/mbench', report.mbenchCommit);
   if (board) {
     byId('qemu-revision').hidden = true;
-    byId('timing-note').textContent = eic
+    byId('timing-note').textContent = d1
+      ? '通过串口加载，在玄铁 C906 单核上运行 RV64 quick 测试，时基为 24 MHz。'
+      : eic
       ? '通过串口加载，在四核 SiFive P550 上运行 quick 测试。L3 保留上电配置，启用 1 路（256 KiB）。'
       : neko
       ? `串口加载到内存，在玄铁 C907 单核上运行 ${rv32 ? 'RV32' : 'RV64'} quick 测试。`
@@ -365,8 +367,9 @@ const k1 = platform === 'k1-board';
 const rv32 = platform === 'f101-rv32-board';
 const neko = rv32 || platform === 'f101-board';
 const eic = platform === 'eic7700x-board';
-const board = eic || neko || k1 || platform === 'k3-board';
-const boardLabel = eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
+const d1 = platform === 'd1-board';
+const board = d1 || eic || neko || k1 || platform === 'k3-board';
+const boardLabel = d1 ? '全志 D1 实板 · LCPI D1 V1.3' : eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
 const reportPath = board ? `./${machine}/latest.json` : k3 ? './k3/latest.json' : './latest.json';
 byId(machine).setAttribute('aria-current', 'page');

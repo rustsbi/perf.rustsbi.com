@@ -60,6 +60,7 @@ function configurationDetails(run, benchmark) {
   return [
     ['并行', `${benchmark.parallel} hart`],
     run.machine === 'eic7700x-board' ? ['实板', 'ESWIN EIC7700X EBC7700'] :
+    run.machine === 'd1-board' ? ['实板', '全志 D1 LCPI D1 V1.3'] :
     run.machine === 'f101-board' ? ['实板', '全志 F101 RV64 Yuzuki Neko'] :
     run.machine === 'f101-rv32-board' ? ['实板', '全志 F101 RV32 Yuzuki Neko'] :
     run.machine === 'k1-board' ? ['实板', 'SpacemiT K1 MUSE Card V20'] :
@@ -316,7 +317,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
   });
   new ResizeObserver(() => drawLines(lines)).observe(byId('trend-plot'));
   window.addEventListener('scroll', hideTooltip, { passive: true, capture: true });
-  fetch(['k1-board', 'k3-board', 'f101-board', 'f101-rv32-board', 'eic7700x-board'].includes(report.machine) ? `./${report.machine}/history.json` : report.machine === 'k3-pico-itx' ? './k3/history.json' : './history.json')
+  fetch(['k1-board', 'k3-board', 'd1-board', 'f101-board', 'f101-rv32-board', 'eic7700x-board'].includes(report.machine) ? `./${report.machine}/history.json` : report.machine === 'k3-pico-itx' ? './k3/history.json' : './history.json')
     .then(response => response.ok ? response.json() : null)
     .then(history => {
       // Deployments publish both files together. Ignore a stale CDN response.
