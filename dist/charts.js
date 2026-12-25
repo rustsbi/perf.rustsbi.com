@@ -61,6 +61,7 @@ function configurationDetails(run, benchmark) {
     ['并行', `${benchmark.parallel} hart`],
     run.machine === 'eic7700x-board' ? ['实板', 'ESWIN EIC7700X EBC7700'] :
     run.machine === 'k230-board' ? ['实板', '嘉楠 K230 01Studio CanMV CPU0'] :
+    run.machine === 'v821-board' ? ['实板', '全志 V821 Avaota F1'] :
     run.machine === 'd1-board' ? ['实板', '全志 D1 LCPI D1 V1.3'] :
     run.machine === 'f101-board' ? ['实板', '全志 F101 RV64 Yuzuki Neko'] :
     run.machine === 'f101-rv32-board' ? ['实板', '全志 F101 RV32 Yuzuki Neko'] :
