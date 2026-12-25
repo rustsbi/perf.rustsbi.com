@@ -65,7 +65,7 @@ jobs:
           refresh perf-results virt dist/latest.json
           refresh perf-k3-results k3-pico-itx dist/k3/latest.json
           mkdir -p dist/v821-board dist/k230-board dist/d1-board dist/eic7700x-board dist/f101-board dist/f101-rv32-board dist/k1-board dist/k3-board
-          refresh perf-v821-board-results v821-board dist/v821-board/latest.json
+          refresh perf-avaota-f1-board-results v821-board dist/v821-board/latest.json
           refresh perf-k230-board-results k230-board dist/k230-board/latest.json
           refresh perf-d1-board-results d1-board dist/d1-board/latest.json
           refresh perf-eic7700x-board-results eic7700x-board dist/eic7700x-board/latest.json
@@ -113,6 +113,9 @@ jobs:
           history perf-k3-results dist/k3
           if [[ -f dist/d1-board/latest.json ]]; then
             history perf-d1-board-results dist/d1-board
+          fi
+          if [[ -f dist/v821-board/latest.json ]]; then
+            history perf-avaota-f1-board-results dist/v821-board
           fi
           if [[ -f dist/k230-board/latest.json ]]; then
             history perf-k230-board-results dist/k230-board
