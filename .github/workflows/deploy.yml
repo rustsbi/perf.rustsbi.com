@@ -94,18 +94,19 @@ jobs:
           fi
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
-      - name: Build the chart history
+      - name: Build dashboard summaries and individual benchmark trends
         if: steps.refresh.outputs.deploy == 'true'
         shell: bash
         run: |
           set -euo pipefail
+          python3 .github/scripts/test_dashboard.py
           history() {
             local branch=$1 site=$2 archive="$RUNNER_TEMP/$1"
             if ! git clone --quiet --depth 1 --single-branch --branch "$branch" \
               https://cnb.cool/rustsbi/rustsbi.git "$archive"; then
               echo "::warning::$branch history unavailable. Using the latest report and its embedded comparison."
             fi
-            python3 .github/scripts/build-history.py "$site/latest.json" "$archive/reports" "$site/history.json"
+            python3 .github/scripts/build-history.py "$site/latest.json" "$archive/reports" "$site/summary.json"
           }
           history perf-results dist
           history perf-k3-results dist/k3
@@ -130,6 +131,8 @@ jobs:
           if [[ -f dist/k3-board/latest.json ]]; then
             history perf-k3-board-results dist/k3-board
           fi
+          # Keep the original EIC7700X seed snapshot in Git only.
+          rm -f dist/eic7700x-board/history.json
 
       - name: Version JavaScript modules for CDN caches
         if: steps.refresh.outputs.deploy == 'true'

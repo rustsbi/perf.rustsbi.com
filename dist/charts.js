@@ -124,7 +124,7 @@ function drawLines(lines) {
   }
 }
 
-export function createOverview(report, opensbi, previous, labelGroup, jumpToBenchmark) {
+export function createOverview(report, opensbi, previous, labelGroup, jumpToBenchmark, dataRoot) {
   const barScope = byId('bar-scope');
   const historySelect = byId('history-benchmark');
   const bars = byId('comparison-bars');
@@ -149,10 +149,47 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
   }
   addDay(report.previousDay);
   addDay(report);
-  const latestDay = report.runDate;
   let metric = 'cycles';
   let lines = [];
-  let historyLoading = true;
+  const historyCache = new Map();
+  let historyRequested = false;
+  let historyLoading = false;
+  let historyFailed = false;
+  let pending;
+
+  async function selectTrend() {
+    pending?.abort();
+    days.clear();
+    addDay(report.previousDay);
+    addDay(report);
+    const key = historySelect.value;
+    const trend = all.get(key)?.trend;
+    const cached = historyCache.get(key);
+    historyLoading = historyRequested && !cached && /^[0-9a-f]{16}$/.test(trend);
+    historyFailed = false;
+    if (cached) cached.forEach(addDay);
+    renderTrend();
+    if (!historyLoading) return;
+
+    const controller = new AbortController();
+    pending = controller;
+    try {
+      const response = await fetch(dataRoot + 'trends/' + trend + '.json', { signal: controller.signal });
+      if (!response.ok) throw new Error('Trend unavailable');
+      const history = await response.json();
+      if (controller.signal.aborted) return;
+      if (history.latestDay !== report.runDate || JSON.stringify(history.benchmark) !== key
+          || !Array.isArray(history.reports)) throw new Error('Mismatched trend');
+      history.reports.forEach(addDay);
+      historyCache.set(key, history.reports);
+    } catch {
+      if (controller.signal.aborted) return;
+      historyFailed = true;
+    }
+    pending = undefined;
+    historyLoading = false;
+    renderTrend();
+  }
 
   function renderBars() {
     const scope = barScope.value;
@@ -207,7 +244,7 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
           row.addEventListener('click', () => {
             hideTooltip();
             historySelect.value = key;
-            renderTrend();
+            selectTrend();
             jumpToBenchmark(entry);
           });
         }
@@ -249,6 +286,8 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
     empty.hidden = Boolean(values.length);
     empty.textContent = historyLoading ? '正在读取历史快照…' : '此基准暂无当前单位的历史数据。';
     note.textContent = values.length ? `${ordered[0].run.runDate} 至 ${ordered.at(-1).run.runDate}（北京时间） · 缺测或配置变更处断线。` : '';
+    if (historyLoading && values.length) note.textContent += ' 正在读取历史快照…';
+    if (historyFailed) note.textContent += ' 历史数据加载失败，仅显示本次报告中的数据。';
     if (!values.length) return;
 
     const step = axisStep(Math.max(100, ...values) * 1.1);
@@ -314,25 +353,17 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
   });
   historySelect.addEventListener('change', () => {
     hideTooltip();
-    renderTrend();
+    selectTrend();
   });
   new ResizeObserver(() => drawLines(lines)).observe(byId('trend-plot'));
   window.addEventListener('scroll', hideTooltip, { passive: true, capture: true });
-  fetch(['k1-board', 'k3-board', 'k230-board', 'd1-board', 'f101-board', 'f101-rv32-board', 'eic7700x-board'].includes(report.machine) ? `./${report.machine}/history.json` : report.machine === 'k3-pico-itx' ? './k3/history.json' : './history.json')
-    .then(response => response.ok ? response.json() : null)
-    .then(history => {
-      // Deployments publish both files together. Ignore a stale CDN response.
-      if (history?.latestDay === latestDay && Array.isArray(history.reports)) {
-        for (const run of history.reports) addDay(run);
-        addDay(report.previousDay);
-        addDay(report);
-      }
-    })
-    .catch(() => {})
-    .finally(() => {
-      historyLoading = false;
-      renderTrend();
-    });
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    historyRequested = true;
+    selectTrend();
+  });
+  observer.observe(historySelect.closest('.history-figure'));
 
   return selectedMetric => {
     metric = selectedMetric;

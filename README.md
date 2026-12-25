@@ -4,9 +4,11 @@
 
 CNB 在同一 runner 交错启动当前 RustSBI、参照 RustSBI 和 OpenSBI 各 10 次。表中的中位数和 P95 各取每轮对应指标的中位数。变化百分比取同一轮新旧耗时比值的中位数，悬停百分比可查看四分位范围。
 
-CNB 在 perf-results 分支按北京时间归档报告，并通过 latest.json 发布最新结果和前一日记录。GitHub Pages 工作流每 15 分钟检查一次报告，更新站点的 JSON 副本，浏览器从本站读取该文件。报告包含 RustSBI、mbench 和 QEMU 提交，以及对应的 CNB 构建链接。
+CNB 在 perf-results 分支按北京时间归档报告。GitHub Pages 工作流每 15 分钟检查一次报告，更新各平台的完整 `latest.json`，并在部署时生成页面数据。点击「原始 JSON」可下载完整报告，包含逐轮测量数据。
 
-在仓库根目录运行 `python -m http.server 8000 --directory dist` 可以本地预览。将 CNB 的最新报告 保存为 dist/latest.json 即可预览真实数据。
+浏览器先读取当前平台的 `summary.json`，其中包含表格、提交信息、对比和提示所需的全部指标。每日趋势进入可视区域后，只加载所选基准的 `trends/<内容摘要>.json`。当日数据来自页面，之前 13 天的数据按基准名称、单位和并行 hart 数匹配。切换计量单位或重新选择已加载的基准无需再次下载。各平台独立发布，QEMU virt 使用根目录，QEMU SpacemiT K3 使用 `k3/`，K3 实板使用 `k3-board/`。
+
+在仓库根目录运行 `python -m http.server 8000 --directory dist` 可以本地预览。未生成页面数据时，前端会在摘要返回 404 后读取完整报告。要预览含历史趋势的 QEMU virt 页面，可先运行 `python .github/scripts/build-history.py dist/latest.json <归档目录>/reports dist/summary.json`。归档按 `YYYY-MM-DD.json` 命名。
 
 [CNB 流水线](https://cnb.cool/rustsbi/rustsbi/-/blob/cnb-ci/.cnb.yml) · [CNB 原始报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json)
 
