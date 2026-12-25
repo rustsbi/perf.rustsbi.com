@@ -318,7 +318,7 @@ function showReport(report) {
   const capture = report.sampling?.captureArchive;
   if (/^\d{4}-\d{2}-\d{2}$/.test(report.runDate) && capture === `raw/${report.runDate}.tar.gz`) {
     const download = byId('capture-download');
-    const branch = board ? `perf-${machine}-results` : k3 ? 'perf-k3-results' : 'perf-results';
+    const branch = v821 ? 'perf-avaota-f1-board-results' : board ? `perf-${machine}-results` : k3 ? 'perf-k3-results' : 'perf-results';
     download.href = board && !build ? `./${machine}/${capture}` : 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/' + branch + '/' + capture;
     download.hidden = false;
   }

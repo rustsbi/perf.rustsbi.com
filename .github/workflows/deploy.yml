@@ -109,32 +109,21 @@ jobs:
             fi
             python3 .github/scripts/build-history.py "$site/latest.json" "$archive/reports" "$site/summary.json"
           }
-          history perf-results dist
-          history perf-k3-results dist/k3
-          if [[ -f dist/d1-board/latest.json ]]; then
-            history perf-d1-board-results dist/d1-board
-          fi
-          if [[ -f dist/v821-board/latest.json ]]; then
-            history perf-avaota-f1-board-results dist/v821-board
-          fi
-          if [[ -f dist/k230-board/latest.json ]]; then
-            history perf-k230-board-results dist/k230-board
-          fi
-          if [[ -f dist/eic7700x-board/latest.json ]]; then
-            history perf-eic7700x-board-results dist/eic7700x-board
-          fi
-          if [[ -f dist/f101-board/latest.json ]]; then
-            history perf-f101-board-results dist/f101-board
-          fi
-          if [[ -f dist/f101-rv32-board/latest.json ]]; then
-            history perf-f101-rv32-board-results dist/f101-rv32-board
-          fi
-          if [[ -f dist/k1-board/latest.json ]]; then
-            history perf-k1-board-results dist/k1-board
-          fi
-          if [[ -f dist/k3-board/latest.json ]]; then
-            history perf-k3-board-results dist/k3-board
-          fi
+          shopt -s nullglob
+          for snapshot in dist/latest.json dist/*/latest.json; do
+            site=${snapshot%/*}
+            case "$site" in
+              dist) branch=perf-results ;;
+              dist/v821-board) branch=perf-avaota-f1-board-results ;;
+              *) branch="perf-${site##*/}-results" ;;
+            esac
+            history "$branch" "$site"
+            jq -e --slurpfile raw "$snapshot" '
+              .machine == $raw[0].machine and .finishedAt == $raw[0].finishedAt and
+              .summary == $raw[0].summary and
+              (.benchmarks | length) == ($raw[0].benchmarks | length)
+            ' "$site/summary.json" >/dev/null
+          done
           # Keep the original EIC7700X seed snapshot in Git only.
           rm -f dist/eic7700x-board/history.json
 
