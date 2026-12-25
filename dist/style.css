@@ -65,7 +65,7 @@ button { cursor: pointer; }
 .sidebar-links { display: grid; margin-top: auto; padding-top: 12px; }
 .sidebar-links a:first-child { border-top: 1px solid var(--line); border-radius: 0; }
 
-.workspace { min-width: 0; }
+.workspace { display: flex; flex-direction: column; min-width: 0; min-height: 100dvh; }
 .topbar {
   position: sticky;
   top: 0;
@@ -302,10 +302,10 @@ td:first-child { width: 30%; min-width: 11rem; }
 .status-effective { color: #176641; }
 .status-skipped { color: var(--muted); }
 .row-note { display: block; margin-top: 2px; color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
-.table-note, footer { font-size: .875rem; color: var(--muted); }
+.table-note, .result-note, footer { font-size: .875rem; color: var(--muted); }
 .table-note { margin: 9px 0 0; }
-footer { margin-top: 24px; }
-footer p { margin: 0; }
+.result-note { margin: 24px 0 0; }
+footer { margin-top: auto; padding-bottom: 24px; text-align: center; }
 
 @media (max-width: 760px) {
   body { display: block; }
