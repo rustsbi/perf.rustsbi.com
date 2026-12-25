@@ -6,7 +6,7 @@ import {
 const byId = id => document.getElementById(id);
 const dayMilliseconds = 86400000;
 const featured = new Map([
-  ['spi/send_ipi.one', 1], ['rfnc/sfence_vma.all', 1], ['scale/base_ecall', 4],
+  ['base/get_spec_version', 1], ['time/set_timer', 1], ['hsm/get_status', 1],
 ]);
 const series = [
   { id: 'current', label: 'RustSBI', color: '#2869b3' },
