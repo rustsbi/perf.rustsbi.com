@@ -15,18 +15,6 @@ export function formatMeasurement(value) {
   return value === null ? '—' : number.format(value / 100);
 }
 
-export function medianDelta(entry, baseline, metric) {
-  const current = measurement(entry, metric, 'median_x100');
-  const reference = measurement(baseline, metric, 'median_x100');
-  return current !== null && reference !== null && reference > 0 ? current / reference - 1 : null;
-}
-
-export function comparisonDelta(entry, reference, metric, paired) {
-  if (!paired) return medianDelta(entry, reference, metric);
-  const value = entry?.pairedMetrics?.[metric]?.medianDelta;
-  return Number.isFinite(value) ? value : null;
-}
-
 export function roundedPercent(ratio) {
   return ratio === null ? null : Math.round(ratio * 1000) / 10;
 }

@@ -1,6 +1,6 @@
 import { createOverview } from './charts.js';
 import {
-  benchmarkKey, comparisonDelta, formatMeasurement, formatPercent, measurement, medianDelta, metricNames,
+  benchmarkKey, formatMeasurement, formatPercent, measurement, metricNames,
   roundedPercent, sameConfiguration,
 } from './metrics.js';
 
@@ -101,10 +101,11 @@ function medianChange(ratio, label, spread) {
 }
 
 function columnValue(entry, column) {
-  if (column === 'opensbi-change') return medianDelta(entry, state.baseline.get(benchmarkKey(entry)), state.metric);
+  if (column === 'opensbi-change') return metricFor(entry, 'openSbiDelta');
   if (column === 'previous-change') {
-    return comparisonDelta(entry, state.comparison.get(benchmarkKey(entry)), state.metric,
-      Boolean(state.report.comparisonBaseline));
+    if (!state.report.comparisonBaseline) return metricFor(entry, 'previousDelta');
+    const delta = entry.pairedMetrics?.[state.metric]?.medianDelta;
+    return Number.isFinite(delta) ? delta : null;
   }
   return metricFor(entry, column);
 }
@@ -223,8 +224,8 @@ function renderRows() {
     const paired = Boolean(state.report.comparisonBaseline);
     const median = element('td', measure(entry, 'median_x100'), 'number');
     median.append(
-      medianChange(medianDelta(entry, baseline, state.metric), '对 OpenSBI'),
-      medianChange(comparisonDelta(entry, reference, state.metric, paired),
+      medianChange(columnValue(entry, 'opensbi-change'), '对 OpenSBI'),
+      medianChange(columnValue(entry, 'previous-change'),
         paired ? '对同次基准' : '对前一日',
         paired ? entry.pairedMetrics?.[state.metric] : null),
     );
@@ -379,9 +380,7 @@ const dataRoot = board ? `./${machine}/` : k3 ? './k3/' : './';
 byId(machine).setAttribute('aria-current', 'page');
 byId('raw-report').href = dataRoot + 'latest.json';
 
-fetch(dataRoot + 'summary.json')
-  // An unbuilt checkout only contains the original snapshots.
-  .then(response => response.status === 404 ? fetch(dataRoot + 'latest.json') : response)
+fetch(dataRoot + 'summary.json?v=2')
   .then(response => {
     if (!response.ok) throw new Error('Benchmark report unavailable');
     return response.json();

@@ -8,7 +8,9 @@ CNB 在 perf-results 分支按北京时间归档报告。GitHub Pages 工作流�
 
 浏览器先读取当前平台的 `summary.json`，其中包含表格、提交信息、对比和提示所需的全部指标。每日趋势进入可视区域后，只加载所选基准的 `trends/<内容摘要>.json`。当日数据来自页面，之前 13 天的数据按基准名称、单位和并行 hart 数匹配。切换计量单位或重新选择已加载的基准无需再次下载。各平台独立发布，QEMU virt 使用根目录，QEMU SpacemiT K3 使用 `k3/`，K3 实板使用 `k3-board/`。
 
-在仓库根目录运行 `python -m http.server 8000 --directory dist` 可以本地预览。未生成页面数据时，前端会在摘要返回 404 后读取完整报告。要预览含历史趋势的 QEMU virt 页面，可先运行 `python .github/scripts/build-history.py dist/latest.json <归档目录>/reports dist/summary.json`。归档按 `YYYY-MM-DD.json` 命名。
+中位数、P95、配对变化及其四分位数直接取自每日 CNB 报告。Pages 工作流在发布时按同一基准的中位数算出相对 OpenSBI 和前一日的变化，缺测或基线为零时不提供比值。浏览器使用未舍入的变化值排序，显示时将百分比保留到小数点后一位。
+
+在仓库根目录依次运行 `python .github/scripts/build-history.py` 和 `python -m http.server 8000 --directory dist` 可以本地预览。要使用完整的 QEMU virt 历史归档，在启动服务器前运行 `python .github/scripts/build-history.py dist/latest.json <归档目录>/reports dist/summary.json`。归档按 `YYYY-MM-DD.json` 命名。
 
 [CNB 流水线](https://cnb.cool/rustsbi/rustsbi/-/blob/cnb-ci/.cnb.yml) · [CNB 原始报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json)
 

@@ -48,6 +48,18 @@ def configuration(report):
     return run
 
 
+def add_changes(rows, reference, field):
+    # Keep the unrounded ratio for sorting, matching the paired CNB measurements.
+    baselines = {key(row): row.get("metrics", {}) for row in reference.get("benchmarks", [])}
+    for row in rows:
+        baseline = baselines.get(key(row), {})
+        for metric, stats in row.get("metrics", {}).items():
+            current = stats.get("median_x100")
+            previous = baseline.get(metric, {}).get("median_x100")
+            if current is not None and previous is not None and previous > 0:
+                stats[field] = current / previous - 1
+
+
 def summary(report):
     result = configuration(report)
     result.update(pick(report, ("schemaVersion", "finishedAt", "buildUrl", "source", "summary")))
@@ -62,6 +74,7 @@ def summary(report):
     if opensbi := report.get("openSbi"):
         result["openSbi"] = pick(opensbi, ("commit", "version", "summary"))
         result["openSbi"]["benchmarks"] = [benchmark(row) for row in opensbi.get("benchmarks", [])]
+        add_changes(result["benchmarks"], result["openSbi"], "openSbiDelta")
     if baseline := report.get("comparisonBaseline"):
         result["comparisonBaseline"] = {
             "rustsbiCommit": baseline["rustsbiCommit"],
@@ -72,6 +85,7 @@ def summary(report):
         if previous := report.get(name):
             result[name] = configuration(previous)
             result[name]["benchmarks"] = [benchmark(row) for row in previous["benchmarks"]]
+            add_changes(result["benchmarks"], result[name], "previousDelta")
             break
     return result
 
@@ -132,4 +146,8 @@ def main(latest_path, archive_path, output_path):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if len(sys.argv) == 1:
+        for path in Path("dist").rglob("latest.json"):
+            main(path, path.parent / "reports", path.parent / "summary.json")
+    else:
+        main(*sys.argv[1:])

@@ -1,5 +1,5 @@
 import {
-  benchmarkKey, formatMeasurement, formatPercent, measurement, medianDelta, metricNames,
+  benchmarkKey, formatMeasurement, formatPercent, measurement, metricNames,
   roundedPercent, sameConfiguration,
 } from './metrics.js';
 
@@ -221,7 +221,8 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
           fill.style.width = (max > 0 ? 100 * value / max : 0) + '%';
           track.append(fill);
         }
-        const delta = i === 0 ? null : roundedPercent(medianDelta(entry, samples[i], metric));
+        const delta = i === 0 ? null : roundedPercent(measurement(entry, metric,
+          style.id === 'opensbi' ? 'openSbiDelta' : 'previousDelta'));
         const change = element('span', i === 0 || delta === null ? '' : formatPercent(delta), 'bar-change');
         if (delta < 0) change.classList.add('delta-faster');
         if (delta > 0) change.classList.add('delta-slower');

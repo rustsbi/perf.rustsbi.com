@@ -12,7 +12,9 @@ def row(parallel):
     stats = {"median_x100": 0, "p95_x100": 123, "bootMediansX100": [0, 1, 2]}
     return {
         "id": "scale/base_ecall", "unit": "op", "parallel": parallel, "group": "scale",
-        "status": "PASS", "metrics": dict.fromkeys(("cycles", "ns", "instret", "ticks"), stats),
+        "status": "PASS", "metrics": {
+            name: stats.copy() for name in ("cycles", "ns", "instret", "ticks")
+        },
         "pairedMetrics": {"cycles": {"medianDelta": 0, "q1Delta": -0.2, "q3Delta": 0.4}},
     }
 
@@ -54,6 +56,21 @@ class DashboardTest(unittest.TestCase):
             metrics = data["benchmarks"][0]["metrics"]
             self.assertEqual(set(metrics), {"cycles", "instret", "ns"})
             self.assertEqual(metrics["cycles"], {"median_x100": 0, "p95_x100": 123})
+
+    def test_changes_use_matching_hart_count_and_positive_reference(self):
+        latest = report("2026-12-25")
+        latest["previousDay"] = report("2026-12-24")
+        latest["benchmarks"][1]["metrics"]["cycles"]["median_x100"] = 75
+        latest["openSbi"]["benchmarks"][0]["metrics"]["cycles"]["median_x100"] = 100
+        latest["previousDay"]["benchmarks"][1]["metrics"]["cycles"]["median_x100"] = 50
+        latest["previousDay"]["benchmarks"][0]["metrics"]["cycles"]["median_x100"] = 10
+        single, multi = self.generate(latest)["benchmarks"]
+        self.assertEqual(multi["metrics"]["cycles"]["openSbiDelta"], -0.25)
+        self.assertEqual(multi["metrics"]["cycles"]["previousDelta"], 0.5)
+        self.assertEqual(multi["pairedMetrics"]["cycles"]["medianDelta"], 0)
+        self.assertNotIn("previousDelta", multi["metrics"]["ns"])
+        self.assertNotIn("openSbiDelta", single["metrics"]["cycles"])
+        self.assertEqual(single["metrics"]["cycles"]["previousDelta"], -1)
 
     def test_per_benchmark_window_and_missing_measurements(self):
         latest = report("2026-12-25")
