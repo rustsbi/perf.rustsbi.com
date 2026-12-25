@@ -138,8 +138,9 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
   }
   for (const [key, entry] of all) {
     historySelect.add(new Option(`${entry.id} · ${entry.parallel} hart`, key));
+    // The base extension also works on platforms with only one hart.
+    if (entry.id === 'base/get_spec_version' && entry.parallel === 1) historySelect.value = key;
   }
-  if (featuredEntries.length) historySelect.value = benchmarkKey(featuredEntries[0]);
 
   const days = new Map();
   function addDay(run) {
