@@ -215,7 +215,7 @@ function chart(data, component, withSpl = false) {
 }
 
 const machines = {
-  meles: 'Milk-V Meles · TH1520',
+  meles: '玄铁 TH1520',
   k3: 'SpacemiT K3', k1: 'SpacemiT K1', d1: '全志 D1', 'f101-rv32': '全志 F101 RV32', f101: '全志 F101 RV64', v821: '全志 V821',
   k230: '嘉楠 K230', eic7700x: 'ESWIN EIC7700X', virt: 'QEMU virt 模拟器',
 };

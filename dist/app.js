@@ -381,7 +381,7 @@ const k230 = platform === 'k230-board';
 const v821 = platform === 'v821-board';
 const meles = platform === 'meles-board';
 const board = meles || v821 || k230 || d1 || eic || neko || k1 || platform === 'k3-board';
-const boardLabel = meles ? 'Milk-V Meles 实板 · TH1520' : v821 ? '全志 V821 实板 · Avaota F1' : k230 ? '嘉楠 K230 实板 · 01Studio CanMV CPU0' : d1 ? '全志 D1 实板 · LCPI D1 V1.3' : eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
+const boardLabel = meles ? '玄铁 TH1520 实板 · Milk-V Meles' : v821 ? '全志 V821 实板 · Avaota F1' : k230 ? '嘉楠 K230 实板 · 01Studio CanMV CPU0' : d1 ? '全志 D1 实板 · LCPI D1 V1.3' : eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
 const dataRoot = board ? `./${machine}/` : k3 ? './k3/' : './';
 byId(machine).setAttribute('aria-current', 'page');
