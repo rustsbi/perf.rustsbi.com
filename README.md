@@ -57,3 +57,11 @@ CNB 每天北京时间 03:15 运行，也可手动触发 web_trigger_d1_board。
 ## 嘉楠 K230 实板
 
 [K230 页面](https://perf.rustsbi.com/?machine=k230-board) 从 CNB 的 `perf-k230-board-results` 分支读取报告和历史记录。使用 01Studio CanMV 的 CPU0（玄铁 C908），通过 UART0 加载固件，同一份设备树和 mbench 用于 RustSBI 与 OpenSBI。首份有效报告发布前，页面显示暂无报告。
+
+## 系统启动耗时
+
+[系统启动耗时](https://perf.rustsbi.com/boot/)按启动组件和目标系统的组合选择测试项。每次启动从所选组件的入口计到 PID 1 第一条用户态指令。点击条形可查看各阶段的实测时间和串口日志入口。切换测试项、平台和轮次后可以复制当前链接。详情与 [计时程序](https://cnb.cool/rustsbi/rustsbi/-/tree/cnb-ci/.cnb/boot) 同步。
+
+[完整日报](https://perf.rustsbi.com/boot/data.json)包含计数器原值、计时频率、当前统计和最近 30 次有效记录。实板样本的 `serialUrl` 需要 CI1 项目授权，页面生成使用本地环境变量 `CI_TOKEN` 的下载命令。QEMU 日志按原始 SHA256 归档，可直接下载。页面不接收令牌。
+
+CNB 每天北京时间 01:05 启动独立测量。Pages 同步 `perf-boot-results/latest.json` 时，会运行 `python3 .github/scripts/boot_report.py dist/boot/data.json` 复核数据。无效快照不会覆盖本站记录。实板使用精简测试镜像，结果不包含上电到启动组件入口以及 PID 1 后的服务初始化。

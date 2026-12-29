@@ -1,0 +1,3376 @@
+{
+  "schemaVersion": 1,
+  "kind": "boot",
+  "tests": {
+    "sbi-linux": {
+      "component": "sbi",
+      "system": "linux",
+      "results": {
+        "virt": {
+          "mode": "emulator",
+          "hz": 10000000,
+          "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+          "sha256": {
+            "kernel": "ea5571e5725cc5855a51be1290e8d702803423b3079e527d7d6b2205d83d6196",
+            "bios": "412e69f60de66549931ccd1ae87a03116cfcca049b2a58f2b7f11ff385795899",
+            "original": "acded9f96d39b690df97f07569809121a57c1fd69c374adcb557f7058b5f2980",
+            "entry": "fa36b7cda57bde8c710da90c5491a5c2471951ce18123c9c07eae7c3a855fa99"
+          },
+          "samples": [
+            {
+              "start": 9977,
+              "kernel": 417010,
+              "end": 6068708,
+              "harts": 4,
+              "fw": 9977,
+              "fwByHart": [
+                9977,
+                16504,
+                12457,
+                17399
+              ],
+              "supervisor": 416530,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 463455,
+                "rest": 1918640,
+                "smp": 2204365,
+                "basic": 2430979,
+                "drivers": 5306768,
+                "exec": 5850122
+              },
+              "phases": [
+                40.7033,
+                4.6445,
+                145.5185,
+                28.5725,
+                22.6614,
+                287.5789,
+                54.3354,
+                21.8586
+              ],
+              "ms": 605.8731,
+              "preMs": 40.7033,
+              "osMs": 565.1698,
+              "serialSha256": "5c934c5c004ffbdd45ed97f31f27ee87796ca62826281f3248bfce7d2adf6ea0",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-01-5c934c5c004ffbdd45ed97f31f27ee87796ca62826281f3248bfce7d2adf6ea0.log.gz"
+            },
+            {
+              "start": 16610,
+              "kernel": 421858,
+              "end": 5909165,
+              "harts": 4,
+              "fw": 16610,
+              "fwByHart": [
+                16781,
+                20604,
+                16610,
+                21342
+              ],
+              "supervisor": 421286,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 473219,
+                "rest": 1940752,
+                "smp": 2244985,
+                "basic": 2476221,
+                "drivers": 5131746,
+                "exec": 5679964
+              },
+              "phases": [
+                40.5248,
+                5.1361,
+                146.7533,
+                30.4233,
+                23.1236,
+                265.5525,
+                54.8218,
+                22.9201
+              ],
+              "ms": 589.2555,
+              "preMs": 40.5248,
+              "osMs": 548.7307,
+              "serialSha256": "a4224f2042f42ef324c14f1a38e198f17181be09db80dde5afb6129fae0795eb",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-02-a4224f2042f42ef324c14f1a38e198f17181be09db80dde5afb6129fae0795eb.log.gz"
+            },
+            {
+              "start": 6484,
+              "kernel": 440608,
+              "end": 7967979,
+              "harts": 4,
+              "fw": 6484,
+              "fwByHart": [
+                6484,
+                10814,
+                8793,
+                8041
+              ],
+              "supervisor": 440106,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 487118,
+                "rest": 1943875,
+                "smp": 2236009,
+                "basic": 2465027,
+                "drivers": 6886608,
+                "exec": 7584461
+              },
+              "phases": [
+                43.4124,
+                4.651,
+                145.6757,
+                29.2134,
+                22.9018,
+                442.1581,
+                69.7853,
+                38.3518
+              ],
+              "ms": 796.1495,
+              "preMs": 43.4124,
+              "osMs": 752.7371,
+              "serialSha256": "6439cb69e321b66f410d06aca291b47b7d54070f3dd03c341c8488ac3a196a1c",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-03-6439cb69e321b66f410d06aca291b47b7d54070f3dd03c341c8488ac3a196a1c.log.gz"
+            },
+            {
+              "start": 12974,
+              "kernel": 421358,
+              "end": 5602547,
+              "harts": 4,
+              "fw": 12974,
+              "fwByHart": [
+                12974,
+                13964,
+                13440,
+                12980
+              ],
+              "supervisor": 420888,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 467653,
+                "rest": 1925024,
+                "smp": 2211407,
+                "basic": 2438045,
+                "drivers": 4851370,
+                "exec": 5391130
+              },
+              "phases": [
+                40.8384,
+                4.6295,
+                145.7371,
+                28.6383,
+                22.6638,
+                241.3325,
+                53.976,
+                21.1417
+              ],
+              "ms": 558.9573,
+              "preMs": 40.8384,
+              "osMs": 518.1189,
+              "serialSha256": "d1f155a6e660da1a3a8a85d338b1bde464287537dfd0a6b9a42c607758199d53",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-04-d1f155a6e660da1a3a8a85d338b1bde464287537dfd0a6b9a42c607758199d53.log.gz"
+            },
+            {
+              "start": 15896,
+              "kernel": 425760,
+              "end": 6842021,
+              "harts": 4,
+              "fw": 15896,
+              "fwByHart": [
+                15896,
+                21479,
+                22933,
+                23819
+              ],
+              "supervisor": 425271,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 472789,
+                "rest": 1945046,
+                "smp": 2251673,
+                "basic": 2500742,
+                "drivers": 6073855,
+                "exec": 6620037
+              },
+              "phases": [
+                40.9864,
+                4.7029,
+                147.2257,
+                30.6627,
+                24.9069,
+                357.3113,
+                54.6182,
+                22.1984
+              ],
+              "ms": 682.6125,
+              "preMs": 40.9864,
+              "osMs": 641.6261,
+              "serialSha256": "1ed182fdc59b172aa06a0313389d8f39b1190f72dab0ae00acbc22cba9cf92b6",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-05-1ed182fdc59b172aa06a0313389d8f39b1190f72dab0ae00acbc22cba9cf92b6.log.gz"
+            },
+            {
+              "start": 12021,
+              "kernel": 431532,
+              "end": 7175150,
+              "harts": 4,
+              "fw": 12021,
+              "fwByHart": [
+                12021,
+                14848,
+                12983,
+                18961
+              ],
+              "supervisor": 430984,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 478966,
+                "rest": 1955144,
+                "smp": 2246591,
+                "basic": 2492205,
+                "drivers": 5579448,
+                "exec": 6131936
+              },
+              "phases": [
+                41.9511,
+                4.7434,
+                147.6178,
+                29.1447,
+                24.5614,
+                308.7243,
+                55.2488,
+                104.3214
+              ],
+              "ms": 716.3129,
+              "preMs": 41.9511,
+              "osMs": 674.3618,
+              "serialSha256": "117428e0aeb8b55951d766da3e76b182e8d7c0a4ab6276c6d7ea3661e04a9e45",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-06-117428e0aeb8b55951d766da3e76b182e8d7c0a4ab6276c6d7ea3661e04a9e45.log.gz"
+            },
+            {
+              "start": 18212,
+              "kernel": 603128,
+              "end": 5974008,
+              "harts": 4,
+              "fw": 18212,
+              "fwByHart": [
+                18543,
+                226402,
+                18212,
+                18383
+              ],
+              "supervisor": 602653,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 650495,
+                "rest": 2124672,
+                "smp": 2416586,
+                "basic": 2651941,
+                "drivers": 5218057,
+                "exec": 5758132
+              },
+              "phases": [
+                58.4916,
+                4.7367,
+                147.4177,
+                29.1914,
+                23.5355,
+                256.6116,
+                54.0075,
+                21.5876
+              ],
+              "ms": 595.5796,
+              "preMs": 58.4916,
+              "osMs": 537.088,
+              "serialSha256": "ed735d0bb3b4afcdbed096132b203e201a97692dd9601eb6539dbe9c8598a833",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-07-ed735d0bb3b4afcdbed096132b203e201a97692dd9601eb6539dbe9c8598a833.log.gz"
+            },
+            {
+              "start": 11109,
+              "kernel": 426399,
+              "end": 13398864,
+              "harts": 4,
+              "fw": 11109,
+              "fwByHart": [
+                11109,
+                16153,
+                11299,
+                13044
+              ],
+              "supervisor": 425911,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 473917,
+                "rest": 4580219,
+                "smp": 6540007,
+                "basic": 6773918,
+                "drivers": 12639804,
+                "exec": 13185818
+              },
+              "phases": [
+                41.529,
+                4.7518,
+                410.6302,
+                195.9788,
+                23.3911,
+                586.5886,
+                54.6014,
+                21.3046
+              ],
+              "ms": 1338.7755,
+              "preMs": 41.529,
+              "osMs": 1297.2465,
+              "serialSha256": "e96744340db6f8fe1211f07bd1cff7c152ac1cb3ca8e0c92629e24409be00b55",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-08-e96744340db6f8fe1211f07bd1cff7c152ac1cb3ca8e0c92629e24409be00b55.log.gz"
+            },
+            {
+              "start": 10719,
+              "kernel": 426804,
+              "end": 20170797,
+              "harts": 4,
+              "fw": 10719,
+              "fwByHart": [
+                10719,
+                16831,
+                10724,
+                14983
+              ],
+              "supervisor": 426326,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 903779,
+                "rest": 9305713,
+                "smp": 10979883,
+                "basic": 11204674,
+                "drivers": 18059412,
+                "exec": 18603427
+              },
+              "phases": [
+                41.6085,
+                47.6975,
+                840.1934,
+                167.417,
+                22.4791,
+                685.4738,
+                54.4015,
+                156.737
+              ],
+              "ms": 2016.0078,
+              "preMs": 41.6085,
+              "osMs": 1974.3993,
+              "serialSha256": "9ec083013cd1d44f870d4ce9b85571605590c2912cd0a3c3b71523ae0686a9ae",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-09-9ec083013cd1d44f870d4ce9b85571605590c2912cd0a3c3b71523ae0686a9ae.log.gz"
+            },
+            {
+              "start": 9930,
+              "kernel": 424573,
+              "end": 5894357,
+              "harts": 4,
+              "fw": 9930,
+              "fwByHart": [
+                9930,
+                14679,
+                12285,
+                9938
+              ],
+              "supervisor": 424106,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 471603,
+                "rest": 1955231,
+                "smp": 2260939,
+                "basic": 2490959,
+                "drivers": 5031223,
+                "exec": 5578894
+              },
+              "phases": [
+                41.4643,
+                4.703,
+                148.3628,
+                30.5708,
+                23.002,
+                254.0264,
+                54.7671,
+                31.5463
+              ],
+              "ms": 588.4427,
+              "preMs": 41.4643,
+              "osMs": 546.9784,
+              "serialSha256": "34c4d5f639eb4cb41755af7ef2620eba99b4e4d0f4d437461d036de4e2195620",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-sbi-10-34c4d5f639eb4cb41755af7ef2620eba99b4e4d0f4d437461d036de4e2195620.log.gz"
+            }
+          ],
+          "stats": {
+            "min": 558.9573,
+            "median": 644.2428,
+            "mean": 848.7966399999999,
+            "p95": 1711.253265,
+            "max": 2016.0078,
+            "preMs": 41.49665,
+            "osMs": 603.39795
+          },
+          "profile": "1ec3b60548d036b7b11a53a5869462ffab691a758dd9cab936893894cedb1ac7",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "1ec3b60548d036b7b11a53a5869462ffab691a758dd9cab936893894cedb1ac7",
+              "median": 644.2428,
+              "p95": 1711.253265,
+              "runs": 10
+            }
+          ]
+        },
+        "k3": {
+          "config": "853b071f17ac6422ba29faacbe79be1af7fc99e51f51cb329b6b28784485daf0",
+          "hz": 24000000,
+          "sha256": {
+            "bios": "6dbe3ca63932884d7ba0e4036984b22649bd3e041b8a0d96c7b388bf04cf21aa",
+            "kernel": "06cb7c023fd764bb229a9111715979075400791140cef255b98f938bf0febde6"
+          },
+          "mode": "power",
+          "samples": [
+            {
+              "start": 417079411,
+              "kernel": 417287408,
+              "end": 419178331,
+              "harts": 16,
+              "job": "boot-k3-0c0a45162c774bad",
+              "stages": {
+                "start": 417288556,
+                "rest": 418480453,
+                "smp": 418492142,
+                "basic": 418601860,
+                "drivers": 419173591,
+                "exec": 419174763
+              },
+              "serialSha256": "4bbae8ff094093039b272fc42b5455c3de1de441efb47c22ca7971cc11cd9219",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-0c0a45162c774bad/serial.log",
+              "phases": [
+                8.666541666666667,
+                0.04783333333333333,
+                49.662375,
+                0.48704166666666665,
+                4.571583333333334,
+                23.822125,
+                0.04883333333333333,
+                0.14866666666666667
+              ],
+              "ms": 87.455,
+              "preMs": 8.666541666666667,
+              "osMs": 78.78845833333334
+            },
+            {
+              "start": 418024795,
+              "kernel": 418234227,
+              "end": 420321252,
+              "harts": 16,
+              "job": "boot-k3-76525242189b4de3",
+              "stages": {
+                "start": 418235369,
+                "rest": 419427362,
+                "smp": 419439113,
+                "basic": 419548377,
+                "drivers": 420314474,
+                "exec": 420316257
+              },
+              "serialSha256": "5d5972b6e0cc9d7940b4c340bdd9ef8fe616b222c68f851078201842989c8c5a",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-76525242189b4de3/serial.log",
+              "phases": [
+                8.726333333333333,
+                0.04758333333333333,
+                49.666375,
+                0.489625,
+                4.552666666666667,
+                31.920708333333334,
+                0.07429166666666667,
+                0.208125
+              ],
+              "ms": 95.68570833333334,
+              "preMs": 8.726333333333333,
+              "osMs": 86.959375
+            },
+            {
+              "start": 416680512,
+              "kernel": 416890179,
+              "end": 418771982,
+              "harts": 16,
+              "job": "boot-k3-fcddb4304c404fc5",
+              "stages": {
+                "start": 416891321,
+                "rest": 418083259,
+                "smp": 418094854,
+                "basic": 418204842,
+                "drivers": 418767237,
+                "exec": 418768446
+              },
+              "serialSha256": "5a31ab93dd85379c3ba50b258238b3589d3212e0ee6277c00cebf303ead07c02",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-fcddb4304c404fc5/serial.log",
+              "phases": [
+                8.736125,
+                0.04758333333333333,
+                49.66408333333333,
+                0.483125,
+                4.582833333333333,
+                23.433125,
+                0.050375,
+                0.14733333333333334
+              ],
+              "ms": 87.14458333333333,
+              "preMs": 8.736125,
+              "osMs": 78.40845833333333
+            },
+            {
+              "start": 418151372,
+              "kernel": 418359861,
+              "end": 420250118,
+              "harts": 16,
+              "job": "boot-k3-9fa95d4ebf4244b9",
+              "stages": {
+                "start": 418361000,
+                "rest": 419552336,
+                "smp": 419563661,
+                "basic": 419673119,
+                "drivers": 420245234,
+                "exec": 420246444
+              },
+              "serialSha256": "57cb334dc7724d4f6cd3b1266e91d676a56d437aa49491aabfc634a51cea9172",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-9fa95d4ebf4244b9/serial.log",
+              "phases": [
+                8.687041666666667,
+                0.04745833333333333,
+                49.639,
+                0.471875,
+                4.56075,
+                23.838125,
+                0.050416666666666665,
+                0.15308333333333332
+              ],
+              "ms": 87.44775,
+              "preMs": 8.687041666666667,
+              "osMs": 78.76070833333333
+            },
+            {
+              "start": 416308216,
+              "kernel": 416515998,
+              "end": 418607570,
+              "harts": 16,
+              "job": "boot-k3-e96c9c6aa90d46bd",
+              "stages": {
+                "start": 416517143,
+                "rest": 417708947,
+                "smp": 417720524,
+                "basic": 417829987,
+                "drivers": 418600845,
+                "exec": 418602597
+              },
+              "serialSha256": "662a2282b52cbe850e2f9ed47905018cc0dfa8cb249174b2479d9987ebb8f623",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-e96c9c6aa90d46bd/serial.log",
+              "phases": [
+                8.657583333333333,
+                0.04770833333333333,
+                49.6585,
+                0.482375,
+                4.560958333333334,
+                32.119083333333336,
+                0.073,
+                0.20720833333333333
+              ],
+              "ms": 95.80641666666666,
+              "preMs": 8.657583333333333,
+              "osMs": 87.14883333333333
+            }
+          ],
+          "stats": {
+            "min": 87.14458333333333,
+            "median": 87.455,
+            "mean": 90.70789166666665,
+            "p95": 95.782275,
+            "max": 95.80641666666666,
+            "preMs": 8.687041666666667,
+            "osMs": 78.78845833333334
+          },
+          "profile": "6fd0dc7a536910f503b8998ba8133c69916bccb4057fbd8944b56af5a497e0ca",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "6fd0dc7a536910f503b8998ba8133c69916bccb4057fbd8944b56af5a497e0ca",
+              "median": 87.455,
+              "p95": 95.782275,
+              "runs": 5
+            }
+          ]
+        },
+        "k1": {
+          "config": "097a14cfe81834e7e1cd7019b91607aeb84b973c6bf856adb226d7d4a88226b5",
+          "hz": 24000000,
+          "sha256": {
+            "bios": "fe6535ce97677f34c3b158f473a59d502414f17494ab1aae66c25db08f477cf9",
+            "kernel": "e4d13aa520c25cd85ab7003f90bd86ec11eefd892e5347d6f6ca6805b4bd0cc7",
+            "dtb": "993087ed6166f515959acf241504afed8b46c36aa48f7fda6adabecf01367668"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 3762850587,
+              "kernel": 3763014533,
+              "end": 3765311787,
+              "harts": 8,
+              "job": "boot-k1-fcd522f120f24759",
+              "stages": {
+                "start": 3763016958,
+                "rest": 3764330341,
+                "smp": 3764353568,
+                "basic": 3764435987,
+                "drivers": 3765300753,
+                "exec": 3765303748
+              },
+              "serialSha256": "280ff6f97467c134cbb78ad2d5e9e88647a7cd41bbd1fd41928bf3bbaeb4cf4b",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k1-fcd522f120f24759/serial.log",
+              "phases": [
+                6.831083333333333,
+                0.10104166666666667,
+                54.724291666666666,
+                0.9677916666666667,
+                3.434125,
+                36.03191666666667,
+                0.12479166666666666,
+                0.33495833333333336
+              ],
+              "ms": 102.55,
+              "preMs": 6.831083333333333,
+              "osMs": 95.71891666666667
+            },
+            {
+              "start": 1338956221,
+              "kernel": 1339120049,
+              "end": 1341418254,
+              "harts": 8,
+              "job": "boot-k1-19d79f59f3fa4d5d",
+              "stages": {
+                "start": 1339122461,
+                "rest": 1340435709,
+                "smp": 1340458894,
+                "basic": 1340542227,
+                "drivers": 1341407274,
+                "exec": 1341410285
+              },
+              "serialSha256": "e7afb05a1e25d59854e1092ba8e857f01254c09da22bcac56686713f791cea6a",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k1-19d79f59f3fa4d5d/serial.log",
+              "phases": [
+                6.8261666666666665,
+                0.1005,
+                54.718666666666664,
+                0.9660416666666667,
+                3.472208333333333,
+                36.043625,
+                0.12545833333333334,
+                0.3320416666666667
+              ],
+              "ms": 102.58470833333334,
+              "preMs": 6.8261666666666665,
+              "osMs": 95.75854166666667
+            },
+            {
+              "start": 1249416862,
+              "kernel": 1249581038,
+              "end": 1251878507,
+              "harts": 8,
+              "job": "boot-k1-7de151a07101449e",
+              "stages": {
+                "start": 1249583427,
+                "rest": 1250896871,
+                "smp": 1250920079,
+                "basic": 1251003403,
+                "drivers": 1251867318,
+                "exec": 1251870281
+              },
+              "serialSha256": "eea824eb8cdfecb806751f9a7ec85f80d2b8d686ee5b40bd1e9d8b6b34a25695",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k1-7de151a07101449e/serial.log",
+              "phases": [
+                6.8406666666666665,
+                0.09954166666666667,
+                54.72683333333333,
+                0.967,
+                3.4718333333333335,
+                35.99645833333334,
+                0.12345833333333334,
+                0.34275
+              ],
+              "ms": 102.56854166666666,
+              "preMs": 6.8406666666666665,
+              "osMs": 95.727875
+            },
+            {
+              "start": 905813312,
+              "kernel": 905978150,
+              "end": 908275972,
+              "harts": 8,
+              "job": "boot-k1-fba02260afde4350",
+              "stages": {
+                "start": 905980579,
+                "rest": 907293495,
+                "smp": 907317013,
+                "basic": 907399953,
+                "drivers": 908264967,
+                "exec": 908267919
+              },
+              "serialSha256": "f3cd421ac57bd5310beb076fc26b062a9becb795201fb8df8c26e4129c349487",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k1-fba02260afde4350/serial.log",
+              "phases": [
+                6.86825,
+                0.10120833333333333,
+                54.70483333333333,
+                0.9799166666666667,
+                3.4558333333333335,
+                36.04225,
+                0.123,
+                0.3355416666666667
+              ],
+              "ms": 102.61083333333333,
+              "preMs": 6.86825,
+              "osMs": 95.74258333333333
+            },
+            {
+              "start": 804941703,
+              "kernel": 805105987,
+              "end": 807406123,
+              "harts": 8,
+              "job": "boot-k1-c6fc17f16bdd4120",
+              "stages": {
+                "start": 805108417,
+                "rest": 806421570,
+                "smp": 806445064,
+                "basic": 806527995,
+                "drivers": 807395152,
+                "exec": 807398158
+              },
+              "serialSha256": "7d62bb6c9dee48cb9a7c08acd90620b6b6bfaa265369fda57c2a364e348b9f3d",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k1-c6fc17f16bdd4120/serial.log",
+              "phases": [
+                6.845166666666667,
+                0.10125,
+                54.714708333333334,
+                0.9789166666666667,
+                3.4554583333333335,
+                36.131541666666664,
+                0.12525,
+                0.331875
+              ],
+              "ms": 102.68416666666667,
+              "preMs": 6.845166666666667,
+              "osMs": 95.839
+            }
+          ],
+          "stats": {
+            "min": 102.55,
+            "median": 102.58470833333334,
+            "mean": 102.59965,
+            "p95": 102.6695,
+            "max": 102.68416666666667,
+            "preMs": 6.8406666666666665,
+            "osMs": 95.74258333333333
+          },
+          "profile": "594fb07f2a2cfb50af64150a08bcd5823f21b3870ceee2c52917a2589901fcff",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "594fb07f2a2cfb50af64150a08bcd5823f21b3870ceee2c52917a2589901fcff",
+              "median": 102.58470833333334,
+              "p95": 102.6695,
+              "runs": 5
+            }
+          ]
+        },
+        "eic7700x": {
+          "config": "b9cb5c87e9c3f071eaa107374d5b63d04e7935578269338f492d46388b723788",
+          "hz": 1000000,
+          "sha256": {
+            "bios": "8a30f8ccba2d29228d950af1b837d1057dca28ea1211889e593e9533c35b8148",
+            "kernel": "e51d61f8a6e40d2725111599f70ebd5dd0be16ef8ec0f0b83bbc5a9eca73bc36",
+            "dtb": "ed016e3f339b6a9c6fb15be1710efe7b2183836225a31da10e96bab92c619418"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 418056985,
+              "kernel": 418057655,
+              "end": 418190360,
+              "harts": 4,
+              "job": "boot-eic7700x-1847428e16d1491a",
+              "stages": {
+                "start": 418057726,
+                "rest": 418110493,
+                "smp": 418112061,
+                "basic": 418114527,
+                "drivers": 418189879,
+                "exec": 418190028
+              },
+              "serialSha256": "e3102432e8d525ecdd8e2416bacf9fdc63715513ac79a7db2b65cb4defe2d2a6",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-eic7700x-1847428e16d1491a/serial.log",
+              "phases": [
+                0.67,
+                0.071,
+                52.767,
+                1.568,
+                2.466,
+                75.352,
+                0.149,
+                0.332
+              ],
+              "ms": 133.375,
+              "preMs": 0.67,
+              "osMs": 132.705
+            },
+            {
+              "start": 12934515,
+              "kernel": 12935183,
+              "end": 13066884,
+              "harts": 4,
+              "job": "boot-eic7700x-3958c280fe374f41",
+              "stages": {
+                "start": 12935255,
+                "rest": 12988047,
+                "smp": 12989619,
+                "basic": 12992112,
+                "drivers": 13066334,
+                "exec": 13066480
+              },
+              "serialSha256": "f11d0f176bcaf5fd5604e4efd2e9256e4973ca29f7183530658cd2f5cab7f9df",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-eic7700x-3958c280fe374f41/serial.log",
+              "phases": [
+                0.668,
+                0.072,
+                52.792,
+                1.572,
+                2.493,
+                74.222,
+                0.146,
+                0.404
+              ],
+              "ms": 132.369,
+              "preMs": 0.668,
+              "osMs": 131.701
+            },
+            {
+              "start": 29043423,
+              "kernel": 29044095,
+              "end": 29176811,
+              "harts": 4,
+              "job": "boot-eic7700x-cf40268d97d24d33",
+              "stages": {
+                "start": 29044166,
+                "rest": 29096942,
+                "smp": 29098510,
+                "basic": 29100990,
+                "drivers": 29176332,
+                "exec": 29176476
+              },
+              "serialSha256": "792ce88c9c03395ae73bc7b1a3243002b6ef41abc454727b17d3fcdeb16ff5d7",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-eic7700x-cf40268d97d24d33/serial.log",
+              "phases": [
+                0.672,
+                0.071,
+                52.776,
+                1.568,
+                2.48,
+                75.342,
+                0.144,
+                0.335
+              ],
+              "ms": 133.388,
+              "preMs": 0.672,
+              "osMs": 132.716
+            },
+            {
+              "start": 25005329,
+              "kernel": 25005999,
+              "end": 25138382,
+              "harts": 4,
+              "job": "boot-eic7700x-8c3216afa68345f9",
+              "stages": {
+                "start": 25006071,
+                "rest": 25058844,
+                "smp": 25060413,
+                "basic": 25062894,
+                "drivers": 25137838,
+                "exec": 25137982
+              },
+              "serialSha256": "d0ef6e0cec5969cd91b391aa4f05946932987d4b1431f75d1a14760f1c7cc281",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-eic7700x-8c3216afa68345f9/serial.log",
+              "phases": [
+                0.67,
+                0.072,
+                52.773,
+                1.569,
+                2.481,
+                74.944,
+                0.144,
+                0.4
+              ],
+              "ms": 133.053,
+              "preMs": 0.67,
+              "osMs": 132.383
+            },
+            {
+              "start": 38822509,
+              "kernel": 38823178,
+              "end": 38955851,
+              "harts": 4,
+              "job": "boot-eic7700x-4d3bda2294174cb9",
+              "stages": {
+                "start": 38823248,
+                "rest": 38876022,
+                "smp": 38877586,
+                "basic": 38880060,
+                "drivers": 38955367,
+                "exec": 38955516
+              },
+              "serialSha256": "938ec683a8d25c59df96d83a7f2ccf3c6775b7c587934f2cdfcce13942c078c0",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-eic7700x-4d3bda2294174cb9/serial.log",
+              "phases": [
+                0.669,
+                0.07,
+                52.774,
+                1.564,
+                2.474,
+                75.307,
+                0.149,
+                0.335
+              ],
+              "ms": 133.342,
+              "preMs": 0.669,
+              "osMs": 132.673
+            }
+          ],
+          "stats": {
+            "min": 132.369,
+            "median": 133.342,
+            "mean": 133.1054,
+            "p95": 133.3854,
+            "max": 133.388,
+            "preMs": 0.67,
+            "osMs": 132.673
+          },
+          "profile": "85af5c8edc570b3cef18c6a24b0a60ef949ba91468f21e8955b66f9a5a5dbaaa",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "85af5c8edc570b3cef18c6a24b0a60ef949ba91468f21e8955b66f9a5a5dbaaa",
+              "median": 133.342,
+              "p95": 133.3854,
+              "runs": 5
+            }
+          ]
+        },
+        "f101": {
+          "config": "50f7bdb4342cb0904662d888fcf047df42ee8893d67ffa3c577735c45f92d9dd",
+          "hz": 24000000,
+          "sha256": {
+            "bios": "b8fc75c7cbf3955c7bacee5019a0648bdb12b8abedd91de597544b8cf56cdc1b",
+            "kernel": "2e1831adcfeb7cfc981afd1628eb2e2077b9684978431169582936a69169706e",
+            "dtb": "9d9c0f82b0ab51a17e007c44b288bda69624416af0c290730b58711e97e20a0a"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 867258083,
+              "kernel": 867340325,
+              "end": 869751601,
+              "harts": 1,
+              "job": "boot-f101-c22d00cbb0dc434a",
+              "stages": {
+                "start": 867351481,
+                "rest": 868755190,
+                "smp": 868850321,
+                "basic": 868862085,
+                "drivers": 869704729,
+                "exec": 869716128
+              },
+              "serialSha256": "ae92dfd36f4c401ce47821f69043b532e93a3d09d1b5bf498c04a9d663509178",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-c22d00cbb0dc434a/serial.log",
+              "phases": [
+                3.42675,
+                0.4648333333333333,
+                58.487875,
+                3.963791666666667,
+                0.49016666666666664,
+                35.110166666666665,
+                0.4749583333333333,
+                1.4780416666666667
+              ],
+              "ms": 103.89658333333334,
+              "preMs": 3.42675,
+              "osMs": 100.46983333333333
+            },
+            {
+              "start": 847297917,
+              "kernel": 847380106,
+              "end": 849798874,
+              "harts": 1,
+              "job": "boot-f101-e73b2f13d19a421f",
+              "stages": {
+                "start": 847391272,
+                "rest": 848795218,
+                "smp": 848890824,
+                "basic": 848902769,
+                "drivers": 849752804,
+                "exec": 849764264
+              },
+              "serialSha256": "2d00fa7cfed8a5a55a32c6b132ff83f74d814e215691d8fc307a419b9be1e47b",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-e73b2f13d19a421f/serial.log",
+              "phases": [
+                3.424541666666667,
+                0.46525,
+                58.49775,
+                3.9835833333333333,
+                0.4977083333333333,
+                35.418125,
+                0.4775,
+                1.4420833333333334
+              ],
+              "ms": 104.20654166666667,
+              "preMs": 3.424541666666667,
+              "osMs": 100.782
+            },
+            {
+              "start": 706195945,
+              "kernel": 706277963,
+              "end": 708691212,
+              "harts": 1,
+              "job": "boot-f101-930b24b83f5a4031",
+              "stages": {
+                "start": 706289106,
+                "rest": 707693012,
+                "smp": 707787406,
+                "basic": 707799451,
+                "drivers": 708644198,
+                "exec": 708655353
+              },
+              "serialSha256": "2a6e696d0a5edb0cefb4c87341bc7c3adddfea3f252fb4980186cb2611530c99",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-930b24b83f5a4031/serial.log",
+              "phases": [
+                3.4174166666666665,
+                0.46429166666666666,
+                58.49608333333333,
+                3.9330833333333333,
+                0.501875,
+                35.19779166666667,
+                0.46479166666666666,
+                1.494125
+              ],
+              "ms": 103.96945833333334,
+              "preMs": 3.4174166666666665,
+              "osMs": 100.55204166666667
+            },
+            {
+              "start": 645879985,
+              "kernel": 645962363,
+              "end": 648380500,
+              "harts": 1,
+              "job": "boot-f101-b22af70c0c2d4e9a",
+              "stages": {
+                "start": 645973542,
+                "rest": 647378951,
+                "smp": 647474061,
+                "basic": 647486007,
+                "drivers": 648334115,
+                "exec": 648345504
+              },
+              "serialSha256": "8b98f387b0ab43d2496b777a74f3f49ca6032fb8f16f8a43bb160a1f2ac0325c",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-b22af70c0c2d4e9a/serial.log",
+              "phases": [
+                3.4324166666666667,
+                0.46579166666666666,
+                58.558708333333335,
+                3.9629166666666666,
+                0.49775,
+                35.337833333333336,
+                0.47454166666666664,
+                1.4581666666666666
+              ],
+              "ms": 104.188125,
+              "preMs": 3.4324166666666667,
+              "osMs": 100.75570833333333
+            },
+            {
+              "start": 941731869,
+              "kernel": 941814131,
+              "end": 944233884,
+              "harts": 1,
+              "job": "boot-f101-6b6186a3e9aa4986",
+              "stages": {
+                "start": 941825294,
+                "rest": 943229599,
+                "smp": 943326252,
+                "basic": 943338091,
+                "drivers": 944187261,
+                "exec": 944198725
+              },
+              "serialSha256": "1a625b9ed0158e0ea02bb766c686031d3204506169cf511cc1e55ab6e865bb88",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-6b6186a3e9aa4986/serial.log",
+              "phases": [
+                3.427583333333333,
+                0.465125,
+                58.512708333333336,
+                4.027208333333333,
+                0.4932916666666667,
+                35.382083333333334,
+                0.4776666666666667,
+                1.4649583333333334
+              ],
+              "ms": 104.250625,
+              "preMs": 3.427583333333333,
+              "osMs": 100.82304166666667
+            }
+          ],
+          "stats": {
+            "min": 103.89658333333334,
+            "median": 104.188125,
+            "mean": 104.10226666666668,
+            "p95": 104.24180833333334,
+            "max": 104.250625,
+            "preMs": 3.42675,
+            "osMs": 100.75570833333333
+          },
+          "profile": "2b8f0b085575d5f147a78a49359a75f5e1010b4ffaf601a0efac8cb33e2da61e",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "2b8f0b085575d5f147a78a49359a75f5e1010b4ffaf601a0efac8cb33e2da61e",
+              "median": 104.188125,
+              "p95": 104.24180833333334,
+              "runs": 5
+            }
+          ]
+        },
+        "f101-rv32": {
+          "config": "50f7bdb4342cb0904662d888fcf047df42ee8893d67ffa3c577735c45f92d9dd",
+          "hz": 24000000,
+          "sha256": {
+            "bios": "b42c3821507c9fea84b56fdcc6af77b014fea1a3513aebc53c3a72c5f309738e",
+            "kernel": "79c74caab2a4e5ba6782b2f4f0894dcfcf7085b23fc3cfb9ed9388a588fa29d6",
+            "dtb": "3f266c6848c96cdb9572c54043950d378afd76ac73bf06e8df9aa9236336af86"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 280866228,
+              "kernel": 280944584,
+              "end": 283900817,
+              "harts": 1,
+              "job": "boot-f101-rv32-5853231955c84834",
+              "stages": {
+                "start": 280948509,
+                "rest": 283017687,
+                "smp": 283124732,
+                "basic": 283136564,
+                "drivers": 283839813,
+                "exec": 283864019
+              },
+              "serialSha256": "68e2592d55f26b0c3da69d13648b09cea9f4782733b1b27d9a2e90e851c472c1",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-rv32-5853231955c84834/serial.log",
+              "phases": [
+                3.2648333333333333,
+                0.16354166666666667,
+                86.21575,
+                4.460208333333333,
+                0.493,
+                29.302041666666668,
+                1.0085833333333334,
+                1.53325
+              ],
+              "ms": 126.44120833333334,
+              "preMs": 3.2648333333333333,
+              "osMs": 123.176375
+            },
+            {
+              "start": 1622122774,
+              "kernel": 1622201316,
+              "end": 1625168483,
+              "harts": 1,
+              "job": "boot-f101-rv32-1a75926e12f24948",
+              "stages": {
+                "start": 1622205238,
+                "rest": 1624285992,
+                "smp": 1624391840,
+                "basic": 1624403417,
+                "drivers": 1625107275,
+                "exec": 1625131633
+              },
+              "serialSha256": "a8c9316df0d9602e8ce1c85310adddcb3b213d1f4cf0a4f700fd62f3768f206f",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-rv32-1a75926e12f24948/serial.log",
+              "phases": [
+                3.2725833333333334,
+                0.16341666666666665,
+                86.69808333333333,
+                4.410333333333333,
+                0.482375,
+                29.327416666666668,
+                1.0149166666666667,
+                1.5354166666666667
+              ],
+              "ms": 126.90454166666666,
+              "preMs": 3.2725833333333334,
+              "osMs": 123.63195833333333
+            },
+            {
+              "start": 960370774,
+              "kernel": 960449771,
+              "end": 963408932,
+              "harts": 1,
+              "job": "boot-f101-rv32-02e09ad6867d4bcd",
+              "stages": {
+                "start": 960453703,
+                "rest": 962526625,
+                "smp": 962633833,
+                "basic": 962645263,
+                "drivers": 963349022,
+                "exec": 963373619
+              },
+              "serialSha256": "1eee949ebcba3061a860d36ce83b8069b9f0bc336e002da7c98db4939accb45e",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-rv32-02e09ad6867d4bcd/serial.log",
+              "phases": [
+                3.291541666666667,
+                0.16383333333333333,
+                86.37175,
+                4.467,
+                0.47625,
+                29.323291666666666,
+                1.024875,
+                1.471375
+              ],
+              "ms": 126.58991666666667,
+              "preMs": 3.291541666666667,
+              "osMs": 123.298375
+            },
+            {
+              "start": 1195669024,
+              "kernel": 1195748021,
+              "end": 1198683358,
+              "harts": 1,
+              "job": "boot-f101-rv32-8ddf7b4a4adf40c8",
+              "stages": {
+                "start": 1195751953,
+                "rest": 1197797538,
+                "smp": 1197904398,
+                "basic": 1197916186,
+                "drivers": 1198623550,
+                "exec": 1198647733
+              },
+              "serialSha256": "d8a2a584f42d0145bb0d5955ae7072df08449002e10255a904db818492be519d",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-rv32-8ddf7b4a4adf40c8/serial.log",
+              "phases": [
+                3.291541666666667,
+                0.16383333333333333,
+                85.23270833333333,
+                4.4525,
+                0.49116666666666664,
+                29.4735,
+                1.007625,
+                1.484375
+              ],
+              "ms": 125.59725,
+              "preMs": 3.291541666666667,
+              "osMs": 122.30570833333333
+            },
+            {
+              "start": 1126244524,
+              "kernel": 1126323079,
+              "end": 1129272694,
+              "harts": 1,
+              "job": "boot-f101-rv32-e2815ecf2fb54b33",
+              "stages": {
+                "start": 1126326995,
+                "rest": 1128389857,
+                "smp": 1128497253,
+                "basic": 1128508940,
+                "drivers": 1129213228,
+                "exec": 1129237353
+              },
+              "serialSha256": "47326974947c67b948fd406731d29e8f0ec8517b222afb0af3ce578994447872",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-f101-rv32-e2815ecf2fb54b33/serial.log",
+              "phases": [
+                3.273125,
+                0.16316666666666665,
+                85.95258333333334,
+                4.474833333333334,
+                0.4869583333333333,
+                29.345333333333333,
+                1.0052083333333333,
+                1.4725416666666666
+              ],
+              "ms": 126.17375,
+              "preMs": 3.273125,
+              "osMs": 122.900625
+            }
+          ],
+          "stats": {
+            "min": 125.59725,
+            "median": 126.44120833333334,
+            "mean": 126.34133333333334,
+            "p95": 126.84161666666667,
+            "max": 126.90454166666666,
+            "preMs": 3.273125,
+            "osMs": 123.176375
+          },
+          "profile": "13ef23463484f4bcc38888aa812ed53cee002ab1655a398be79c00f7553868c5",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "13ef23463484f4bcc38888aa812ed53cee002ab1655a398be79c00f7553868c5",
+              "median": 126.44120833333334,
+              "p95": 126.84161666666667,
+              "runs": 5
+            }
+          ]
+        },
+        "d1": {
+          "config": "50f7bdb4342cb0904662d888fcf047df42ee8893d67ffa3c577735c45f92d9dd",
+          "hz": 24000000,
+          "sha256": {
+            "bios": "b8fc75c7cbf3955c7bacee5019a0648bdb12b8abedd91de597544b8cf56cdc1b",
+            "kernel": "9923c3c7c79b7e321a0680fe7931b830b3f5bb080d835f1c33b84adcd21692e7",
+            "dtb": "f0580cef0e4b6608299c2b5075da3f65fbf748c531a90762e615b2be13133615"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 1752098250,
+              "kernel": 1752181363,
+              "end": 1754716065,
+              "harts": 1,
+              "job": "boot-d1-ba36e34f8c92435d",
+              "stages": {
+                "start": 1752199087,
+                "rest": 1753753530,
+                "smp": 1753811157,
+                "basic": 1753819879,
+                "drivers": 1754683111,
+                "exec": 1754692579
+              },
+              "serialSha256": "4524e712f0163fa8fb422983d336384cd4009f4bdbe528d3715a53ba42463855",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-d1-ba36e34f8c92435d/serial.log",
+              "phases": [
+                3.463041666666667,
+                0.7385,
+                64.76845833333333,
+                2.401125,
+                0.36341666666666667,
+                35.968,
+                0.3945,
+                0.9785833333333334
+              ],
+              "ms": 109.075625,
+              "preMs": 3.463041666666667,
+              "osMs": 105.61258333333333
+            },
+            {
+              "start": 1437356326,
+              "kernel": 1437439441,
+              "end": 1439973792,
+              "harts": 1,
+              "job": "boot-d1-83a1bb06ba5e4099",
+              "stages": {
+                "start": 1437457184,
+                "rest": 1439011365,
+                "smp": 1439068961,
+                "basic": 1439077693,
+                "drivers": 1439940885,
+                "exec": 1439950360
+              },
+              "serialSha256": "beb358aed547d730e6a9cbe0182a995dc1dde0e587abe14a5829f812f2e4e3a4",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-d1-83a1bb06ba5e4099/serial.log",
+              "phases": [
+                3.463125,
+                0.7392916666666667,
+                64.75754166666667,
+                2.3998333333333335,
+                0.36383333333333334,
+                35.96633333333333,
+                0.39479166666666665,
+                0.9763333333333334
+              ],
+              "ms": 109.06108333333333,
+              "preMs": 3.463125,
+              "osMs": 105.59795833333334
+            },
+            {
+              "start": 1420472057,
+              "kernel": 1420555190,
+              "end": 1423089680,
+              "harts": 1,
+              "job": "boot-d1-bbcff5f728fc45e8",
+              "stages": {
+                "start": 1420572933,
+                "rest": 1422127295,
+                "smp": 1422184865,
+                "basic": 1422193586,
+                "drivers": 1423056804,
+                "exec": 1423066254
+              },
+              "serialSha256": "2a003088f4b72c97546a79aa863272b56a7b49763d282a24214ec270ab735bd9",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-d1-bbcff5f728fc45e8/serial.log",
+              "phases": [
+                3.463875,
+                0.7392916666666667,
+                64.76508333333334,
+                2.39875,
+                0.363375,
+                35.967416666666665,
+                0.39375,
+                0.9760833333333333
+              ],
+              "ms": 109.067625,
+              "preMs": 3.463875,
+              "osMs": 105.60375
+            },
+            {
+              "start": 1282368298,
+              "kernel": 1282451425,
+              "end": 1284985956,
+              "harts": 1,
+              "job": "boot-d1-563fde49efd74759",
+              "stages": {
+                "start": 1282469160,
+                "rest": 1284023368,
+                "smp": 1284080962,
+                "basic": 1284089667,
+                "drivers": 1284953055,
+                "exec": 1284962528
+              },
+              "serialSha256": "fd79ecbe805c2760a6698611c9fd67df49d65a31cd8512aa4339ed9dbad252bf",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-d1-563fde49efd74759/serial.log",
+              "phases": [
+                3.463625,
+                0.7389583333333334,
+                64.75866666666667,
+                2.39975,
+                0.36270833333333335,
+                35.9745,
+                0.3947083333333333,
+                0.9761666666666666
+              ],
+              "ms": 109.06908333333334,
+              "preMs": 3.463625,
+              "osMs": 105.60545833333333
+            },
+            {
+              "start": 1623294478,
+              "kernel": 1623377638,
+              "end": 1625912263,
+              "harts": 1,
+              "job": "boot-d1-109a17a3da864fd7",
+              "stages": {
+                "start": 1623395362,
+                "rest": 1624949825,
+                "smp": 1625007430,
+                "basic": 1625016131,
+                "drivers": 1625879376,
+                "exec": 1625888827
+              },
+              "serialSha256": "1cc15aed9b57a8996db7ef420e770386bed6d632cee190f7b6d42a7e11194ed8",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-d1-109a17a3da864fd7/serial.log",
+              "phases": [
+                3.465,
+                0.7385,
+                64.76929166666666,
+                2.4002083333333335,
+                0.36254166666666665,
+                35.96854166666667,
+                0.39379166666666665,
+                0.9765
+              ],
+              "ms": 109.074375,
+              "preMs": 3.465,
+              "osMs": 105.609375
+            }
+          ],
+          "stats": {
+            "min": 109.06108333333333,
+            "median": 109.06908333333334,
+            "mean": 109.06955833333333,
+            "p95": 109.07537500000001,
+            "max": 109.075625,
+            "preMs": 3.463625,
+            "osMs": 105.60545833333333
+          },
+          "profile": "a66d017efe812d8d45d4c7d5cdd30cdffd182192bb2530e03e524ae75cd333d7",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "a66d017efe812d8d45d4c7d5cdd30cdffd182192bb2530e03e524ae75cd333d7",
+              "median": 109.06908333333334,
+              "p95": 109.07537500000001,
+              "runs": 5
+            }
+          ]
+        },
+        "k230": {
+          "config": "eafb29ebbe404b3501bbd760a3139035b948a6d0490b78afb20df02e01e0fb29",
+          "hz": 27000000,
+          "sha256": {
+            "bios": "858a09f512234f7f9f140c2e6679ba4d84b2c06581fdd1d3ac93fc7d05a1d24c",
+            "kernel": "17eeef3b74ca98b6a3237430e090a76c26972452b929eb2def96c0db0c0c721b",
+            "dtb": "f5780be2ff9ebeca5b93512dec00f88ce379be579fc1499b20477fd53cd79ad1"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 1857146329,
+              "kernel": 1858742913,
+              "end": 1880663502,
+              "harts": 1,
+              "job": "boot-k230-20065867a35745d7",
+              "stages": {
+                "start": 1859043391,
+                "rest": 1865712414,
+                "smp": 1866250382,
+                "basic": 1866366272,
+                "drivers": 1880185440,
+                "exec": 1880327557
+              },
+              "serialSha256": "f85ddfad27db9cd37676b034f5176322aade6af561f19025170894126aeceb6d",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-20065867a35745d7/serial.log",
+              "phases": [
+                59.13274074074074,
+                11.128814814814815,
+                247.00085185185185,
+                19.92474074074074,
+                4.292222222222223,
+                511.82103703703706,
+                5.263592592592593,
+                12.442407407407407
+              ],
+              "ms": 871.0064074074074,
+              "preMs": 59.13274074074074,
+              "osMs": 811.8736666666666
+            },
+            {
+              "start": 1843626827,
+              "kernel": 1845229654,
+              "end": 1867131475,
+              "harts": 1,
+              "job": "boot-k230-f96aa89b75294864",
+              "stages": {
+                "start": 1845529291,
+                "rest": 1852223187,
+                "smp": 1852759395,
+                "basic": 1852870388,
+                "drivers": 1866655314,
+                "exec": 1866796473
+              },
+              "serialSha256": "054d9cd65e4c5023efaeaf71a7d3ef84c796ea7bffd2b8fb86ea7f899f78e25a",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-f96aa89b75294864/serial.log",
+              "phases": [
+                59.363962962962965,
+                11.097666666666667,
+                247.92207407407406,
+                19.859555555555556,
+                4.1108518518518515,
+                510.55281481481484,
+                5.228111111111111,
+                12.407481481481481
+              ],
+              "ms": 870.5425185185185,
+              "preMs": 59.363962962962965,
+              "osMs": 811.1785555555556
+            },
+            {
+              "start": 1841709559,
+              "kernel": 1843299582,
+              "end": 1865231020,
+              "harts": 1,
+              "job": "boot-k230-20bfb3f05e9241cd",
+              "stages": {
+                "start": 1843600152,
+                "rest": 1850314692,
+                "smp": 1850847360,
+                "basic": 1850958166,
+                "drivers": 1864757036,
+                "exec": 1864896324
+              },
+              "serialSha256": "c3532b9412e8fb67ec38779ef2e9bd5cd8c09123e193b12e72ed50293ddaa513",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-20bfb3f05e9241cd/serial.log",
+              "phases": [
+                58.88974074074074,
+                11.132222222222222,
+                248.68666666666667,
+                19.728444444444445,
+                4.1039259259259255,
+                511.06925925925924,
+                5.158814814814815,
+                12.396148148148148
+              ],
+              "ms": 871.1652222222223,
+              "preMs": 58.88974074074074,
+              "osMs": 812.2754814814815
+            },
+            {
+              "start": 1084825755,
+              "kernel": 1086427142,
+              "end": 1108312241,
+              "harts": 1,
+              "job": "boot-k230-c0b8451bac99424b",
+              "stages": {
+                "start": 1086726717,
+                "rest": 1093394030,
+                "smp": 1093937351,
+                "basic": 1094048968,
+                "drivers": 1107835663,
+                "exec": 1107976611
+              },
+              "serialSha256": "b488c551f9a13046f05572a4afcf5dc0d8b5731dc587ede664790e916fa57114",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-c0b8451bac99424b/serial.log",
+              "phases": [
+                59.31062962962963,
+                11.09537037037037,
+                246.93751851851852,
+                20.123,
+                4.133962962962963,
+                510.61833333333334,
+                5.220296296296296,
+                12.43074074074074
+              ],
+              "ms": 869.8698518518519,
+              "preMs": 59.31062962962963,
+              "osMs": 810.5592222222223
+            },
+            {
+              "start": 1032865016,
+              "kernel": 1034457494,
+              "end": 1056319806,
+              "harts": 1,
+              "job": "boot-k230-ab57600ae3a34596",
+              "stages": {
+                "start": 1034757038,
+                "rest": 1041422434,
+                "smp": 1041958577,
+                "basic": 1042074909,
+                "drivers": 1055840452,
+                "exec": 1055985619
+              },
+              "serialSha256": "1228744dd7320b406aeb6c0ed465101a7e4a33662c648abce6d6289b4949d61f",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-ab57600ae3a34596/serial.log",
+              "phases": [
+                58.980666666666664,
+                11.094222222222223,
+                246.86651851851852,
+                19.85714814814815,
+                4.308592592592593,
+                509.8349259259259,
+                5.376555555555556,
+                12.377296296296297
+              ],
+              "ms": 868.695925925926,
+              "preMs": 58.980666666666664,
+              "osMs": 809.7152592592593
+            }
+          ],
+          "stats": {
+            "min": 868.695925925926,
+            "median": 870.5425185185185,
+            "mean": 870.2559851851853,
+            "p95": 871.1334592592593,
+            "max": 871.1652222222223,
+            "preMs": 59.13274074074074,
+            "osMs": 811.1785555555556
+          },
+          "profile": "a6eb4cc02775eeb5ccc0cfef6c836f4b177ed0d0eb463218872b5b0b792fb7a0",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "a6eb4cc02775eeb5ccc0cfef6c836f4b177ed0d0eb463218872b5b0b792fb7a0",
+              "median": 870.5425185185185,
+              "p95": 871.1334592592593,
+              "runs": 5
+            }
+          ]
+        },
+        "v821": {
+          "config": "fe59fff75c8cb63e4f2455e61a92871e11ab3c4cfaf814d4165df2cc5ad02ea4",
+          "hz": 40000000,
+          "sha256": {
+            "bios": "08d498aa9dbfbe1df90fb0de52327e0d772a56f839beaff152bed9b42ebba2cb",
+            "kernel": "ca468434a2ac17e7ca58160a4b01abe640d08a4328e6dcd3609e40dff50f6324",
+            "dtb": "3e4d821d30856365dc724d0113241606726ef7f824c5bbcedb3794073b31e981"
+          },
+          "mode": "power",
+          "samples": [
+            {
+              "start": 28,
+              "kernel": 71721,
+              "end": 2276028,
+              "harts": 1,
+              "job": "boot-v821-829ff0dfe88b4513",
+              "stages": {
+                "start": 81594,
+                "rest": 1241787,
+                "smp": 1331436,
+                "basic": 1341694,
+                "drivers": 2205209,
+                "exec": 2239141
+              },
+              "serialSha256": "cf710820248e1df91954fa9dc9f53b9208820f7532660e529fb9a1e5a90d0961",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-829ff0dfe88b4513/serial.log",
+              "phases": [
+                1.792325,
+                0.246825,
+                29.004825,
+                2.241225,
+                0.25645,
+                21.587875,
+                0.8483,
+                0.922175
+              ],
+              "ms": 56.9,
+              "preMs": 1.792325,
+              "osMs": 55.107675
+            },
+            {
+              "start": 39,
+              "kernel": 71668,
+              "end": 2276268,
+              "harts": 1,
+              "job": "boot-v821-a8cc70af26274eef",
+              "stages": {
+                "start": 81566,
+                "rest": 1242526,
+                "smp": 1332316,
+                "basic": 1342582,
+                "drivers": 2206187,
+                "exec": 2239929
+              },
+              "serialSha256": "23467ed3e5dcc7c39eaab935542007fb04d7264d5551f2c4fa9b66cf111c1f58",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-a8cc70af26274eef/serial.log",
+              "phases": [
+                1.790725,
+                0.24745,
+                29.024,
+                2.24475,
+                0.25665,
+                21.590125,
+                0.84355,
+                0.908475
+              ],
+              "ms": 56.905725,
+              "preMs": 1.790725,
+              "osMs": 55.115
+            },
+            {
+              "start": 28,
+              "kernel": 71701,
+              "end": 2276757,
+              "harts": 1,
+              "job": "boot-v821-43e05e84f15e47f6",
+              "stages": {
+                "start": 81580,
+                "rest": 1242918,
+                "smp": 1332132,
+                "basic": 1342514,
+                "drivers": 2206823,
+                "exec": 2240697
+              },
+              "serialSha256": "023e633de81cd394e395a1e11541d16c3624bd095cdafac74c72a6a3d991c5b3",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-43e05e84f15e47f6/serial.log",
+              "phases": [
+                1.791825,
+                0.246975,
+                29.03345,
+                2.23035,
+                0.25955,
+                21.607725,
+                0.84685,
+                0.9015
+              ],
+              "ms": 56.918225,
+              "preMs": 1.791825,
+              "osMs": 55.1264
+            },
+            {
+              "start": 28,
+              "kernel": 71632,
+              "end": 2275173,
+              "harts": 1,
+              "job": "boot-v821-59820b83e7184dbf",
+              "stages": {
+                "start": 81512,
+                "rest": 1242548,
+                "smp": 1331950,
+                "basic": 1342290,
+                "drivers": 2205368,
+                "exec": 2239109
+              },
+              "serialSha256": "13a4c4cac84a9c393104d8dac8f302761c19bc437057f247d59195cb2dcaaa36",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-59820b83e7184dbf/serial.log",
+              "phases": [
+                1.7901,
+                0.247,
+                29.0259,
+                2.23505,
+                0.2585,
+                21.57695,
+                0.843525,
+                0.9016
+              ],
+              "ms": 56.878625,
+              "preMs": 1.7901,
+              "osMs": 55.088525
+            },
+            {
+              "start": 28,
+              "kernel": 71667,
+              "end": 2276830,
+              "harts": 1,
+              "job": "boot-v821-f549a32abfdd44ad",
+              "stages": {
+                "start": 81594,
+                "rest": 1242281,
+                "smp": 1331178,
+                "basic": 1341622,
+                "drivers": 2207087,
+                "exec": 2240389
+              },
+              "serialSha256": "16084d3ee1a30f418f07a25f5900b15a28a604ddb3eef5211487798107a38736",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-f549a32abfdd44ad/serial.log",
+              "phases": [
+                1.790975,
+                0.248175,
+                29.017175,
+                2.222425,
+                0.2611,
+                21.636625,
+                0.83255,
+                0.911025
+              ],
+              "ms": 56.92005,
+              "preMs": 1.790975,
+              "osMs": 55.129075
+            }
+          ],
+          "stats": {
+            "min": 56.878625,
+            "median": 56.905725,
+            "mean": 56.904525,
+            "p95": 56.919685,
+            "max": 56.92005,
+            "preMs": 1.790975,
+            "osMs": 55.115
+          },
+          "profile": "94201f5725d997f7265138f202926a3a46a97a8b0d26b1c8e350f1153b209f95",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "94201f5725d997f7265138f202926a3a46a97a8b0d26b1c8e350f1153b209f95",
+              "median": 56.905725,
+              "p95": 56.919685,
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "uboot-linux": {
+      "component": "uboot",
+      "system": "linux",
+      "results": {
+        "virt": {
+          "mode": "emulator",
+          "hz": 10000000,
+          "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+          "sha256": {
+            "kernel": "ea5571e5725cc5855a51be1290e8d702803423b3079e527d7d6b2205d83d6196",
+            "bios": "412e69f60de66549931ccd1ae87a03116cfcca049b2a58f2b7f11ff385795899",
+            "original": "acded9f96d39b690df97f07569809121a57c1fd69c374adcb557f7058b5f2980",
+            "entry": "fa36b7cda57bde8c710da90c5491a5c2471951ce18123c9c07eae7c3a855fa99",
+            "uboot": "6321daad677044433ed3b9db7d97e194855415864e2b153d62ea8a1b5f54fcb3"
+          },
+          "samples": [
+            {
+              "start": 417176,
+              "kernel": 2191324,
+              "end": 13322128,
+              "harts": 4,
+              "fw": 15921,
+              "fwByHart": [
+                16130,
+                22663,
+                15921,
+                16088
+              ],
+              "supervisor": 417176,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 2229388,
+                "rest": 4609223,
+                "smp": 4893826,
+                "basic": 5683941,
+                "drivers": 11951022,
+                "exec": 12495663
+              },
+              "phases": [
+                177.4148,
+                3.8064,
+                237.9835,
+                28.4603,
+                79.0115,
+                626.7081,
+                54.4641,
+                82.6465
+              ],
+              "ms": 1290.4952,
+              "preMs": 177.4148,
+              "osMs": 1113.0804,
+              "serialSha256": "b42eb6809e8e63eab7b338731332860e92b6ee3f48e945b31a72d1dedb3353f8",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-01-b42eb6809e8e63eab7b338731332860e92b6ee3f48e945b31a72d1dedb3353f8.log.gz"
+            },
+            {
+              "start": 678245,
+              "kernel": 3135019,
+              "end": 8954330,
+              "harts": 4,
+              "fw": 10925,
+              "fwByHart": [
+                10925,
+                11176,
+                243519,
+                10977
+              ],
+              "supervisor": 678245,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 3173232,
+                "rest": 5244389,
+                "smp": 5535055,
+                "basic": 5779379,
+                "drivers": 8194947,
+                "exec": 8734075
+              },
+              "phases": [
+                245.6774,
+                3.8213,
+                207.1157,
+                29.0666,
+                24.4324,
+                241.5568,
+                53.9128,
+                22.0255
+              ],
+              "ms": 827.6085,
+              "preMs": 245.6774,
+              "osMs": 581.9311,
+              "serialSha256": "12027b0b6a6cbd6249d19fb93ccf573c335659d473f0fedbd3f311dc925749f4",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-02-12027b0b6a6cbd6249d19fb93ccf573c335659d473f0fedbd3f311dc925749f4.log.gz"
+            },
+            {
+              "start": 464785,
+              "kernel": 2614936,
+              "end": 11791543,
+              "harts": 4,
+              "fw": 12061,
+              "fwByHart": [
+                12061,
+                12134,
+                18013,
+                12269
+              ],
+              "supervisor": 464785,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 2675273,
+                "rest": 5758114,
+                "smp": 6242079,
+                "basic": 6581128,
+                "drivers": 10718674,
+                "exec": 11446453
+              },
+              "phases": [
+                215.0151,
+                6.0337,
+                308.2841,
+                48.3965,
+                33.9049,
+                413.7546,
+                72.7779,
+                34.509
+              ],
+              "ms": 1132.6758,
+              "preMs": 215.0151,
+              "osMs": 917.6607,
+              "serialSha256": "9b23add745a9e15c39a501ce0527a892a1845047fa5469374e7acc662e89c955",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-03-9b23add745a9e15c39a501ce0527a892a1845047fa5469374e7acc662e89c955.log.gz"
+            },
+            {
+              "start": 417394,
+              "kernel": 2119648,
+              "end": 8222784,
+              "harts": 4,
+              "fw": 9882,
+              "fwByHart": [
+                9882,
+                12118,
+                17155,
+                16263
+              ],
+              "supervisor": 417394,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 2157674,
+                "rest": 4205682,
+                "smp": 4489150,
+                "basic": 4732800,
+                "drivers": 7461863,
+                "exec": 8007320
+              },
+              "phases": [
+                170.2254,
+                3.8026,
+                204.8008,
+                28.3468,
+                24.365,
+                272.9063,
+                54.5457,
+                21.5464
+              ],
+              "ms": 780.539,
+              "preMs": 170.2254,
+              "osMs": 610.3136,
+              "serialSha256": "e22767bf6cf3253d61055e79e897cd1d8095c7fb9edef7cf6e80406edfb4b6a8",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-04-e22767bf6cf3253d61055e79e897cd1d8095c7fb9edef7cf6e80406edfb4b6a8.log.gz"
+            },
+            {
+              "start": 422063,
+              "kernel": 2153408,
+              "end": 8905570,
+              "harts": 4,
+              "fw": 13117,
+              "fwByHart": [
+                14160,
+                16039,
+                13117,
+                13315
+              ],
+              "supervisor": 422063,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 2193659,
+                "rest": 4270364,
+                "smp": 4708520,
+                "basic": 4982769,
+                "drivers": 8138671,
+                "exec": 8684378
+              },
+              "phases": [
+                173.1345,
+                4.0251,
+                207.6705,
+                43.8156,
+                27.4249,
+                315.5902,
+                54.5707,
+                22.1192
+              ],
+              "ms": 848.3507,
+              "preMs": 173.1345,
+              "osMs": 675.2162,
+              "serialSha256": "dc6d2a5c3236cdf6d8a56ab47c4c40a1a678927bd609ad03f34b70c66ff3982a",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-05-dc6d2a5c3236cdf6d8a56ab47c4c40a1a678927bd609ad03f34b70c66ff3982a.log.gz"
+            },
+            {
+              "start": 433136,
+              "kernel": 2130906,
+              "end": 7884729,
+              "harts": 4,
+              "fw": 16539,
+              "fwByHart": [
+                16539,
+                22320,
+                16710,
+                17204
+              ],
+              "supervisor": 433136,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 2169383,
+                "rest": 4239710,
+                "smp": 4519848,
+                "basic": 4774023,
+                "drivers": 7128080,
+                "exec": 7667741
+              },
+              "phases": [
+                169.777,
+                3.8477,
+                207.0327,
+                28.0138,
+                25.4175,
+                235.4057,
+                53.9661,
+                21.6988
+              ],
+              "ms": 745.1593,
+              "preMs": 169.777,
+              "osMs": 575.3823,
+              "serialSha256": "8488360f40d16b53efdc817d9118451500c1c3f17f7bec14e018238c9a664d6a",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-06-8488360f40d16b53efdc817d9118451500c1c3f17f7bec14e018238c9a664d6a.log.gz"
+            },
+            {
+              "start": 432006,
+              "kernel": 2135658,
+              "end": 8451772,
+              "harts": 4,
+              "fw": 15931,
+              "fwByHart": [
+                15931,
+                16111,
+                23549,
+                22677
+              ],
+              "supervisor": 432006,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 2174246,
+                "rest": 4239495,
+                "smp": 4526124,
+                "basic": 4738895,
+                "drivers": 7682896,
+                "exec": 8227596
+              },
+              "phases": [
+                170.3652,
+                3.8588,
+                206.5249,
+                28.6629,
+                21.2771,
+                294.4001,
+                54.47,
+                22.4176
+              ],
+              "ms": 801.9766,
+              "preMs": 170.3652,
+              "osMs": 631.6114,
+              "serialSha256": "9f561863ad72b89c451eb5c9587b5bd899e5920a61f73c848470117feb93ea2a",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-07-9f561863ad72b89c451eb5c9587b5bd899e5920a61f73c848470117feb93ea2a.log.gz"
+            },
+            {
+              "start": 1572698,
+              "kernel": 10238700,
+              "end": 30872712,
+              "harts": 4,
+              "fw": 11668,
+              "fwByHart": [
+                11668,
+                15707,
+                622873,
+                1141853
+              ],
+              "supervisor": 1572698,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 10280842,
+                "rest": 22297144,
+                "smp": 22591582,
+                "basic": 24781348,
+                "drivers": 28975996,
+                "exec": 29522363
+              },
+              "phases": [
+                866.6002,
+                4.2142,
+                1201.6302,
+                29.4438,
+                218.9766,
+                419.4648,
+                54.6367,
+                135.0349
+              ],
+              "ms": 2930.0014,
+              "preMs": 866.6002,
+              "osMs": 2063.4012,
+              "serialSha256": "38040f2352419a63e68f8298a5ead2e3c61911b27e6f19dce3e7a8d9747e9180",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-08-38040f2352419a63e68f8298a5ead2e3c61911b27e6f19dce3e7a8d9747e9180.log.gz"
+            },
+            {
+              "start": 1629778,
+              "kernel": 9345255,
+              "end": 18717777,
+              "harts": 4,
+              "fw": 13215,
+              "fwByHart": [
+                13215,
+                1208663,
+                18762,
+                19095
+              ],
+              "supervisor": 1629778,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 9383841,
+                "rest": 11606781,
+                "smp": 11908694,
+                "basic": 12173479,
+                "drivers": 16205763,
+                "exec": 16823249
+              },
+              "phases": [
+                771.5477,
+                3.8586,
+                222.294,
+                30.1913,
+                26.4785,
+                403.2284,
+                61.7486,
+                189.4528
+              ],
+              "ms": 1708.7999,
+              "preMs": 771.5477,
+              "osMs": 937.2522,
+              "serialSha256": "db1421668d57a5490b50e433f4c67e65082a2c59175e7144549c10b9dcf46403",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-09-db1421668d57a5490b50e433f4c67e65082a2c59175e7144549c10b9dcf46403.log.gz"
+            },
+            {
+              "start": 406108,
+              "kernel": 2151392,
+              "end": 8197237,
+              "harts": 4,
+              "fw": 9639,
+              "fwByHart": [
+                9684,
+                12943,
+                9812,
+                9639
+              ],
+              "supervisor": 406108,
+              "bootHart": 0,
+              "nextAddress": "0x80200000",
+              "stages": {
+                "start": 2190581,
+                "rest": 4259126,
+                "smp": 4543593,
+                "basic": 4809144,
+                "drivers": 7420957,
+                "exec": 7970801
+              },
+              "phases": [
+                174.5284,
+                3.9189,
+                206.8545,
+                28.4467,
+                26.5551,
+                261.1813,
+                54.9844,
+                22.6436
+              ],
+              "ms": 779.1129,
+              "preMs": 174.5284,
+              "osMs": 604.5845,
+              "serialSha256": "95385ffff29986cc6526ceeedc15c45b7d409b05d7e5ea4898dbfd67213347a1",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-uboot-10-95385ffff29986cc6526ceeedc15c45b7d409b05d7e5ea4898dbfd67213347a1.log.gz"
+            }
+          ],
+          "stats": {
+            "min": 745.1593,
+            "median": 837.9796,
+            "mean": 1184.4719300000002,
+            "p95": 2380.460725,
+            "max": 2930.0014,
+            "preMs": 175.97160000000002,
+            "osMs": 653.4138
+          },
+          "profile": "eb73447a1968adafb5eb6180750a5add8294570624538c1a5556b8f5d60c90e8",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "uboot": "f6e8f09ed39347359ebddd983b96993c78b4ec7d",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "eb73447a1968adafb5eb6180750a5add8294570624538c1a5556b8f5d60c90e8",
+              "median": 837.9796,
+              "p95": 2380.460725,
+              "runs": 10
+            }
+          ]
+        },
+        "k3": {
+          "config": "853b071f17ac6422ba29faacbe79be1af7fc99e51f51cb329b6b28784485daf0",
+          "hz": 24000000,
+          "sha256": {
+            "bios": "b2362af1fc06f21dab1506ac48e0281e5a90456434aeec6dc99f8456e6d40586",
+            "kernel": "dfeb60d765b939ded9ed65fa2d40eef0d66f8e174e41d2ff5efa84ee561cecb5"
+          },
+          "mode": "power",
+          "samples": [
+            {
+              "start": 443117604,
+              "kernel": 444146546,
+              "end": 446286511,
+              "harts": 16,
+              "job": "boot-k3-510abe84738247df",
+              "stages": {
+                "start": 444147661,
+                "rest": 445406081,
+                "smp": 445417922,
+                "basic": 445527303,
+                "drivers": 446279730,
+                "exec": 446281524
+              },
+              "serialSha256": "e6edefedd9eda2119447d6155d60f2190a2895232d1a6dc3f7ded2dccdcead2a",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-510abe84738247df/serial.log",
+              "phases": [
+                42.87258333333333,
+                0.04645833333333333,
+                52.43416666666667,
+                0.493375,
+                4.557541666666666,
+                31.351125,
+                0.07475,
+                0.20779166666666668
+              ],
+              "ms": 132.03779166666666,
+              "preMs": 42.87258333333333,
+              "osMs": 89.16520833333334
+            },
+            {
+              "start": 444198393,
+              "kernel": 445227576,
+              "end": 447381953,
+              "harts": 16,
+              "job": "boot-k3-80eb4ff131a040fb",
+              "stages": {
+                "start": 445228699,
+                "rest": 446486543,
+                "smp": 446498369,
+                "basic": 446607260,
+                "drivers": 447375125,
+                "exec": 447376897
+              },
+              "serialSha256": "5c5ac35f0f8dfe338d38c43ebb32fadcc95a91290c258cde2926e8b3835ba1dc",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-80eb4ff131a040fb/serial.log",
+              "phases": [
+                42.882625,
+                0.04679166666666667,
+                52.41016666666667,
+                0.49275,
+                4.537125,
+                31.994375,
+                0.07383333333333333,
+                0.21066666666666667
+              ],
+              "ms": 132.64833333333334,
+              "preMs": 42.882625,
+              "osMs": 89.76570833333334
+            },
+            {
+              "start": 443158380,
+              "kernel": 444187539,
+              "end": 446143930,
+              "harts": 16,
+              "job": "boot-k3-34d6d1e8e9234bff",
+              "stages": {
+                "start": 444188656,
+                "rest": 445446747,
+                "smp": 445458752,
+                "basic": 445568129,
+                "drivers": 446139149,
+                "exec": 446140336
+              },
+              "serialSha256": "dd002e98a95e7a8e488d54830958735576715ecd97e3ffe2dfcab6fdd86d6bb6",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-34d6d1e8e9234bff/serial.log",
+              "phases": [
+                42.881625,
+                0.04654166666666667,
+                52.420458333333336,
+                0.5002083333333334,
+                4.557375,
+                23.7925,
+                0.04945833333333333,
+                0.14975
+              ],
+              "ms": 124.39791666666666,
+              "preMs": 42.881625,
+              "osMs": 81.51629166666666
+            },
+            {
+              "start": 442031857,
+              "kernel": 443061019,
+              "end": 445016946,
+              "harts": 16,
+              "job": "boot-k3-ba3b348218534db3",
+              "stages": {
+                "start": 443062143,
+                "rest": 444320300,
+                "smp": 444332095,
+                "basic": 444441390,
+                "drivers": 445012186,
+                "exec": 445013348
+              },
+              "serialSha256": "17e907cfdc582062f66a071c43dd3e057a4cc5529dba8e7d014ba7c11914fd77",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-ba3b348218534db3/serial.log",
+              "phases": [
+                42.88175,
+                0.04683333333333333,
+                52.423208333333335,
+                0.49145833333333333,
+                4.553958333333333,
+                23.783166666666666,
+                0.04841666666666666,
+                0.14991666666666667
+              ],
+              "ms": 124.37870833333334,
+              "preMs": 42.88175,
+              "osMs": 81.49695833333334
+            },
+            {
+              "start": 442390706,
+              "kernel": 443419889,
+              "end": 445531196,
+              "harts": 16,
+              "job": "boot-k3-09cce67517344263",
+              "stages": {
+                "start": 443421005,
+                "rest": 444679413,
+                "smp": 444691551,
+                "basic": 444801075,
+                "drivers": 445526407,
+                "exec": 445527572
+              },
+              "serialSha256": "87f32e89575f41a22326b0a824092cf05658cc72e00dc45be48e535628e97903",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k3-09cce67517344263/serial.log",
+              "phases": [
+                42.882625,
+                0.0465,
+                52.43366666666667,
+                0.50575,
+                4.5635,
+                30.222166666666666,
+                0.048541666666666664,
+                0.151
+              ],
+              "ms": 130.85375,
+              "preMs": 42.882625,
+              "osMs": 87.971125
+            }
+          ],
+          "stats": {
+            "min": 124.37870833333334,
+            "median": 130.85375,
+            "mean": 128.8633,
+            "p95": 132.526225,
+            "max": 132.64833333333334,
+            "preMs": 42.88175,
+            "osMs": 87.971125
+          },
+          "profile": "8c97ea71bfd911196ed6f0abba615d55750e13ab54a4d058bc71ce9225ae4acf",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "uboot": "f6e8f09ed39347359ebddd983b96993c78b4ec7d",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "8c97ea71bfd911196ed6f0abba615d55750e13ab54a4d058bc71ce9225ae4acf",
+              "median": 130.85375,
+              "p95": 132.526225,
+              "runs": 5
+            }
+          ]
+        },
+        "k230": {
+          "config": "eafb29ebbe404b3501bbd760a3139035b948a6d0490b78afb20df02e01e0fb29",
+          "hz": 27000000,
+          "sha256": {
+            "bios": "801c9c5c189a1d24e2cecbf838d995ef625ac31be72503b6360b33b55d668f11",
+            "kernel": "1df40f7346325459bd24e373f1315b69395002deca5f48677f7e89efb8fff53b",
+            "dtb": "f5780be2ff9ebeca5b93512dec00f88ce379be579fc1499b20477fd53cd79ad1"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 1228698744,
+              "kernel": 1232398374,
+              "end": 1254481454,
+              "harts": 1,
+              "job": "boot-k230-db3259463f154eb3",
+              "stages": {
+                "start": 1232694046,
+                "rest": 1239463728,
+                "smp": 1240000727,
+                "basic": 1240111337,
+                "drivers": 1254006523,
+                "exec": 1254146413
+              },
+              "serialSha256": "2abd8c3619ad6d08101db9e605013572d993b12be0ffc1b11511db0fd57577a9",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-db3259463f154eb3/serial.log",
+              "phases": [
+                137.02333333333334,
+                10.950814814814814,
+                250.72896296296295,
+                19.88885185185185,
+                4.096666666666667,
+                514.6365185185185,
+                5.181111111111111,
+                12.408925925925926
+              ],
+              "ms": 954.9151851851852,
+              "preMs": 137.02333333333334,
+              "osMs": 817.8918518518518
+            },
+            {
+              "start": 1340243485,
+              "kernel": 1343920898,
+              "end": 1365929044,
+              "harts": 1,
+              "job": "boot-k230-2db0dc17099046b1",
+              "stages": {
+                "start": 1344216595,
+                "rest": 1350986774,
+                "smp": 1351519689,
+                "basic": 1351630420,
+                "drivers": 1365455580,
+                "exec": 1365594702
+              },
+              "serialSha256": "6497f45fc88445bc1e1213c43bfdc3fce4bb678290188a844e9d607563bbfce5",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-2db0dc17099046b1/serial.log",
+              "phases": [
+                136.2004814814815,
+                10.95174074074074,
+                250.74737037037036,
+                19.73759259259259,
+                4.101148148148148,
+                512.042962962963,
+                5.152666666666667,
+                12.383037037037036
+              ],
+              "ms": 951.317,
+              "preMs": 136.2004814814815,
+              "osMs": 815.1165185185185
+            },
+            {
+              "start": 2483262610,
+              "kernel": 2486938072,
+              "end": 2508950752,
+              "harts": 1,
+              "job": "boot-k230-76876e79c1304165",
+              "stages": {
+                "start": 2487233574,
+                "rest": 2494027715,
+                "smp": 2494563756,
+                "basic": 2494674421,
+                "drivers": 2508476951,
+                "exec": 2508615457
+              },
+              "serialSha256": "aa435f2f6451b2d7eb6e903126bcc39b1fc809ee99939dad82a185ed6d7879e6",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-76876e79c1304165/serial.log",
+              "phases": [
+                136.12822222222223,
+                10.94451851851852,
+                251.63485185185186,
+                19.85337037037037,
+                4.098703703703704,
+                511.2048148148148,
+                5.129851851851852,
+                12.418333333333333
+              ],
+              "ms": 951.4126666666667,
+              "preMs": 136.12822222222223,
+              "osMs": 815.2844444444445
+            },
+            {
+              "start": 1322401109,
+              "kernel": 1326087029,
+              "end": 1348081131,
+              "harts": 1,
+              "job": "boot-k230-c9e24948a85f4ef0",
+              "stages": {
+                "start": 1326382481,
+                "rest": 1333150201,
+                "smp": 1333682691,
+                "basic": 1333793858,
+                "drivers": 1347608981,
+                "exec": 1347747180
+              },
+              "serialSha256": "d801bfc5e0822811f6052b2ff54ca245b013c71c46cc5573582bd55ba27dc3aa",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-c9e24948a85f4ef0/serial.log",
+              "phases": [
+                136.51555555555555,
+                10.942666666666666,
+                250.6562962962963,
+                19.721851851851852,
+                4.1172962962962965,
+                511.67122222222224,
+                5.118481481481481,
+                12.368555555555556
+              ],
+              "ms": 951.1119259259259,
+              "preMs": 136.51555555555555,
+              "osMs": 814.5963703703703
+            },
+            {
+              "start": 1324296364,
+              "kernel": 1327971939,
+              "end": 1349968929,
+              "harts": 1,
+              "job": "boot-k230-20db0669e2104ff5",
+              "stages": {
+                "start": 1328267510,
+                "rest": 1335040237,
+                "smp": 1335575876,
+                "basic": 1335686610,
+                "drivers": 1349496282,
+                "exec": 1349635359
+              },
+              "serialSha256": "067119aa6979e802ad8ee4d213a697ef73ad9165d7ca4642696b252b70e2ba8d",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-k230-20db0669e2104ff5/serial.log",
+              "phases": [
+                136.1324074074074,
+                10.947074074074074,
+                250.84174074074073,
+                19.83848148148148,
+                4.101259259259259,
+                511.46933333333334,
+                5.151,
+                12.354444444444445
+              ],
+              "ms": 950.8357407407408,
+              "preMs": 136.1324074074074,
+              "osMs": 814.7033333333334
+            }
+          ],
+          "stats": {
+            "min": 950.8357407407408,
+            "median": 951.317,
+            "mean": 951.9185037037038,
+            "p95": 954.2146814814815,
+            "max": 954.9151851851852,
+            "preMs": 136.2004814814815,
+            "osMs": 815.1165185185185
+          },
+          "profile": "c4724e4586fae5758dd72a82973411cdca2c9f811e4884ddadae87693ba83e35",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "uboot": "f6e8f09ed39347359ebddd983b96993c78b4ec7d",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "c4724e4586fae5758dd72a82973411cdca2c9f811e4884ddadae87693ba83e35",
+              "median": 951.317,
+              "p95": 954.2146814814815,
+              "runs": 5
+            }
+          ]
+        },
+        "v821": {
+          "config": "fe59fff75c8cb63e4f2455e61a92871e11ab3c4cfaf814d4165df2cc5ad02ea4",
+          "hz": 40000000,
+          "sha256": {
+            "bios": "060b049c7eb75bb4787cc983f3af64d3add2541d9d8565f451319815f4a42722",
+            "kernel": "1e74f6ddcce492c41611f2efabb02b165077dea73df05ba73a995e2d54850597",
+            "dtb": "3e4d821d30856365dc724d0113241606726ef7f824c5bbcedb3794073b31e981"
+          },
+          "mode": "power",
+          "samples": [
+            {
+              "start": 71663,
+              "kernel": 1291359,
+              "end": 3464663,
+              "harts": 1,
+              "job": "boot-v821-uboot-d5737720da934087",
+              "stages": {
+                "start": 1298266,
+                "rest": 2431287,
+                "smp": 2519687,
+                "basic": 2530049,
+                "drivers": 3393611,
+                "exec": 3427429
+              },
+              "serialSha256": "8f9079361cfb34679617eb34b554e785bb4d3a06663bad764714a01fa28d3c43",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-uboot-d5737720da934087/serial.log",
+              "phases": [
+                30.4924,
+                0.172675,
+                28.325525,
+                2.21,
+                0.25905,
+                21.58905,
+                0.84545,
+                0.93085
+              ],
+              "ms": 84.825,
+              "preMs": 30.4924,
+              "osMs": 54.3326
+            },
+            {
+              "start": 71646,
+              "kernel": 1291563,
+              "end": 3465727,
+              "harts": 1,
+              "job": "boot-v821-uboot-f2168662a777420c",
+              "stages": {
+                "start": 1298339,
+                "rest": 2431426,
+                "smp": 2520450,
+                "basic": 2530850,
+                "drivers": 3394708,
+                "exec": 3428557
+              },
+              "serialSha256": "4d8cc03683a68ef0ee93252710cc8fdfbc775bc7a64be25b8e3a8b7fe8a1bf79",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-uboot-f2168662a777420c/serial.log",
+              "phases": [
+                30.497925,
+                0.1694,
+                28.327175,
+                2.2256,
+                0.26,
+                21.59645,
+                0.846225,
+                0.92925
+              ],
+              "ms": 84.852025,
+              "preMs": 30.497925,
+              "osMs": 54.3541
+            },
+            {
+              "start": 71645,
+              "kernel": 1291214,
+              "end": 3467186,
+              "harts": 1,
+              "job": "boot-v821-uboot-1af72a2dca994c7f",
+              "stages": {
+                "start": 1297964,
+                "rest": 2431857,
+                "smp": 2521535,
+                "basic": 2531842,
+                "drivers": 3396126,
+                "exec": 3429866
+              },
+              "serialSha256": "3fee40d6a402731dee718f90d3a16402024bb4b03c809a9cf501fefd04a0262d",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-uboot-1af72a2dca994c7f/serial.log",
+              "phases": [
+                30.489225,
+                0.16875,
+                28.347325,
+                2.24195,
+                0.257675,
+                21.6071,
+                0.8435,
+                0.933
+              ],
+              "ms": 84.888525,
+              "preMs": 30.489225,
+              "osMs": 54.3993
+            },
+            {
+              "start": 71666,
+              "kernel": 1292380,
+              "end": 3465350,
+              "harts": 1,
+              "job": "boot-v821-uboot-fde0d47249e34c6d",
+              "stages": {
+                "start": 1298930,
+                "rest": 2432043,
+                "smp": 2521153,
+                "basic": 2531619,
+                "drivers": 3395710,
+                "exec": 3429524
+              },
+              "serialSha256": "716414ae12f3d93abdf157bc334074a3c5b6ca5a92eb4da03bbba31db25aca02",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-uboot-fde0d47249e34c6d/serial.log",
+              "phases": [
+                30.51785,
+                0.16375,
+                28.327825,
+                2.22775,
+                0.26165,
+                21.602275,
+                0.84535,
+                0.89565
+              ],
+              "ms": 84.8421,
+              "preMs": 30.51785,
+              "osMs": 54.32425
+            },
+            {
+              "start": 71699,
+              "kernel": 1292635,
+              "end": 3467316,
+              "harts": 1,
+              "job": "boot-v821-uboot-1196ea9db3ce4bec",
+              "stages": {
+                "start": 1299190,
+                "rest": 2432631,
+                "smp": 2521553,
+                "basic": 2531824,
+                "drivers": 3396042,
+                "exec": 3429861
+              },
+              "serialSha256": "3a2875c85b1f59523b30daaa4a0e6961c8fc4ba0a0fb698f930ef3feef8ac1ba",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-v821-uboot-1196ea9db3ce4bec/serial.log",
+              "phases": [
+                30.5234,
+                0.163875,
+                28.336025,
+                2.22305,
+                0.256775,
+                21.60545,
+                0.845475,
+                0.936375
+              ],
+              "ms": 84.890425,
+              "preMs": 30.5234,
+              "osMs": 54.367025
+            }
+          ],
+          "stats": {
+            "min": 84.825,
+            "median": 84.852025,
+            "mean": 84.85961499999999,
+            "p95": 84.890045,
+            "max": 84.890425,
+            "preMs": 30.497925,
+            "osMs": 54.3541
+          },
+          "profile": "8a7e456712075de2b72a664217acb40615817decfd6185e44feb8cadc8e5ef17",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "uboot": "f6e8f09ed39347359ebddd983b96993c78b4ec7d",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "8a7e456712075de2b72a664217acb40615817decfd6185e44feb8cadc8e5ef17",
+              "median": 84.852025,
+              "p95": 84.890045,
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "edk2-linux": {
+      "component": "edk2",
+      "system": "linux",
+      "results": {
+        "virt": {
+          "mode": "emulator",
+          "hz": 10000000,
+          "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+          "sha256": {
+            "kernel": "ea5571e5725cc5855a51be1290e8d702803423b3079e527d7d6b2205d83d6196",
+            "bios": "412e69f60de66549931ccd1ae87a03116cfcca049b2a58f2b7f11ff385795899",
+            "original": "acded9f96d39b690df97f07569809121a57c1fd69c374adcb557f7058b5f2980",
+            "entry": "fa36b7cda57bde8c710da90c5491a5c2471951ce18123c9c07eae7c3a855fa99",
+            "code": "581d066d58d282b86473b7dad5cbe76d5771c1e75558ecde2ce0fefbe2e90d5f",
+            "variables": "ea8094e953b1215444bd001ee1cf22818f1f7f8abcb158e62180cbaa6c1f70af"
+          },
+          "samples": [
+            {
+              "start": 1477227,
+              "kernel": 39302827,
+              "end": 51378770,
+              "harts": 4,
+              "fw": 23649,
+              "fwByHart": [
+                23761,
+                1084839,
+                23649,
+                851186
+              ],
+              "supervisor": 1477227,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 39350017,
+                "rest": 46705031,
+                "smp": 47135847,
+                "basic": 47450735,
+                "drivers": 50573147,
+                "exec": 51162457
+              },
+              "phases": [
+                3782.56,
+                4.719,
+                735.5014,
+                43.0816,
+                31.4888,
+                312.2412,
+                58.931,
+                21.6313
+              ],
+              "ms": 4990.1543,
+              "preMs": 3782.56,
+              "osMs": 1207.5943,
+              "serialSha256": "d4851d9c74cd920962199bcaf51265bd535087c5e81668525e771431c2e5875a",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-01-d4851d9c74cd920962199bcaf51265bd535087c5e81668525e771431c2e5875a.log.gz"
+            },
+            {
+              "start": 465298,
+              "kernel": 17621182,
+              "end": 23950217,
+              "harts": 4,
+              "fw": 15373,
+              "fwByHart": [
+                15373,
+                19039,
+                23482,
+                15581
+              ],
+              "supervisor": 465298,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 17668240,
+                "rest": 19620246,
+                "smp": 19987615,
+                "basic": 20229820,
+                "drivers": 23103529,
+                "exec": 23728429
+              },
+              "phases": [
+                1715.5884,
+                4.7058,
+                195.2006,
+                36.7369,
+                24.2205,
+                287.3709,
+                62.49,
+                22.1788
+              ],
+              "ms": 2348.4919,
+              "preMs": 1715.5884,
+              "osMs": 632.9035,
+              "serialSha256": "fe8b73207f58517e1450ea9b10bfdc4e65d0fa9ceb42b429c548a65bd8231113",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-02-fe8b73207f58517e1450ea9b10bfdc4e65d0fa9ceb42b429c548a65bd8231113.log.gz"
+            },
+            {
+              "start": 430547,
+              "kernel": 17249926,
+              "end": 25853745,
+              "harts": 4,
+              "fw": 10761,
+              "fwByHart": [
+                11126,
+                14704,
+                10761,
+                10812
+              ],
+              "supervisor": 430547,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 17292496,
+                "rest": 19330891,
+                "smp": 19694141,
+                "basic": 19906424,
+                "drivers": 24890499,
+                "exec": 25616567
+              },
+              "phases": [
+                1681.9379,
+                4.257,
+                203.8395,
+                36.325,
+                21.2283,
+                498.4075,
+                72.6068,
+                23.7178
+              ],
+              "ms": 2542.3198,
+              "preMs": 1681.9379,
+              "osMs": 860.3819,
+              "serialSha256": "b1c321698bfc6de6de03b1b0de9042e4bdd6280ead4459b5ba9149336d133bd0",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-03-b1c321698bfc6de6de03b1b0de9042e4bdd6280ead4459b5ba9149336d133bd0.log.gz"
+            },
+            {
+              "start": 434774,
+              "kernel": 18776615,
+              "end": 25390991,
+              "harts": 4,
+              "fw": 21835,
+              "fwByHart": [
+                21835,
+                28423,
+                22241,
+                22003
+              ],
+              "supervisor": 434774,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 18839503,
+                "rest": 20655471,
+                "smp": 21028950,
+                "basic": 21246874,
+                "drivers": 24588433,
+                "exec": 25170249
+              },
+              "phases": [
+                1834.1841,
+                6.2888,
+                181.5968,
+                37.3479,
+                21.7924,
+                334.1559,
+                58.1816,
+                22.0742
+              ],
+              "ms": 2495.6217,
+              "preMs": 1834.1841,
+              "osMs": 661.4376,
+              "serialSha256": "3b7014c97436f13d97bb538a170786fb0d38d701f11b88e7d848ee9f32260483",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-04-3b7014c97436f13d97bb538a170786fb0d38d701f11b88e7d848ee9f32260483.log.gz"
+            },
+            {
+              "start": 428818,
+              "kernel": 28283633,
+              "end": 37096271,
+              "harts": 4,
+              "fw": 14600,
+              "fwByHart": [
+                14600,
+                18990,
+                14997,
+                14602
+              ],
+              "supervisor": 428818,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 28326058,
+                "rest": 32717894,
+                "smp": 33094745,
+                "basic": 33338367,
+                "drivers": 36279984,
+                "exec": 36878338
+              },
+              "phases": [
+                2785.4815,
+                4.2425,
+                439.1836,
+                37.6851,
+                24.3622,
+                294.1617,
+                59.8354,
+                21.7933
+              ],
+              "ms": 3666.7453,
+              "preMs": 2785.4815,
+              "osMs": 881.2638,
+              "serialSha256": "eabb380f8fd93dc84b9e29de8f07c601ec2b19dfccc9c360bb4cbd9fdfb0815d",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-05-eabb380f8fd93dc84b9e29de8f07c601ec2b19dfccc9c360bb4cbd9fdfb0815d.log.gz"
+            },
+            {
+              "start": 512787,
+              "kernel": 22319988,
+              "end": 28365314,
+              "harts": 4,
+              "fw": 10928,
+              "fwByHart": [
+                10928,
+                14222,
+                10988,
+                15167
+              ],
+              "supervisor": 512787,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 22363364,
+                "rest": 24181348,
+                "smp": 24551375,
+                "basic": 24790437,
+                "drivers": 27557184,
+                "exec": 28145267
+              },
+              "phases": [
+                2180.7201,
+                4.3376,
+                181.7984,
+                37.0027,
+                23.9062,
+                276.6747,
+                58.8083,
+                22.0047
+              ],
+              "ms": 2785.2527,
+              "preMs": 2180.7201,
+              "osMs": 604.5326,
+              "serialSha256": "221c84a7a01b6eb60fca9b8210b19ef45aaf1b9e8ed92172117bf7fdd1b2c66e",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-06-221c84a7a01b6eb60fca9b8210b19ef45aaf1b9e8ed92172117bf7fdd1b2c66e.log.gz"
+            },
+            {
+              "start": 443684,
+              "kernel": 34349225,
+              "end": 43870314,
+              "harts": 4,
+              "fw": 23108,
+              "fwByHart": [
+                23244,
+                30678,
+                23108,
+                23313
+              ],
+              "supervisor": 443684,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 34391602,
+                "rest": 36162662,
+                "smp": 36530441,
+                "basic": 36780765,
+                "drivers": 42827425,
+                "exec": 43420853
+              },
+              "phases": [
+                3390.5541,
+                4.2377,
+                177.106,
+                36.7779,
+                25.0324,
+                604.666,
+                59.3428,
+                44.9461
+              ],
+              "ms": 4342.663,
+              "preMs": 3390.5541,
+              "osMs": 952.1089,
+              "serialSha256": "c2cd0107b32346387ab9c5d504bb6c7be97c7d21f8bf8320907c14838afcfbd0",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-07-c2cd0107b32346387ab9c5d504bb6c7be97c7d21f8bf8320907c14838afcfbd0.log.gz"
+            },
+            {
+              "start": 1340474,
+              "kernel": 35126604,
+              "end": 41442104,
+              "harts": 4,
+              "fw": 28318,
+              "fwByHart": [
+                28407,
+                28318,
+                936776,
+                155684
+              ],
+              "supervisor": 1340474,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 35169003,
+                "rest": 36971819,
+                "smp": 37362113,
+                "basic": 37625882,
+                "drivers": 40642682,
+                "exec": 41229759
+              },
+              "phases": [
+                3378.613,
+                4.2399,
+                180.2816,
+                39.0294,
+                26.3769,
+                301.68,
+                58.7077,
+                21.2345
+              ],
+              "ms": 4010.163,
+              "preMs": 3378.613,
+              "osMs": 631.55,
+              "serialSha256": "9aa1897e842f85769da9eb516b0f52486fdfb8c9c56d2c8e651ee8d38d963909",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-08-9aa1897e842f85769da9eb516b0f52486fdfb8c9c56d2c8e651ee8d38d963909.log.gz"
+            },
+            {
+              "start": 620025,
+              "kernel": 16812713,
+              "end": 22828830,
+              "harts": 4,
+              "fw": 21058,
+              "fwByHart": [
+                21547,
+                22003,
+                21058,
+                21103
+              ],
+              "supervisor": 620025,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 16855279,
+                "rest": 18624762,
+                "smp": 19000251,
+                "basic": 19258285,
+                "drivers": 22023733,
+                "exec": 22617021
+              },
+              "phases": [
+                1619.2688,
+                4.2566,
+                176.9483,
+                37.5489,
+                25.8034,
+                276.5448,
+                59.3288,
+                21.1809
+              ],
+              "ms": 2220.8805,
+              "preMs": 1619.2688,
+              "osMs": 601.6117,
+              "serialSha256": "bc15f4f9f3e3d142f246bc7702415cb27a837c908e79a389e120ae0b012a37d1",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-09-bc15f4f9f3e3d142f246bc7702415cb27a837c908e79a389e120ae0b012a37d1.log.gz"
+            },
+            {
+              "start": 477434,
+              "kernel": 23734038,
+              "end": 30095211,
+              "harts": 4,
+              "fw": 14552,
+              "fwByHart": [
+                15155,
+                14690,
+                25035,
+                14552
+              ],
+              "supervisor": 477434,
+              "bootHart": 0,
+              "nextAddress": "0x20000000",
+              "stages": {
+                "start": 23776464,
+                "rest": 25567851,
+                "smp": 25941437,
+                "basic": 26188677,
+                "drivers": 29288895,
+                "exec": 29876567
+              },
+              "phases": [
+                2325.6604,
+                4.2426,
+                179.1387,
+                37.3586,
+                24.724,
+                310.0218,
+                58.7672,
+                21.8644
+              ],
+              "ms": 2961.7777,
+              "preMs": 2325.6604,
+              "osMs": 636.1173,
+              "serialSha256": "1ba6f8154e976626d806e53731110a367828224b933cb299611f405fcd67158e",
+              "serialUrl": "https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-boot-results/serial/2026-12-29/virt-edk2-10-1ba6f8154e976626d806e53731110a367828224b933cb299611f405fcd67158e.log.gz"
+            }
+          ],
+          "stats": {
+            "min": 2220.8805,
+            "median": 2873.5152,
+            "mean": 3236.4069900000004,
+            "p95": 4698.7832149999995,
+            "max": 4990.1543,
+            "preMs": 2253.19025,
+            "osMs": 648.77745
+          },
+          "profile": "ffd66b8d1afbdd391a4e0e9d76f0dcdb00a31ef1499bb0bb3fcf0c3d60d01241",
+          "finishedAt": "2026-12-29T16:28:56+08:00",
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "status": "ok",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "ffd66b8d1afbdd391a4e0e9d76f0dcdb00a31ef1499bb0bb3fcf0c3d60d01241",
+              "median": 2873.5152,
+              "p95": 4698.7832149999995,
+              "runs": 10
+            }
+          ]
+        }
+      }
+    }
+  },
+  "failures": [],
+  "finishedAt": "2026-12-29T16:28:56+08:00",
+  "date": "2026-12-29",
+  "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+  "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+  "buildUrl": null
+}

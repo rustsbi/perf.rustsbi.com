@@ -47,7 +47,7 @@ jobs:
               echo "::warning::$branch unavailable. Keeping the last snapshot."
               return
             fi
-            jq -e --arg machine "$machine" '
+            if ! jq -e --arg machine "$machine" '
               .schemaVersion == 1 and .machine == $machine and
               (.finishedAt | type == "string") and
               (((.buildUrl // "") | startswith("https://cnb.cool/rustsbi/rustsbi/-/build/logs/")) or
@@ -56,7 +56,10 @@ jobs:
                 .sampling.runs.opensbi.sha256.kernel == .sampling.runs.rustsbi.sha256.kernel)) and
               (.benchmarks | type == "array" and length > 0) and
               .summary.total == (.benchmarks | length)
-            ' "$candidate" > /dev/null
+            ' "$candidate" > /dev/null; then
+              echo "::warning::$branch invalid. Keeping the last snapshot."
+              return
+            fi
             if ! cmp -s "$candidate" "$snapshot"; then
               cp "$candidate" "$snapshot"
               git add -- "$snapshot"
@@ -73,10 +76,19 @@ jobs:
           refresh perf-f101-rv32-board-results f101-rv32-board dist/f101-rv32-board/latest.json
           refresh perf-k1-board-results k1-board dist/k1-board/latest.json
           refresh perf-k3-board-results k3-board dist/k3-board/latest.json
+          # Boot measurements use component + target keys, independent of mbench.
+          boot="$RUNNER_TEMP/boot.json"
+          if curl -fsSL --retry 2 --connect-timeout 10 --max-time 35 -o "$boot" \
+              "$RAW_URL/perf-boot-results/latest.json?run=$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" \
+            && python3 .github/scripts/boot_report.py "$boot" dist/boot/data.json; then
+            git add -- dist/boot/data.json
+          else
+            echo "::warning::Boot report unavailable or invalid. Keeping the last verified snapshot."
+          fi
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'Update CNB mbench snapshots'
+              commit -m 'Update CNB performance snapshots'
             git push origin HEAD:main
             deploy=true
           fi
@@ -101,6 +113,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 .github/scripts/test_dashboard.py
+          python3 .github/scripts/boot_report.py dist/boot/data.json
+          python3 -B .github/scripts/test_boot_report.py
           history() {
             local branch=$1 site=$2 archive="$RUNNER_TEMP/$1"
             if ! git clone --quiet --depth 1 --single-branch --branch "$branch" \
@@ -138,6 +152,12 @@ jobs:
           mkdir "js-$version"
           cp app.js charts.js metrics.js "js-$version/"
           sed -i -E "s#[.]/(app[.]js|charts[.]js|metrics[.]js)#./js-$version/\1#g" index.html
+
+          cd boot
+          version=$(cat boot.js chart.js boot.css | git hash-object --stdin)
+          mkdir "assets-$version"
+          cp boot.js chart.js boot.css "assets-$version/"
+          sed -i -E "s#[.]/(boot[.]js|boot[.]css)#./assets-$version/\1#g" index.html
 
       - name: Upload static site
         if: steps.refresh.outputs.deploy == 'true'
