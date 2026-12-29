@@ -1,2 +1,3 @@
 dist/**/summary.json
 dist/**/trends/
+dist/boot/details/

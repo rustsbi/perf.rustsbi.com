@@ -115,6 +115,9 @@ jobs:
           python3 .github/scripts/test_dashboard.py
           python3 .github/scripts/boot_report.py dist/boot/data.json
           python3 -B .github/scripts/test_boot_report.py
+          python3 -B .github/scripts/test_boot_summary.py
+          python3 -B .github/scripts/boot_summary.py dist/boot/data.json dist/boot/summary.json \
+            --html dist/boot/index.html
           history() {
             local branch=$1 site=$2 archive="$RUNNER_TEMP/$1"
             if ! git clone --quiet --depth 1 --single-branch --branch "$branch" \
@@ -152,12 +155,6 @@ jobs:
           mkdir "js-$version"
           cp app.js charts.js metrics.js "js-$version/"
           sed -i -E "s#[.]/(app[.]js|charts[.]js|metrics[.]js)#./js-$version/\1#g" index.html
-
-          cd boot
-          version=$(cat boot.js chart.js boot.css | git hash-object --stdin)
-          mkdir "assets-$version"
-          cp boot.js chart.js boot.css "assets-$version/"
-          sed -i -E "s#[.]/(boot[.]js|boot[.]css)#./assets-$version/\1#g" index.html
 
       - name: Upload static site
         if: steps.refresh.outputs.deploy == 'true'

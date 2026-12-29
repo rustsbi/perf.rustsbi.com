@@ -6,104 +6,120 @@
   <title>系统启动耗时 · RustSBI 性能测试</title>
   <meta name="description" content="比较 RustSBI 与 OpenSBI 从固件入口到 Linux PID 1 的耗时、分段、中位数和 P95，覆盖直启、U-Boot proper、EDK2 和 SyterKit。">
   <link rel="icon" href="../rustsbi-logo.png">
+  <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="./boot.css">
+  <script type="application/json" id="boot-summary"></script>
   <script type="module" src="./boot.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#dashboard">跳到测试结果</a>
-  <header class="global">
-    <div class="wrap">
-      <a class="brand" href="../"><img src="../rustsbi-logo.png" alt="" width="30" height="30">RustSBI</a>
-      <nav aria-label="性能测试页面">
-        <a href="../">SBI 性能</a>
-        <a href="./" aria-current="page">系统启动耗时</a>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap" id="dashboard" tabindex="-1">
-    <div class="local">
-      <h1>系统启动耗时</h1>
-      <nav id="paths" aria-label="启动路径"></nav>
-    </div>
-    <p id="loading" role="status">正在载入启动记录…</p>
-    <div id="results" hidden>
-      <div id="no-board" hidden></div>
-      <section id="detail" aria-labelledby="name" hidden>
-        <header class="intro">
-          <div class="board">
-            <h2 id="name"></h2>
-            <svg aria-hidden="true" width="19" height="12" viewBox="0 0 19 12"><path d="m2 2 7.5 7.5L17 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>
-            <select id="platform" aria-label="选择测试平台"></select>
-          </div>
-          <time id="stamp"></time>
-          <p class="meta"><span id="meta"></span><span id="measure"></span></p>
-        </header>
-        <label id="spl-option" hidden><input type="checkbox" id="spl"> 计入 U-Boot SPL 耗时</label>
-        <div class="overview">
-          <div id="numbers" role="group" aria-label="统计量">
-            <button type="button" data-key="median">中位数</button>
-            <button type="button" data-key="p95">P95</button>
-          </div>
-          <div id="primary" aria-live="polite"></div>
-          <div id="comparisons"></div>
-        </div>
-        <figure class="boot-chart" aria-labelledby="metric">
-          <figcaption class="sr-only" id="metric"></figcaption>
-          <div id="bars"></div>
-          <div class="axis" aria-hidden="true"></div>
-        </figure>
-        <div class="breakdown">
-          <h3 id="picked">引导流程的分段（ms）</h3>
-          <table id="legend" aria-labelledby="picked"></table>
-        </div>
-        <div id="chain" aria-label="本平台启动顺序"></div>
-        <details id="sessions">
-          <summary>逐次计时与串口日志</summary>
-          <p id="api-note">实板日志需用 CI1 项目令牌下载。先在本地设置环境变量 <code>CI_TOKEN</code>，再执行复制的命令。</p>
-          <div id="raw"></div>
-        </details>
-        <details><summary>版本与配置</summary><dl id="versions"></dl></details>
-        <details id="history"><summary>历史记录</summary><div id="trend"></div></details>
-      </section>
-      <section id="summary" aria-labelledby="route">
-        <div class="heading"><h2 id="route">各平台表现</h2><span id="coverage"></span></div>
-        <p id="status" hidden></p>
-        <table class="boot-grid" aria-label="各平台 RustSBI 启动耗时，单位为毫秒">
-          <thead><tr><th>测试平台</th><th>中位数</th><th>P95</th><th>相比 OpenSBI</th><th>相比昨天</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-        <p class="caption">各平台从本路径计时起点到 PID 1 的耗时，单位为毫秒。百分比按中位数计算，负值表示更快。</p>
-      </section>
-      <details class="method">
-        <summary>测量方法</summary>
-          <p>北京时间每天 00:05 开始构建。每个平台、每条可用路径各运行 10 次 RustSBI 和 10 次 OpenSBI，轮换两者先后顺序。两组共用 Linux、输入设备树与引导配置。使用带内置 initramfs 的精简内核。静默配置关闭 SBI 固件诊断与 Linux 控制台，保留 U-Boot 和 EDK2 自身输出。串口计时记录在 PID 1 读取终点后发送。结果仅适用于相应测试配置。</p>
-          <p>计时止于 PID 1 执行第一条用户态指令。SyterKit 路径从内存中的 SyterKit 加载程序入口开始，包含加载 SBI 的时间，不含 Boot ROM 和 DRAM 初始化。其余路径从第一个 hart 进入 SBI 固件算起。CI 等待、镜像上传和后续用户空间服务不计时。实板 SPL 未取得同一时钟的起止读数，图中只列出启动顺序。QEMU 的 U-Boot 路径另有 SPL 入口计时，可选择将其计入图表并重新计算分位数。平台汇总与历史不计入 SPL。</p>
-          <details>
-            <summary>如何划分各阶段</summary>
-            <p>SBI 直启时，固件阶段止于 Linux 入口。经 U-Boot 时，先记录 S 模式 U-Boot proper 入口，再记录 Linux 入口。经 EDK2 时，按实际执行顺序记录 SEC、DXE、BDS 和 Linux EFI stub。这个版本跳过 PEI。</p>
-            <p>Linux 从内核入口开始分为七段。每段从上一段的终点开始，包含并行工作和等待。</p>
-            <ol class="phase-notes">
-              <li>内核入口准备持续到 <code>start_kernel()</code> 开始。</li>
-              <li>内核基础初始化持续到 <code>rest_init()</code> 开始。</li>
-              <li>初始任务准备持续到调用 <code>smp_init()</code> 前。</li>
-              <li>多核与调度准备持续到调用 <code>do_basic_setup()</code> 前。单核平台也有调度器等准备工作。</li>
-              <li>驱动与子系统初始化持续到 <code>do_initcalls()</code> 返回。</li>
-              <li>用户空间准备持续到准备执行 <code>/init</code>。</li>
-              <li>执行 <code>/init</code> 持续到 PID 1 执行第一条用户态指令。</li>
-            </ol>
-          </details>
-          <p>按每次启动的总耗时排序。中位数对第 5、6 次取平均，P95 按 45% 和 55% 加权第 9、10 次。每根横条的分段使用同一对样本和权重，总和等于对应总耗时。10 次样本的 P95 接近最大值。</p>
-          <p>变化率按未取整的耗时计算，为（RustSBI ÷ 参照值 − 1）× 100%。昨天指报告日前一个北京时间自然日，仅比较相同平台、路径和配置。没有可比较的记录时显示「—」。</p>
-      </details>
-    </div>
-  </main>
-  <footer>
-    <div class="wrap">
-      <a href="./data.json" download="rustsbi-boot.json">下载原始数据</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="../"><img src="../rustsbi-logo.png" width="36" height="36" alt=""><strong>RustSBI</strong></a>
+    <nav aria-label="测试项"><h2>测试项</h2><div id="groups"></div></nav>
+    <nav class="sidebar-links" aria-label="相关链接">
+      <a href="https://github.com/rustsbi/rustsbi">RustSBI 源码</a>
       <a href="https://cnb.cool/rustsbi/rustsbi/-/tree/cnb-ci/.cnb/boot">测试程序</a>
-      <a id="build" hidden>CNB 构建日志</a>
       <a href="https://github.com/rustsbi/perf.rustsbi.com">本站源码</a>
-    </div>
-  </footer>
+    </nav>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-leading">
+        <button id="sidebar-toggle" class="control-link sidebar-toggle" type="button"
+          aria-controls="sidebar" aria-expanded="true" aria-label="隐藏侧栏" title="隐藏侧栏">
+          <span class="sidebar-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="page-switch" aria-label="性能测试页面">
+          <a href="../">SBI 性能</a><a href="./" aria-current="page">系统启动耗时</a>
+        </nav>
+      </div>
+      <a class="control-link" id="build" href="./data.json">原始数据</a>
+    </header>
+    <main id="dashboard" class="dashboard" tabindex="-1">
+      <header class="page-heading">
+        <h1>系统启动耗时</h1>
+        <p id="loading" role="status">正在读取启动摘要…</p>
+        <p id="coverage" aria-live="polite"></p>
+      </header>
+      <div id="results" hidden>
+        <nav class="platforms" id="paths" aria-label="选择测试项"></nav>
+        <div id="status" class="notice" hidden></div>
+        <div id="no-board" hidden></div>
+        <section id="detail" aria-labelledby="name" hidden>
+          <header class="intro">
+            <div class="board">
+              <h2 id="name"></h2>
+              <svg aria-hidden="true" width="19" height="12" viewBox="0 0 19 12"><path d="m2 2 7.5 7.5L17 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>
+              <select id="platform" aria-label="选择测试平台"></select>
+            </div>
+            <time id="stamp"></time>
+            <p class="meta"><span id="meta"></span><span id="measure"></span></p>
+          </header>
+          <label id="spl-option" hidden><input type="checkbox" id="spl"> 计入 U-Boot SPL 耗时</label>
+          <div class="overview">
+            <div id="numbers" role="group" aria-label="统计量">
+              <button type="button" data-key="median">中位数</button>
+              <button type="button" data-key="p95">P95</button>
+            </div>
+            <div id="primary" aria-live="polite"></div>
+            <div id="comparisons"></div>
+          </div>
+          <figure class="boot-chart" aria-labelledby="metric">
+            <figcaption class="sr-only" id="metric"></figcaption>
+            <div id="bars"></div>
+            <div class="axis" aria-hidden="true"></div>
+          </figure>
+          <div class="breakdown">
+            <h3 id="picked">引导流程的分段（ms）</h3>
+            <table id="legend" aria-labelledby="picked"></table>
+          </div>
+          <div id="chain" aria-label="本平台启动顺序"></div>
+          <details id="sessions">
+            <summary>逐次计时与串口日志</summary>
+            <p id="api-note">实板日志需用 CI1 项目令牌下载。先在本地设置环境变量 <code>CI_TOKEN</code>，再执行复制的命令。</p>
+            <div id="raw"></div>
+          </details>
+          <details id="configuration"><summary>版本与配置</summary><dl id="versions"></dl></details>
+          <details id="history"><summary>历史记录</summary><div id="trend"></div></details>
+        </section>
+        <section id="summary" aria-labelledby="route">
+          <div class="heading"><h2 id="route">各平台表现</h2></div>
+          <table class="boot-grid" aria-label="各平台 RustSBI 启动耗时，单位为毫秒">
+            <thead><tr><th>测试平台</th><th>中位数</th><th>P95</th><th>相比 OpenSBI</th><th>相比昨天</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="caption">各平台从本路径计时起点到 PID 1 的耗时，单位为毫秒。百分比按中位数计算，负值表示更快。</p>
+        </section>
+        <details class="method">
+          <summary>测量方法</summary>
+            <p>北京时间每天 00:05 开始构建。每个平台、每条可用路径各运行 10 次 RustSBI 和 10 次 OpenSBI，轮换两者先后顺序。两组共用 Linux、输入设备树与引导配置。使用带内置 initramfs 的精简内核。静默配置关闭 SBI 固件诊断与 Linux 控制台，保留 U-Boot 和 EDK2 自身输出。串口计时记录在 PID 1 读取终点后发送。结果仅适用于相应测试配置。</p>
+            <p>计时止于 PID 1 执行第一条用户态指令。SyterKit 路径从内存中的 SyterKit 加载程序入口开始，包含加载 SBI 的时间，不含 Boot ROM 和 DRAM 初始化。其余路径从第一个 hart 进入 SBI 固件算起。CI 等待、镜像上传和后续用户空间服务不计时。实板 SPL 未取得同一时钟的起止读数，图中只列出启动顺序。QEMU 的 U-Boot 路径另有 SPL 入口计时，可选择将其计入图表并重新计算分位数。平台汇总与历史不计入 SPL。</p>
+            <details>
+              <summary>如何划分各阶段</summary>
+              <p>SBI 直启时，固件阶段止于 Linux 入口。经 U-Boot 时，先记录 S 模式 U-Boot proper 入口，再记录 Linux 入口。经 EDK2 时，按实际执行顺序记录 SEC、DXE、BDS 和 Linux EFI stub。这个版本跳过 PEI。</p>
+              <p>Linux 从内核入口开始分为七段。每段从上一段的终点开始，包含并行工作和等待。</p>
+              <ol class="phase-notes">
+                <li>内核入口准备持续到 <code>start_kernel()</code> 开始。</li>
+                <li>内核基础初始化持续到 <code>rest_init()</code> 开始。</li>
+                <li>初始任务准备持续到调用 <code>smp_init()</code> 前。</li>
+                <li>多核与调度准备持续到调用 <code>do_basic_setup()</code> 前。单核平台也有调度器等准备工作。</li>
+                <li>驱动与子系统初始化持续到 <code>do_initcalls()</code> 返回。</li>
+                <li>用户空间准备持续到准备执行 <code>/init</code>。</li>
+                <li>执行 <code>/init</code> 持续到 PID 1 执行第一条用户态指令。</li>
+              </ol>
+            </details>
+            <p>按每次启动的总耗时排序。中位数对第 5、6 次取平均，P95 按 45% 和 55% 加权第 9、10 次。每根横条的分段使用同一对样本和权重，总和等于对应总耗时。10 次样本的 P95 接近最大值。</p>
+            <p>变化率按未取整的耗时计算，为（RustSBI ÷ 参照值 − 1）× 100%。昨天指报告日前一个北京时间自然日，仅比较相同平台、路径和配置。没有可比较的记录时显示「—」。</p>
+        </details>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="./data.json" download="rustsbi-boot.json">下载原始数据</a>
+        <a href="https://cnb.cool/rustsbi/rustsbi/-/tree/cnb-ci/.cnb/boot">测试程序</a>
+        <a href="https://github.com/rustsbi/perf.rustsbi.com">本站源码</a>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

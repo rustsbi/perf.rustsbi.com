@@ -15,6 +15,7 @@ JOBS = 'https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs'
 STAGES = ('start', 'rest', 'smp', 'basic', 'drivers', 'exec')
 DIGEST = re.compile('[0-9a-f]{64}')
 COMMIT = re.compile('[0-9a-f]{40}')
+BUILD_URL = re.compile(r'https://cnb\.cool/rustsbi/rustsbi/-/build/logs/[A-Za-z0-9_-]+')
 RUNS = 10
 SYTER_BOARDS = {'d1', 'f101', 'f101-rv32', 'v821'}
 HANDOFF = {'sbi': (), 'syterkit': ('sbi',), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}
@@ -28,6 +29,11 @@ EDK_PC = {'supervisor': 0x80180000, 'sec': 0x20000000, 'dxe': 0x2f6, 'bds': 0xc9
 def require(ok):
     if not ok:
         raise ValueError('invalid system boot report')
+
+
+def check_build_url(record):
+    url = record.get('buildUrl')
+    require(url is None or isinstance(url, str) and BUILD_URL.fullmatch(url))
 
 
 def timestamp(record):
@@ -200,6 +206,7 @@ def check_entry(entry, machine, component, report, finished, jobs):
         require(set(entry) == {'status'})
         return
     # A partial rerun can leave an earlier success from the same Beijing day.
+    check_build_url(entry)
     completed = timestamp(entry)
     require(completed == finished if status == 'ok' else completed <= finished)
     for key in ('rustsbi', 'linux'):
@@ -224,6 +231,7 @@ def check_entry(entry, machine, component, report, finished, jobs):
     check_history(entry)
     if 'yesterday' in entry:
         previous = entry['yesterday']
+        check_build_url(previous)
         day = (completed.astimezone(BEIJING).date() - dt.timedelta(days=1)).isoformat()
         require(previous['date'] == day and COMMIT.fullmatch(previous['rustsbi']))
         check_batch(previous, entry, machine, component, 'rustsbi', day, jobs)
@@ -241,6 +249,7 @@ def verify(data, now=None):
         routes = {c + '-linux' for c in HANDOFF}
         # Continue accepting the previous public three-path snapshots.
         require(data['tests'].keys() in (routes, routes - {'syterkit-linux'}))
+        check_build_url(data)
         finished = timestamp(data)
         require(finished <= (now or dt.datetime.now(dt.timezone.utc)) + CLOCK_SKEW)
         jobs = set()

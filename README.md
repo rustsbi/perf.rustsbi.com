@@ -10,7 +10,7 @@ CNB 在 perf-results 分支按北京时间归档报告。GitHub Pages 工作流�
 
 中位数、P95、配对变化及其四分位数直接取自每日 CNB 报告。Pages 工作流在发布时按同一基准的中位数算出相对 OpenSBI 和前一日的变化，缺测或基线为零时不提供比值。浏览器使用未舍入的变化值排序，显示时将百分比保留到小数点后一位。
 
-在仓库根目录依次运行 `python .github/scripts/build-history.py` 和 `python -m http.server 8000 --directory dist` 可以本地预览。要使用完整的 QEMU virt 历史归档，在启动服务器前运行 `python .github/scripts/build-history.py dist/latest.json <归档目录>/reports dist/summary.json`。归档按 `YYYY-MM-DD.json` 命名。
+在仓库根目录运行 `python .github/scripts/build-history.py` 生成 SBI 页面数据，再运行 `python .github/scripts/boot_summary.py dist/boot/data.json dist/boot/summary.json` 生成启动页数据。运行 `python -m http.server 8000 --directory dist` 可以本地预览。要使用完整的 QEMU virt 历史归档，在启动服务器前运行 `python .github/scripts/build-history.py dist/latest.json <归档目录>/reports dist/summary.json`。归档按 `YYYY-MM-DD.json` 命名。
 
 [CNB 流水线](https://cnb.cool/rustsbi/rustsbi/-/blob/cnb-ci/.cnb.yml) · [CNB 原始报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json)
 
@@ -63,6 +63,8 @@ CNB 每天北京时间 03:15 运行，也可手动触发 web_trigger_d1_board。
 [系统启动耗时](https://perf.rustsbi.com/boot/)按启动组件和目标系统的组合选择测试项。直启、经 U-Boot proper 和经 EDK2 均从 RustSBI 或 OpenSBI 入口计到 Linux PID 1 第一条用户态指令。全志 D1、F101 两种位宽和 V821 另有 SyterKit → SBI → Linux，从 RAM 中的 SyterKit 程序开始，计入加载 SBI 的时间，不含 ROM 和 DDR 训练。默认优先 K3 等实板，QEMU 需要主动选择。两种实现交替运行，各做十次，在同一张图查看 RustSBI、OpenSBI 和昨天的 RustSBI。中位数与 P95 均按总耗时排序，各阶段使用同一对样本和权重插值。按未取整的分位数计算相比 OpenSBI 和昨天的百分比。仅使用前一北京自然日同配置的实测样本。
 
 实板单独列出已识别的前级，包括部分板卡的 U-Boot SPL。板载加载器包含交互与上传，缺少同一计数器的 SPL 入口与出口，故只显示启动顺序。QEMU 的 U-Boot 路径还可切换到 SPL 入口重新计算总耗时和分段。EDK2 路径单独记录 SEC、DXE、BDS 与 Linux EFI stub。详见[计时程序](https://cnb.cool/rustsbi/rustsbi/-/tree/cnb-ci/.cnb/boot)。
+
+部署时，`boot_summary.py` 根据原始计数生成[摘要](https://perf.rustsbi.com/boot/summary.json)，与样式和脚本一起嵌入启动页。切换主板、路径、中位数与 P95 无需下载完整记录。展开逐次计时、配置或历史时，页面按需读取对应主板和路径的详情，文件名包含内容摘要。
 
 [完整日报](https://perf.rustsbi.com/boot/data.json)包含计数器原值、计时频率、当前统计和最近 30 次有效记录。实板样本的 `serialUrl` 需要 CI1 项目授权，页面生成使用本地环境变量 `CI_TOKEN` 的下载命令。QEMU 日志按原始 SHA256 归档，可直接下载。页面不接收令牌。
 
