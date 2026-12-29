@@ -24,6 +24,7 @@ def entry(component, machine, day=DAY, stamp=STAMP):
     handoff = {'sbi': (), 'syterkit': ('sbi',), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}[component]
     mode, mhz, harts = {'virt': ('emulator', 10, 4), 'k3': ('power', 24, 16),
                         'd1': ('reset', 24, 1), 'f101': ('reset', 24, 1), 'v821': ('power', 40, 1),
+                        'meles': ('reset', 3, 4),
                         'f101-rv32': ('reset', 24, 1)}[machine]
     images = dict(kernel=HASH, dtb='d' * 64)
     if machine == 'virt':
@@ -119,6 +120,19 @@ def example():
 
 
 class BootReportTest(unittest.TestCase):
+    def test_meles_timer_and_harts(self):
+        report = example()
+        result = entry('sbi', 'meles')
+        report['tests']['sbi-linux']['results']['meles'] = result
+        verify(report, NOW)
+        result['hz'] = 24_000_000
+        with self.assertRaises(ValueError):
+            verify(report, NOW)
+        result['hz'] = 3_000_000
+        result['samples'][0]['harts'] = 1
+        with self.assertRaises(ValueError):
+            verify(report, NOW)
+
     def test_syterkit_is_first_and_uses_the_same_loader(self):
         for key, value in [('loaderSha256','3'*64), ('serialMode', 'verbose'), ('syterkit','3'*40)]:
             report = example()

@@ -67,7 +67,8 @@ jobs:
           }
           refresh perf-results virt dist/latest.json
           refresh perf-k3-results k3-pico-itx dist/k3/latest.json
-          mkdir -p dist/v821-board dist/k230-board dist/d1-board dist/eic7700x-board dist/f101-board dist/f101-rv32-board dist/k1-board dist/k3-board
+          mkdir -p dist/meles-board dist/v821-board dist/k230-board dist/d1-board dist/eic7700x-board dist/f101-board dist/f101-rv32-board dist/k1-board dist/k3-board
+          refresh perf-meles-board-results meles-board dist/meles-board/latest.json
           refresh perf-avaota-f1-board-results v821-board dist/v821-board/latest.json
           refresh perf-k230-board-results k230-board dist/k230-board/latest.json
           refresh perf-d1-board-results d1-board dist/d1-board/latest.json
@@ -141,6 +142,9 @@ jobs:
               (.benchmarks | length) == ($raw[0].benchmarks | length)
             ' "$site/summary.json" >/dev/null
           done
+          if [[ ! -s dist/meles-board/summary.json ]]; then
+            sed -i 's/id="meles-board"/id="meles-board" data-pending="true"/' dist/index.html
+          fi
           # Keep the original EIC7700X seed snapshot in Git only.
           rm -f dist/eic7700x-board/history.json
 

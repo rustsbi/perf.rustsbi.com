@@ -22,7 +22,7 @@ HANDOFF = {'sbi': (), 'syterkit': ('sbi',), 'uboot': ('supervisor',), 'edk2': ('
 # Counter rate in MHz and online hart count for each CI configuration.
 PLATFORMS = {'virt': (10, 4), 'k1': (24, 8), 'k3': (24, 16), 'eic7700x': (1, 4),
              'k230': (27, 1), 'd1': (24, 1), 'f101': (24, 1), 'f101-rv32': (24, 1),
-             'v821': (40, 1)}
+             'v821': (40, 1), 'meles': (3, 4)}
 EDK_PC = {'supervisor': 0x80180000, 'sec': 0x20000000, 'dxe': 0x2f6, 'bds': 0xc92, 'efi': 0x3f0}
 
 

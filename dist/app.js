@@ -273,7 +273,9 @@ function showReport(report) {
   setCommit('mbench-commit', 'rustsbi/mbench', report.mbenchCommit);
   if (board) {
     byId('qemu-revision').hidden = true;
-    byId('timing-note').textContent = k230
+    byId('timing-note').textContent = meles
+      ? 'TH1520 搭载四个玄铁 C910 核。计时使用 3 MHz 时基，参与测试的 hart 数见各项结果。'
+      : k230
       ? '通过 CPU0 调试串口加载，在玄铁 C908 单核上运行 RV64 quick 测试，时基为 27 MHz。'
       : d1
       ? '通过串口加载，在玄铁 C906 单核上运行 RV64 quick 测试，时基为 24 MHz。'
@@ -377,14 +379,21 @@ const eic = platform === 'eic7700x-board';
 const d1 = platform === 'd1-board';
 const k230 = platform === 'k230-board';
 const v821 = platform === 'v821-board';
-const board = v821 || k230 || d1 || eic || neko || k1 || platform === 'k3-board';
-const boardLabel = v821 ? '全志 V821 实板 · Avaota F1' : k230 ? '嘉楠 K230 实板 · 01Studio CanMV CPU0' : d1 ? '全志 D1 实板 · LCPI D1 V1.3' : eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
+const meles = platform === 'meles-board';
+const board = meles || v821 || k230 || d1 || eic || neko || k1 || platform === 'k3-board';
+const boardLabel = meles ? 'Milk-V Meles 实板 · TH1520' : v821 ? '全志 V821 实板 · Avaota F1' : k230 ? '嘉楠 K230 实板 · 01Studio CanMV CPU0' : d1 ? '全志 D1 实板 · LCPI D1 V1.3' : eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
 const dataRoot = board ? `./${machine}/` : k3 ? './k3/' : './';
 byId(machine).setAttribute('aria-current', 'page');
 byId('raw-report').href = dataRoot + 'latest.json';
 
-fetch(dataRoot + 'summary.json?v=2')
+if (byId(machine).dataset.pending) {
+  byId('run-subtitle').textContent = boardLabel;
+  byId('raw-report').hidden = true;
+  const notice = byId('load-error');
+  notice.textContent = '正在等待首份通过校验的 mbench 实板报告。CNB 每日测试完成后，此处将展示 RustSBI 和 OpenSBI 的对比结果。';
+  notice.hidden = false;
+} else fetch(dataRoot + 'summary.json?v=2')
   .then(response => {
     if (!response.ok) throw new Error('Benchmark report unavailable');
     return response.json();

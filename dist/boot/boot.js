@@ -215,6 +215,7 @@ function chart(data, component, withSpl = false) {
 }
 
 const machines = {
+  meles: 'Milk-V Meles · TH1520',
   k3: 'SpacemiT K3', k1: 'SpacemiT K1', d1: '全志 D1', 'f101-rv32': '全志 F101 RV32', f101: '全志 F101 RV64', v821: '全志 V821',
   k230: '嘉楠 K230', eic7700x: 'ESWIN EIC7700X', virt: 'QEMU virt 模拟器',
 };
@@ -223,6 +224,7 @@ const mode = { power: '断电冷启动', reset: '复位启动', emulator: '新�
 const nameOf = key => labels[key] || key;
 const title = test => test.path.map(nameOf).join(' → ');
 const early = {
+  meles: 'TH1520 启动固件',
   k3: 'U-Boot SPL → U-Boot proper（M 模式）', k1: 'U-Boot SPL → U-Boot proper（M 模式）',
   k230: 'U-Boot SPL → U-Boot proper（M 模式）', d1: 'D1 boot0 → U-Boot proper（M 模式）',
   f101: 'SyterKit → U-Boot proper（M 模式）', 'f101-rv32': 'SyterKit → U-Boot proper（M 模式）',

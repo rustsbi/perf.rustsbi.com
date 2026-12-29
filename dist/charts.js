@@ -59,6 +59,7 @@ function hideTooltip() {
 function configurationDetails(run, benchmark) {
   return [
     ['并行', `${benchmark.parallel} hart`],
+    run.machine === 'meles-board' ? ['实板', 'Milk-V Meles TH1520'] :
     run.machine === 'eic7700x-board' ? ['实板', 'ESWIN EIC7700X EBC7700'] :
     run.machine === 'k230-board' ? ['实板', '嘉楠 K230 01Studio CanMV CPU0'] :
     run.machine === 'v821-board' ? ['实板', '全志 V821 Avaota F1'] :
