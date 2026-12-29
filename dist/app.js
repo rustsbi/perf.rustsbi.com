@@ -274,7 +274,7 @@ function showReport(report) {
   if (board) {
     byId('qemu-revision').hidden = true;
     byId('timing-note').textContent = meles
-      ? 'TH1520 搭载四个玄铁 C910 核。计时使用 3 MHz 时基，参与测试的 hart 数见各项结果。'
+      ? 'TH1520 搭载四个玄铁 C910 核，时基为 3 MHz。该实板未实现 PMP，测试固件不提供 PMP 隔离。'
       : k230
       ? '通过 CPU0 调试串口加载，在玄铁 C908 单核上运行 RV64 quick 测试，时基为 27 MHz。'
       : d1
@@ -300,7 +300,7 @@ function showReport(report) {
         : '两种固件各运行一次。';
       const describe = (name, summary) => `${name} 共 ${summary.total} 项，失败 ${summary.failed} 项`
         + (summary.mixed ? `，跨轮状态不一致 ${summary.mixed} 项` : '') + '。';
-      const source = k230 && report.source === 'local' ? '本机串口实测。' : '';
+      const source = meles && report.source === 'ci1' ? 'CI1 实板串口实测。' : k230 && report.source === 'local' ? '本机串口实测。' : '';
       note.textContent = source + sampling + describe('RustSBI', report.summary) + describe('OpenSBI', report.openSbi.summary)
         + '缺失或状态不一致的项目不参与比较。';
     }

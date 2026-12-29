@@ -224,7 +224,7 @@ const mode = { power: '断电冷启动', reset: '复位启动', emulator: '新�
 const nameOf = key => labels[key] || key;
 const title = test => test.path.map(nameOf).join(' → ');
 const early = {
-  meles: 'TH1520 启动固件',
+  meles: '原厂 DDR SPL → M 模式 U-Boot → 四核启动程序',
   k3: 'U-Boot SPL → U-Boot proper（M 模式）', k1: 'U-Boot SPL → U-Boot proper（M 模式）',
   k230: 'U-Boot SPL → U-Boot proper（M 模式）', d1: 'D1 boot0 → U-Boot proper（M 模式）',
   f101: 'SyterKit → U-Boot proper（M 模式）', 'f101-rv32': 'SyterKit → U-Boot proper（M 模式）',
