@@ -858,7 +858,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -872,7 +872,8 @@
               "p95": 1494.472385,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "k3": {
           "config": "c3eccacc58b4e5ffc305bd3fa17fff2dffb391aa1eb610666bfe010fc2facc30",
@@ -1518,7 +1519,7 @@
             "owner": "spacemit-com",
             "commit": "61cd5319681ead5d8cd025b64df1ef78a8731712"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -1532,7 +1533,8 @@
               "p95": 48.55425208333334,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "k1": {
           "config": "be9c635adbb690827356591fc855730d16ee756c797250f3047e746065701bec",
@@ -2178,7 +2180,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -2192,7 +2194,8 @@
               "p95": 53.904425,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "eic7700x": {
           "config": "e149270daf7152898defba9f8c2ead1f7e020f30fdbcd37a906f1d5a777f29e1",
@@ -2838,7 +2841,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -2852,7 +2855,8 @@
               "p95": 83.57425,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "f101": {
           "config": "7060a0216e341e4991d871c8c37dd26c37ce2606376acbc7e81236651966e18e",
@@ -3498,7 +3502,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -3512,7 +3516,8 @@
               "p95": 57.07488125,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "f101-rv32": {
           "config": "7060a0216e341e4991d871c8c37dd26c37ce2606376acbc7e81236651966e18e",
@@ -4158,7 +4163,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -4172,7 +4177,8 @@
               "p95": 51.699754166666665,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "d1": {
           "config": "7060a0216e341e4991d871c8c37dd26c37ce2606376acbc7e81236651966e18e",
@@ -4818,7 +4824,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -4832,7 +4838,8 @@
               "p95": 59.71188125,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "k230": {
           "config": "c1e17d0d04d8dc3a50119f724a80bb25462ffc7426aae2ca6658060f7b7765bf",
@@ -5478,7 +5485,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -5492,7 +5499,8 @@
               "p95": 814.3115685185185,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "v821": {
           "config": "582b6306ed0c6b11423d2850571c1cc7b7685aa9778244a14ef6d7ae0fdd9d0e",
@@ -6138,7 +6146,7 @@
             "owner": "riscv-software-src",
             "commit": "10acbbc15b36708edd9db751bd6753a024759201"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -6150,6 +6158,668 @@
               "profile": "af87e5c8821beaeaf93321cefbb4ddb1a592f96186caad6404902cf4400c4734",
               "median": 38.249125,
               "p95": 38.28087125,
+              "runs": 10
+            }
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
+        },
+        "meles": {
+          "config": "e149270daf7152898defba9f8c2ead1f7e020f30fdbcd37a906f1d5a777f29e1",
+          "implementation": "rustsbi",
+          "serialMode": "quiet",
+          "hz": 3000000,
+          "sha256": {
+            "bios": "708d08b2abbd08d1430c91640f0a8be792ee81d72f4dc9cb061c346e84ac4114",
+            "kernel": "aaa67b244c34d6319934282a8f9ccf334e6982c402da305f8461334c45b7b905",
+            "dtb": "53c0f60c901c59abdaa49ff43692bc0afb5b277a2ee80997ea0c7a3123278901"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 45565589,
+              "kernel": 45571499,
+              "end": 45867105,
+              "harts": 4,
+              "job": "boot-meles-870551beee6a462a",
+              "stages": {
+                "start": 45571953,
+                "rest": 45593717,
+                "smp": 45598780,
+                "basic": 45606904,
+                "drivers": 45865173,
+                "exec": 45865747
+              },
+              "serialSha256": "e5f29980f6cb1089c76724806ef0a96e2b733c985cab9cac15cd52f7557e2566",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-870551beee6a462a/serial.log",
+              "phases": [
+                1.97,
+                0.15133333333333332,
+                7.254666666666667,
+                1.6876666666666666,
+                2.708,
+                86.08966666666667,
+                0.19133333333333333,
+                0.45266666666666666
+              ],
+              "ms": 100.50533333333334,
+              "preMs": 1.97,
+              "osMs": 98.53533333333333
+            },
+            {
+              "start": 15241436,
+              "kernel": 15247336,
+              "end": 15542342,
+              "harts": 4,
+              "job": "boot-meles-086ead9c17554d7f",
+              "stages": {
+                "start": 15247795,
+                "rest": 15269727,
+                "smp": 15274809,
+                "basic": 15282937,
+                "drivers": 15540307,
+                "exec": 15540874
+              },
+              "serialSha256": "151c1b35550ef20adf11cb52e2ab9430462f0cfd12ebaf982afa674ee8899aea",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-086ead9c17554d7f/serial.log",
+              "phases": [
+                1.9666666666666666,
+                0.153,
+                7.310666666666667,
+                1.694,
+                2.7093333333333334,
+                85.79,
+                0.189,
+                0.48933333333333334
+              ],
+              "ms": 100.302,
+              "preMs": 1.9666666666666666,
+              "osMs": 98.33533333333334
+            },
+            {
+              "start": 17172647,
+              "kernel": 17178549,
+              "end": 17473979,
+              "harts": 4,
+              "job": "boot-meles-8351cb819cb641f2",
+              "stages": {
+                "start": 17179229,
+                "rest": 17201153,
+                "smp": 17206266,
+                "basic": 17214370,
+                "drivers": 17471894,
+                "exec": 17472559
+              },
+              "serialSha256": "2ba526aae882b43a60d4567f257796adb517633b601fbfda7336e06ee5de7dcd",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-8351cb819cb641f2/serial.log",
+              "phases": [
+                1.9673333333333334,
+                0.22666666666666666,
+                7.308,
+                1.7043333333333333,
+                2.7013333333333334,
+                85.84133333333334,
+                0.22166666666666668,
+                0.47333333333333333
+              ],
+              "ms": 100.444,
+              "preMs": 1.9673333333333334,
+              "osMs": 98.47666666666667
+            },
+            {
+              "start": 36534684,
+              "kernel": 36540563,
+              "end": 36835036,
+              "harts": 4,
+              "job": "boot-meles-8521de200da7480e",
+              "stages": {
+                "start": 36541015,
+                "rest": 36562835,
+                "smp": 36567889,
+                "basic": 36575999,
+                "drivers": 36832947,
+                "exec": 36833517
+              },
+              "serialSha256": "96e82686cc65ad06332754680a0ed7561a786efc2deb350f7dd9cb10bfc56b2a",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-8521de200da7480e/serial.log",
+              "phases": [
+                1.9596666666666667,
+                0.15066666666666667,
+                7.273333333333333,
+                1.6846666666666668,
+                2.703333333333333,
+                85.64933333333333,
+                0.19,
+                0.5063333333333333
+              ],
+              "ms": 100.11733333333333,
+              "preMs": 1.9596666666666667,
+              "osMs": 98.15766666666667
+            },
+            {
+              "start": 36395442,
+              "kernel": 36401344,
+              "end": 36696354,
+              "harts": 4,
+              "job": "boot-meles-7f0834021e4347fe",
+              "stages": {
+                "start": 36401799,
+                "rest": 36423640,
+                "smp": 36428671,
+                "basic": 36436764,
+                "drivers": 36694281,
+                "exec": 36694848
+              },
+              "serialSha256": "c6a97ae932dde06ed84151a9968420480beadd28b9f854350f8abec02e8e60f8",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-7f0834021e4347fe/serial.log",
+              "phases": [
+                1.9673333333333334,
+                0.15166666666666667,
+                7.280333333333333,
+                1.677,
+                2.6976666666666667,
+                85.839,
+                0.189,
+                0.502
+              ],
+              "ms": 100.304,
+              "preMs": 1.9673333333333334,
+              "osMs": 98.33666666666667
+            },
+            {
+              "start": 36489458,
+              "kernel": 36495371,
+              "end": 36790561,
+              "harts": 4,
+              "job": "boot-meles-e72a3e4dc59c4c23",
+              "stages": {
+                "start": 36496065,
+                "rest": 36517933,
+                "smp": 36523020,
+                "basic": 36531132,
+                "drivers": 36788533,
+                "exec": 36789091
+              },
+              "serialSha256": "afb52a3d9cc3aea208d26f0d032766af31c2b8451931ed089118ef8135e96901",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-e72a3e4dc59c4c23/serial.log",
+              "phases": [
+                1.971,
+                0.23133333333333334,
+                7.289333333333333,
+                1.6956666666666667,
+                2.704,
+                85.80033333333333,
+                0.186,
+                0.49
+              ],
+              "ms": 100.36766666666666,
+              "preMs": 1.971,
+              "osMs": 98.39666666666666
+            },
+            {
+              "start": 36434054,
+              "kernel": 36439918,
+              "end": 36734276,
+              "harts": 4,
+              "job": "boot-meles-91dbf6a740ed4989",
+              "stages": {
+                "start": 36440382,
+                "rest": 36462237,
+                "smp": 36467291,
+                "basic": 36475420,
+                "drivers": 36732203,
+                "exec": 36732767
+              },
+              "serialSha256": "e1f915c57e02d1684150a626841e2cb0c5e345406fc5d594193c8c95836d4802",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-91dbf6a740ed4989/serial.log",
+              "phases": [
+                1.9546666666666668,
+                0.15466666666666667,
+                7.285,
+                1.6846666666666668,
+                2.7096666666666667,
+                85.59433333333334,
+                0.188,
+                0.503
+              ],
+              "ms": 100.074,
+              "preMs": 1.9546666666666668,
+              "osMs": 98.11933333333333
+            },
+            {
+              "start": 36549417,
+              "kernel": 36555325,
+              "end": 36849894,
+              "harts": 4,
+              "job": "boot-meles-bdddd474d0b64ae5",
+              "stages": {
+                "start": 36555776,
+                "rest": 36577595,
+                "smp": 36582673,
+                "basic": 36590771,
+                "drivers": 36847803,
+                "exec": 36848360
+              },
+              "serialSha256": "545a20a32d32eb3510fd8820f6b5193497112cc061222e85ff45036ca9837098",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-bdddd474d0b64ae5/serial.log",
+              "phases": [
+                1.9693333333333334,
+                0.15033333333333335,
+                7.273,
+                1.6926666666666668,
+                2.699333333333333,
+                85.67733333333334,
+                0.18566666666666667,
+                0.5113333333333333
+              ],
+              "ms": 100.159,
+              "preMs": 1.9693333333333334,
+              "osMs": 98.18966666666667
+            },
+            {
+              "start": 36436354,
+              "kernel": 36442234,
+              "end": 36737915,
+              "harts": 4,
+              "job": "boot-meles-e7c903cc50344a24",
+              "stages": {
+                "start": 36442905,
+                "rest": 36464792,
+                "smp": 36469860,
+                "basic": 36477993,
+                "drivers": 36735883,
+                "exec": 36736550
+              },
+              "serialSha256": "4c1a99b97cf7ac9d443c5addeee4a9d47682e0980d13f239309275278c953799",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-e7c903cc50344a24/serial.log",
+              "phases": [
+                1.96,
+                0.22366666666666668,
+                7.2956666666666665,
+                1.6893333333333334,
+                2.711,
+                85.96333333333334,
+                0.22233333333333333,
+                0.455
+              ],
+              "ms": 100.52033333333334,
+              "preMs": 1.96,
+              "osMs": 98.56033333333333
+            },
+            {
+              "start": 36473738,
+              "kernel": 36479626,
+              "end": 36774914,
+              "harts": 4,
+              "job": "boot-meles-2c92c747df4f4d24",
+              "stages": {
+                "start": 36480298,
+                "rest": 36502141,
+                "smp": 36507199,
+                "basic": 36515333,
+                "drivers": 36772831,
+                "exec": 36773393
+              },
+              "serialSha256": "a66ab62bf0fc8eb974f4c2a57df2d75f06220848114b6547f7d9dbb682f09e51",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-2c92c747df4f4d24/serial.log",
+              "phases": [
+                1.9626666666666666,
+                0.224,
+                7.281,
+                1.686,
+                2.711333333333333,
+                85.83266666666667,
+                0.18733333333333332,
+                0.507
+              ],
+              "ms": 100.392,
+              "preMs": 1.9626666666666666,
+              "osMs": 98.42933333333333
+            }
+          ],
+          "stats": {
+            "min": 100.074,
+            "median": 100.33583333333334,
+            "mean": 100.31856666666667,
+            "p95": 100.51358333333334,
+            "max": 100.52033333333334,
+            "preMs": 1.967,
+            "osMs": 98.36666666666667
+          },
+          "profile": "3b112a57acf44282a6f672435cb171ed6befb2570f717c1771970cf4871ef75e",
+          "openSbi": {
+            "samples": [
+              {
+                "start": 163353280,
+                "kernel": 163362692,
+                "end": 163719832,
+                "harts": 4,
+                "job": "boot-meles-df18556113be4687",
+                "stages": {
+                  "start": 163363196,
+                  "rest": 163385393,
+                  "smp": 163390469,
+                  "basic": 163399670,
+                  "drivers": 163717888,
+                  "exec": 163718460
+                },
+                "serialSha256": "20d4a4ee881e0a772d20eb84dd7b92844ea75292a60d29248b6a6805d4b6bddb",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-df18556113be4687/serial.log",
+                "phases": [
+                  3.1373333333333333,
+                  0.168,
+                  7.399,
+                  1.692,
+                  3.067,
+                  106.07266666666666,
+                  0.19066666666666668,
+                  0.4573333333333333
+                ],
+                "ms": 122.184,
+                "preMs": 3.1373333333333333,
+                "osMs": 119.04666666666667
+              },
+              {
+                "start": 40978135,
+                "kernel": 40987554,
+                "end": 41344238,
+                "harts": 4,
+                "job": "boot-meles-a6e573c3d1304ac7",
+                "stages": {
+                  "start": 40988058,
+                  "rest": 41010182,
+                  "smp": 41015259,
+                  "basic": 41024468,
+                  "drivers": 41342307,
+                  "exec": 41342875
+                },
+                "serialSha256": "03a032304f2eb6d8ecd5b4d9933dfaf56a4737e4f1a0dade2af1eeb16db44b76",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-a6e573c3d1304ac7/serial.log",
+                "phases": [
+                  3.139666666666667,
+                  0.168,
+                  7.374666666666666,
+                  1.6923333333333332,
+                  3.0696666666666665,
+                  105.94633333333333,
+                  0.18933333333333333,
+                  0.4543333333333333
+                ],
+                "ms": 122.03433333333334,
+                "preMs": 3.139666666666667,
+                "osMs": 118.89466666666667
+              },
+              {
+                "start": 76489357,
+                "kernel": 76498763,
+                "end": 76856792,
+                "harts": 4,
+                "job": "boot-meles-13bdfb10c62e47bc",
+                "stages": {
+                  "start": 76499491,
+                  "rest": 76521641,
+                  "smp": 76526688,
+                  "basic": 76535909,
+                  "drivers": 76853960,
+                  "exec": 76854883
+                },
+                "serialSha256": "d43449e06948c9ae810c8a2582807cebccd431815383a8c0b9bb31b93233db49",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-13bdfb10c62e47bc/serial.log",
+                "phases": [
+                  3.1353333333333335,
+                  0.24266666666666667,
+                  7.383333333333334,
+                  1.6823333333333332,
+                  3.0736666666666665,
+                  106.017,
+                  0.30766666666666664,
+                  0.6363333333333333
+                ],
+                "ms": 122.47833333333334,
+                "preMs": 3.1353333333333335,
+                "osMs": 119.343
+              },
+              {
+                "start": 36579111,
+                "kernel": 36588510,
+                "end": 36944086,
+                "harts": 4,
+                "job": "boot-meles-309746863cfa4870",
+                "stages": {
+                  "start": 36589026,
+                  "rest": 36611257,
+                  "smp": 36616312,
+                  "basic": 36625543,
+                  "drivers": 36942159,
+                  "exec": 36942720
+                },
+                "serialSha256": "acdb08930d9578e5de24a71f280207040944fa03b0c081d2be942fd15d82ee3d",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-309746863cfa4870/serial.log",
+                "phases": [
+                  3.133,
+                  0.172,
+                  7.410333333333333,
+                  1.685,
+                  3.077,
+                  105.53866666666667,
+                  0.187,
+                  0.4553333333333333
+                ],
+                "ms": 121.65833333333333,
+                "preMs": 3.133,
+                "osMs": 118.52533333333334
+              },
+              {
+                "start": 36594449,
+                "kernel": 36603828,
+                "end": 36961787,
+                "harts": 4,
+                "job": "boot-meles-981a80f26c8d4972",
+                "stages": {
+                  "start": 36604565,
+                  "rest": 36626773,
+                  "smp": 36631833,
+                  "basic": 36641043,
+                  "drivers": 36959504,
+                  "exec": 36960069
+                },
+                "serialSha256": "d38009cdcfc26fa7f8596162d4eba35cccfc5f8cf4dae7159a1dc0dc585f2f2c",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-981a80f26c8d4972/serial.log",
+                "phases": [
+                  3.126333333333333,
+                  0.24566666666666667,
+                  7.402666666666667,
+                  1.6866666666666668,
+                  3.07,
+                  106.15366666666667,
+                  0.18833333333333332,
+                  0.5726666666666667
+                ],
+                "ms": 122.446,
+                "preMs": 3.126333333333333,
+                "osMs": 119.31966666666666
+              },
+              {
+                "start": 36618333,
+                "kernel": 36627721,
+                "end": 36984825,
+                "harts": 4,
+                "job": "boot-meles-087920c8b1104287",
+                "stages": {
+                  "start": 36628225,
+                  "rest": 36650388,
+                  "smp": 36655457,
+                  "basic": 36664732,
+                  "drivers": 36982450,
+                  "exec": 36983365
+                },
+                "serialSha256": "ce2e128a5095691b1b3512c1ebc425dd71e0e3644d369c852393429377c66e81",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-087920c8b1104287/serial.log",
+                "phases": [
+                  3.1293333333333333,
+                  0.168,
+                  7.387666666666667,
+                  1.6896666666666667,
+                  3.091666666666667,
+                  105.906,
+                  0.305,
+                  0.4866666666666667
+                ],
+                "ms": 122.164,
+                "preMs": 3.1293333333333333,
+                "osMs": 119.03466666666667
+              },
+              {
+                "start": 36481904,
+                "kernel": 36491337,
+                "end": 36849583,
+                "harts": 4,
+                "job": "boot-meles-e33f79560dce4b90",
+                "stages": {
+                  "start": 36492065,
+                  "rest": 36514265,
+                  "smp": 36519352,
+                  "basic": 36528522,
+                  "drivers": 36846832,
+                  "exec": 36847750
+                },
+                "serialSha256": "2d98d4b8d1a45b65f348dfce88118a083ddf4fadb60abc5308bad8a46e485e1d",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-e33f79560dce4b90/serial.log",
+                "phases": [
+                  3.1443333333333334,
+                  0.24266666666666667,
+                  7.4,
+                  1.6956666666666667,
+                  3.0566666666666666,
+                  106.10333333333334,
+                  0.306,
+                  0.611
+                ],
+                "ms": 122.55966666666667,
+                "preMs": 3.1443333333333334,
+                "osMs": 119.41533333333334
+              },
+              {
+                "start": 36842323,
+                "kernel": 36851701,
+                "end": 37209626,
+                "harts": 4,
+                "job": "boot-meles-a016cf5a06114102",
+                "stages": {
+                  "start": 36852436,
+                  "rest": 36874609,
+                  "smp": 36879660,
+                  "basic": 36888842,
+                  "drivers": 37206871,
+                  "exec": 37207789
+                },
+                "serialSha256": "d35cf68554f364070ea7df0bf80e0de2a15b2e8386070cf0fac16f25bbbb7367",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-a016cf5a06114102/serial.log",
+                "phases": [
+                  3.126,
+                  0.245,
+                  7.391,
+                  1.6836666666666666,
+                  3.0606666666666666,
+                  106.00966666666666,
+                  0.306,
+                  0.6123333333333333
+                ],
+                "ms": 122.43433333333333,
+                "preMs": 3.126,
+                "osMs": 119.30833333333334
+              },
+              {
+                "start": 36547388,
+                "kernel": 36556841,
+                "end": 36913722,
+                "harts": 4,
+                "job": "boot-meles-adf964d82b55442d",
+                "stages": {
+                  "start": 36557339,
+                  "rest": 36579601,
+                  "smp": 36584671,
+                  "basic": 36593931,
+                  "drivers": 36911783,
+                  "exec": 36912356
+                },
+                "serialSha256": "a3173c613f946486fbbf89003aaba2008a76fe3712ac3bfb34d96f2c363dac68",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-adf964d82b55442d/serial.log",
+                "phases": [
+                  3.151,
+                  0.166,
+                  7.4206666666666665,
+                  1.69,
+                  3.0866666666666664,
+                  105.95066666666666,
+                  0.191,
+                  0.4553333333333333
+                ],
+                "ms": 122.11133333333333,
+                "preMs": 3.151,
+                "osMs": 118.96033333333334
+              },
+              {
+                "start": 36674328,
+                "kernel": 36683720,
+                "end": 37040658,
+                "harts": 4,
+                "job": "boot-meles-30c92eece98e483b",
+                "stages": {
+                  "start": 36684232,
+                  "rest": 36706398,
+                  "smp": 36711458,
+                  "basic": 36720661,
+                  "drivers": 37038735,
+                  "exec": 37039300
+                },
+                "serialSha256": "710fe96c64bc71903b7d149e507f7549ced73363f79d98308853a2a5fa3a31b9",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-30c92eece98e483b/serial.log",
+                "phases": [
+                  3.1306666666666665,
+                  0.17066666666666666,
+                  7.3886666666666665,
+                  1.6866666666666668,
+                  3.0676666666666668,
+                  106.02466666666666,
+                  0.18833333333333332,
+                  0.45266666666666666
+                ],
+                "ms": 122.11,
+                "preMs": 3.1306666666666665,
+                "osMs": 118.97933333333333
+              }
+            ],
+            "stats": {
+              "min": 121.65833333333333,
+              "median": 122.174,
+              "mean": 122.21803333333332,
+              "p95": 122.52306666666667,
+              "max": 122.55966666666667,
+              "preMs": 3.1341666666666668,
+              "osMs": 119.04066666666667
+            },
+            "sha256": {
+              "bios": "7d0d8fd5c29d4592f22d5bf582aae37cc9c864c674f9cca558651d37820b93e7",
+              "kernel": "aaa67b244c34d6319934282a8f9ccf334e6982c402da305f8461334c45b7b905",
+              "dtb": "53c0f60c901c59abdaa49ff43692bc0afb5b277a2ee80997ea0c7a3123278901"
+            },
+            "profile": "3b112a57acf44282a6f672435cb171ed6befb2570f717c1771970cf4871ef75e",
+            "owner": "riscv-software-src",
+            "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
+          },
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "finishedAt": "2026-12-29T23:22:46+08:00",
+          "status": "ok",
+          "source": "ci1",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "3b112a57acf44282a6f672435cb171ed6befb2570f717c1771970cf4871ef75e",
+              "median": 100.33583333333334,
+              "p95": 100.51358333333334,
               "runs": 10
             }
           ]
@@ -7199,7 +7869,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -7214,7 +7884,8 @@
               "p95": 2055.4502,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "k3": {
           "config": "c3eccacc58b4e5ffc305bd3fa17fff2dffb391aa1eb610666bfe010fc2facc30",
@@ -7900,7 +8571,7 @@
             "owner": "spacemit-com",
             "commit": "61cd5319681ead5d8cd025b64df1ef78a8731712"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -7915,7 +8586,8 @@
               "p95": 92.64815,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "k1": {
           "config": "be9c635adbb690827356591fc855730d16ee756c797250f3047e746065701bec",
@@ -8601,7 +9273,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -8616,7 +9288,8 @@
               "p95": 98.94095,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "eic7700x": {
           "config": "e149270daf7152898defba9f8c2ead1f7e020f30fdbcd37a906f1d5a777f29e1",
@@ -9302,7 +9975,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -9317,7 +9990,8 @@
               "p95": 129.05475,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "f101": {
           "config": "7060a0216e341e4991d871c8c37dd26c37ce2606376acbc7e81236651966e18e",
@@ -10003,7 +10677,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -10018,7 +10692,8 @@
               "p95": 107.67254375,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "f101-rv32": {
           "config": "7060a0216e341e4991d871c8c37dd26c37ce2606376acbc7e81236651966e18e",
@@ -10704,7 +11379,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -10719,7 +11394,8 @@
               "p95": 104.1074875,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "d1": {
           "status": "missing"
@@ -11408,7 +12084,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -11423,7 +12099,8 @@
               "p95": 952.4384,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "v821": {
           "config": "582b6306ed0c6b11423d2850571c1cc7b7685aa9778244a14ef6d7ae0fdd9d0e",
@@ -12109,7 +12786,7 @@
             "owner": "riscv-software-src",
             "commit": "10acbbc15b36708edd9db751bd6753a024759201"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -12122,6 +12799,709 @@
               "profile": "6930a384c0f1bed92807f4d73d862996a9683f43761d74c156a873b325dc193c",
               "median": 68.3893875,
               "p95": 68.4591475,
+              "runs": 10
+            }
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
+        },
+        "meles": {
+          "config": "e149270daf7152898defba9f8c2ead1f7e020f30fdbcd37a906f1d5a777f29e1",
+          "implementation": "rustsbi",
+          "serialMode": "quiet",
+          "hz": 3000000,
+          "sha256": {
+            "bios": "14aa15c7f0b6014a540226170f3c1e7c88a605f128df966a044cde81ea41924b",
+            "kernel": "fbfae78977dbbbf4ee8098a6dbf0f4bc55d67aeaf15c57a6b4bcf9ddbdf77431",
+            "dtb": "53c0f60c901c59abdaa49ff43692bc0afb5b277a2ee80997ea0c7a3123278901"
+          },
+          "mode": "reset",
+          "samples": [
+            {
+              "start": 42554635,
+              "kernel": 42703987,
+              "end": 42999485,
+              "harts": 4,
+              "job": "boot-meles-uboot-5b1287b4a1de4733",
+              "stages": {
+                "start": 42704659,
+                "rest": 42726673,
+                "smp": 42731750,
+                "basic": 42739873,
+                "drivers": 42997441,
+                "exec": 42998009
+              },
+              "supervisor": 42560553,
+              "serialSha256": "f9bda18466695d465148626591226c6ea4e489916c931675df41aba7c40a0db7",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-5b1287b4a1de4733/serial.log",
+              "phases": [
+                1.9726666666666666,
+                47.81133333333333,
+                0.224,
+                7.338,
+                1.6923333333333332,
+                2.707666666666667,
+                85.856,
+                0.18933333333333333,
+                0.492
+              ],
+              "ms": 148.28333333333333,
+              "preMs": 49.784,
+              "osMs": 98.49933333333334
+            },
+            {
+              "start": 36204096,
+              "kernel": 36353453,
+              "end": 36646958,
+              "harts": 4,
+              "job": "boot-meles-uboot-cd748eba7da94431",
+              "stages": {
+                "start": 36354128,
+                "rest": 36376162,
+                "smp": 36381259,
+                "basic": 36389370,
+                "drivers": 36644560,
+                "exec": 36645479
+              },
+              "supervisor": 36209999,
+              "serialSha256": "564174532c653daf3e45569cd640164cda85d4033076e3c7007964c78bcec534",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-cd748eba7da94431/serial.log",
+              "phases": [
+                1.9676666666666667,
+                47.818,
+                0.225,
+                7.344666666666667,
+                1.699,
+                2.703666666666667,
+                85.06333333333333,
+                0.30633333333333335,
+                0.493
+              ],
+              "ms": 147.62066666666666,
+              "preMs": 49.785666666666664,
+              "osMs": 97.835
+            },
+            {
+              "start": 36936666,
+              "kernel": 37086021,
+              "end": 37382611,
+              "harts": 4,
+              "job": "boot-meles-uboot-826844ee1c6344ea",
+              "stages": {
+                "start": 37086689,
+                "rest": 37108829,
+                "smp": 37113926,
+                "basic": 37122022,
+                "drivers": 37380682,
+                "exec": 37381244
+              },
+              "supervisor": 36942565,
+              "serialSha256": "faa24477b5ef72d2c1ebd5aec714aa95951645320316b959fcad91bf5920c2ee",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-826844ee1c6344ea/serial.log",
+              "phases": [
+                1.9663333333333333,
+                47.818666666666665,
+                0.22266666666666668,
+                7.38,
+                1.699,
+                2.6986666666666665,
+                86.22,
+                0.18733333333333332,
+                0.45566666666666666
+              ],
+              "ms": 148.64833333333334,
+              "preMs": 49.785,
+              "osMs": 98.86333333333333
+            },
+            {
+              "start": 37036213,
+              "kernel": 37185568,
+              "end": 37481696,
+              "harts": 4,
+              "job": "boot-meles-uboot-f587415aeb064fd4",
+              "stages": {
+                "start": 37186251,
+                "rest": 37208264,
+                "smp": 37213370,
+                "basic": 37221526,
+                "drivers": 37479649,
+                "exec": 37480321
+              },
+              "supervisor": 37042118,
+              "serialSha256": "b654d3bd32ec89c3138da97d33af7cbf17923860b698602fd6ed884c42266f97",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-f587415aeb064fd4/serial.log",
+              "phases": [
+                1.9683333333333333,
+                47.81666666666667,
+                0.22766666666666666,
+                7.337666666666666,
+                1.702,
+                2.7186666666666666,
+                86.041,
+                0.224,
+                0.4583333333333333
+              ],
+              "ms": 148.49433333333334,
+              "preMs": 49.785,
+              "osMs": 98.70933333333333
+            },
+            {
+              "start": 37132766,
+              "kernel": 37282132,
+              "end": 37578511,
+              "harts": 4,
+              "job": "boot-meles-uboot-cbc3b9fb315e4231",
+              "stages": {
+                "start": 37282812,
+                "rest": 37304777,
+                "smp": 37309873,
+                "basic": 37318001,
+                "drivers": 37576575,
+                "exec": 37577139
+              },
+              "supervisor": 37138672,
+              "serialSha256": "4fe81d4cd480aaba5dd38aa431c23365e73ef5a792ac28d86e5772ceedde0a7a",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-cbc3b9fb315e4231/serial.log",
+              "phases": [
+                1.9686666666666666,
+                47.82,
+                0.22666666666666666,
+                7.321666666666666,
+                1.6986666666666668,
+                2.7093333333333334,
+                86.19133333333333,
+                0.188,
+                0.4573333333333333
+              ],
+              "ms": 148.58166666666668,
+              "preMs": 49.788666666666664,
+              "osMs": 98.793
+            },
+            {
+              "start": 36714034,
+              "kernel": 36863394,
+              "end": 37158715,
+              "harts": 4,
+              "job": "boot-meles-uboot-4bb7f7f9c5b140d3",
+              "stages": {
+                "start": 36864063,
+                "rest": 36886210,
+                "smp": 36891305,
+                "basic": 36899428,
+                "drivers": 37156644,
+                "exec": 37157213
+              },
+              "supervisor": 36719942,
+              "serialSha256": "cd2b93b8589313099e90f91ca6ad40ee0ba51592dd168661d1738851f5f5f487",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-4bb7f7f9c5b140d3/serial.log",
+              "phases": [
+                1.9693333333333334,
+                47.81733333333333,
+                0.223,
+                7.382333333333333,
+                1.6983333333333333,
+                2.707666666666667,
+                85.73866666666666,
+                0.18966666666666668,
+                0.5006666666666667
+              ],
+              "ms": 148.227,
+              "preMs": 49.78666666666667,
+              "osMs": 98.44033333333333
+            },
+            {
+              "start": 36684941,
+              "kernel": 36834274,
+              "end": 37129937,
+              "harts": 4,
+              "job": "boot-meles-uboot-e4e3a6c0fa4c4b2c",
+              "stages": {
+                "start": 36834954,
+                "rest": 36856938,
+                "smp": 36862035,
+                "basic": 36870167,
+                "drivers": 37127889,
+                "exec": 37128550
+              },
+              "supervisor": 36690843,
+              "serialSha256": "4ec81e2569469ed2048e4d1662e0a23e6726a324da33dc79e9d373c31470c77e",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-e4e3a6c0fa4c4b2c/serial.log",
+              "phases": [
+                1.9673333333333334,
+                47.81033333333333,
+                0.22666666666666666,
+                7.328,
+                1.699,
+                2.7106666666666666,
+                85.90733333333333,
+                0.22033333333333333,
+                0.4623333333333333
+              ],
+              "ms": 148.332,
+              "preMs": 49.77766666666667,
+              "osMs": 98.55433333333333
+            },
+            {
+              "start": 37060374,
+              "kernel": 37209740,
+              "end": 37505804,
+              "harts": 4,
+              "job": "boot-meles-uboot-54f80a53a8654dfa",
+              "stages": {
+                "start": 37210426,
+                "rest": 37232469,
+                "smp": 37237550,
+                "basic": 37245625,
+                "drivers": 37503764,
+                "exec": 37504427
+              },
+              "supervisor": 37066273,
+              "serialSha256": "a41d047c0b8fa564b98f7425009d74600d8350f84adb51a9ab2666f5026d1622",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-54f80a53a8654dfa/serial.log",
+              "phases": [
+                1.9663333333333333,
+                47.82233333333333,
+                0.22866666666666666,
+                7.347666666666667,
+                1.6936666666666667,
+                2.691666666666667,
+                86.04633333333334,
+                0.221,
+                0.459
+              ],
+              "ms": 148.47666666666666,
+              "preMs": 49.788666666666664,
+              "osMs": 98.688
+            },
+            {
+              "start": 36691291,
+              "kernel": 36840596,
+              "end": 37135140,
+              "harts": 4,
+              "job": "boot-meles-uboot-7bded5ed40cf49de",
+              "stages": {
+                "start": 36841266,
+                "rest": 36863337,
+                "smp": 36868408,
+                "basic": 36876546,
+                "drivers": 37132619,
+                "exec": 37133540
+              },
+              "supervisor": 36697152,
+              "serialSha256": "69cb22a732ab7168d86f6104ae44c827d8646de5d3ec09a23191fc318ee184aa",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-7bded5ed40cf49de/serial.log",
+              "phases": [
+                1.9536666666666667,
+                47.81466666666667,
+                0.22333333333333333,
+                7.357,
+                1.6903333333333332,
+                2.712666666666667,
+                85.35766666666666,
+                0.307,
+                0.5333333333333333
+              ],
+              "ms": 147.94966666666667,
+              "preMs": 49.76833333333333,
+              "osMs": 98.18133333333333
+            },
+            {
+              "start": 160133226,
+              "kernel": 160282843,
+              "end": 160579072,
+              "harts": 4,
+              "job": "boot-meles-uboot-facb7f7c92544f8a",
+              "stages": {
+                "start": 160283528,
+                "rest": 160305682,
+                "smp": 160310810,
+                "basic": 160318905,
+                "drivers": 160577013,
+                "exec": 160577686
+              },
+              "supervisor": 160139109,
+              "serialSha256": "158fb5bcaddb3abd2f4c0095cf3b6dc69686038e1e794108fdef287cab3a87ad",
+              "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-facb7f7c92544f8a/serial.log",
+              "phases": [
+                1.961,
+                47.91133333333333,
+                0.22833333333333333,
+                7.384666666666667,
+                1.7093333333333334,
+                2.6983333333333333,
+                86.036,
+                0.22433333333333333,
+                0.462
+              ],
+              "ms": 148.61533333333333,
+              "preMs": 49.87233333333333,
+              "osMs": 98.743
+            }
+          ],
+          "stats": {
+            "min": 147.62066666666666,
+            "median": 148.40433333333334,
+            "mean": 148.3229,
+            "p95": 148.63348333333334,
+            "max": 148.64833333333334,
+            "preMs": 49.78533333333333,
+            "osMs": 98.62116666666667
+          },
+          "profile": "b2b3d8a1f2042675e61d4de39780862b71f7b97b33f46fd31f7e3a73def5f4f3",
+          "openSbi": {
+            "samples": [
+              {
+                "start": 200760897,
+                "kernel": 200914145,
+                "end": 201273341,
+                "harts": 4,
+                "job": "boot-meles-uboot-ee428fa2fddc4f9e",
+                "stages": {
+                  "start": 200914871,
+                  "rest": 200937221,
+                  "smp": 200942271,
+                  "basic": 200951468,
+                  "drivers": 201270607,
+                  "exec": 201271517
+                },
+                "supervisor": 200770333,
+                "serialSha256": "388566b60c572abb0071dfe99281143b61e6603bf99d5e8d721854bfe47ac58b",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-ee428fa2fddc4f9e/serial.log",
+                "phases": [
+                  3.1453333333333333,
+                  47.937333333333335,
+                  0.242,
+                  7.45,
+                  1.6833333333333333,
+                  3.0656666666666665,
+                  106.37966666666667,
+                  0.30333333333333334,
+                  0.608
+                ],
+                "ms": 170.81466666666665,
+                "preMs": 51.08266666666667,
+                "osMs": 119.732
+              },
+              {
+                "start": 37009217,
+                "kernel": 37162187,
+                "end": 37520375,
+                "harts": 4,
+                "job": "boot-meles-uboot-b20f3b14d0274c7b",
+                "stages": {
+                  "start": 37162916,
+                  "rest": 37185274,
+                  "smp": 37190351,
+                  "basic": 37199552,
+                  "drivers": 37518103,
+                  "exec": 37518668
+                },
+                "supervisor": 37018630,
+                "serialSha256": "97dc18beeda850da45241ef0a08347d68f96284b26eaa4577994a8e4df75ce0e",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-b20f3b14d0274c7b/serial.log",
+                "phases": [
+                  3.1376666666666666,
+                  47.852333333333334,
+                  0.243,
+                  7.4526666666666666,
+                  1.6923333333333332,
+                  3.067,
+                  106.18366666666667,
+                  0.18833333333333332,
+                  0.569
+                ],
+                "ms": 170.386,
+                "preMs": 50.99,
+                "osMs": 119.396
+              },
+              {
+                "start": 37073429,
+                "kernel": 37226386,
+                "end": 37585339,
+                "harts": 4,
+                "job": "boot-meles-uboot-c7aa0317c77f40b5",
+                "stages": {
+                  "start": 37227113,
+                  "rest": 37249472,
+                  "smp": 37254538,
+                  "basic": 37263726,
+                  "drivers": 37583043,
+                  "exec": 37583606
+                },
+                "supervisor": 37082817,
+                "serialSha256": "595224a8034c7154bf66c64b0ed9d58b8cb388b950f8ce1d02ad458bacff346e",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-c7aa0317c77f40b5/serial.log",
+                "phases": [
+                  3.1293333333333333,
+                  47.85633333333333,
+                  0.24233333333333335,
+                  7.453,
+                  1.6886666666666668,
+                  3.062666666666667,
+                  106.439,
+                  0.18766666666666668,
+                  0.5776666666666667
+                ],
+                "ms": 170.63666666666666,
+                "preMs": 50.98566666666667,
+                "osMs": 119.651
+              },
+              {
+                "start": 36892372,
+                "kernel": 37045387,
+                "end": 37405891,
+                "harts": 4,
+                "job": "boot-meles-uboot-d767f5e5af9f4883",
+                "stages": {
+                  "start": 37046117,
+                  "rest": 37068614,
+                  "smp": 37073666,
+                  "basic": 37082869,
+                  "drivers": 37403194,
+                  "exec": 37404425
+                },
+                "supervisor": 36901789,
+                "serialSha256": "c703da5bf62817c0a03e812ab629070fbcf2d61fca1661f5cfd5a3222db20dcb",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-d767f5e5af9f4883/serial.log",
+                "phases": [
+                  3.139,
+                  47.866,
+                  0.24333333333333335,
+                  7.499,
+                  1.684,
+                  3.0676666666666668,
+                  106.775,
+                  0.4103333333333333,
+                  0.4886666666666667
+                ],
+                "ms": 171.173,
+                "preMs": 51.005,
+                "osMs": 120.168
+              },
+              {
+                "start": 36912429,
+                "kernel": 37065400,
+                "end": 37424080,
+                "harts": 4,
+                "job": "boot-meles-uboot-b2be77513c06403f",
+                "stages": {
+                  "start": 37066144,
+                  "rest": 37088570,
+                  "smp": 37093648,
+                  "basic": 37102830,
+                  "drivers": 37421769,
+                  "exec": 37422335
+                },
+                "supervisor": 36921830,
+                "serialSha256": "4325265145faf83d0667a3a3d70aade9fb65f6d3194394a4e372e3b7ee164208",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-b2be77513c06403f/serial.log",
+                "phases": [
+                  3.1336666666666666,
+                  47.85666666666667,
+                  0.248,
+                  7.475333333333333,
+                  1.6926666666666668,
+                  3.0606666666666666,
+                  106.313,
+                  0.18866666666666668,
+                  0.5816666666666667
+                ],
+                "ms": 170.55033333333333,
+                "preMs": 50.99033333333333,
+                "osMs": 119.56
+              },
+              {
+                "start": 37091187,
+                "kernel": 37244203,
+                "end": 37603258,
+                "harts": 4,
+                "job": "boot-meles-uboot-1ab1684185d64417",
+                "stages": {
+                  "start": 37244927,
+                  "rest": 37267290,
+                  "smp": 37272299,
+                  "basic": 37281515,
+                  "drivers": 37600520,
+                  "exec": 37601444
+                },
+                "supervisor": 37100621,
+                "serialSha256": "371a03925177fdfe53055e56736ed5d93310d475a91df3d3c9dfeb84e09da4f4",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-1ab1684185d64417/serial.log",
+                "phases": [
+                  3.1446666666666667,
+                  47.86066666666667,
+                  0.24133333333333334,
+                  7.4543333333333335,
+                  1.6696666666666666,
+                  3.072,
+                  106.335,
+                  0.308,
+                  0.6046666666666667
+                ],
+                "ms": 170.69033333333334,
+                "preMs": 51.00533333333333,
+                "osMs": 119.685
+              },
+              {
+                "start": 37024948,
+                "kernel": 37177953,
+                "end": 37535371,
+                "harts": 4,
+                "job": "boot-meles-uboot-085e9a35999a4831",
+                "stages": {
+                  "start": 37178684,
+                  "rest": 37201125,
+                  "smp": 37206199,
+                  "basic": 37215361,
+                  "drivers": 37533451,
+                  "exec": 37534013
+                },
+                "supervisor": 37034363,
+                "serialSha256": "b071293644fd7f5eceb24802343004649758966ea4ab6b6d4640567e964fb345",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-085e9a35999a4831/serial.log",
+                "phases": [
+                  3.138333333333333,
+                  47.86333333333334,
+                  0.24366666666666667,
+                  7.480333333333333,
+                  1.6913333333333334,
+                  3.054,
+                  106.03,
+                  0.18733333333333332,
+                  0.45266666666666666
+                ],
+                "ms": 170.141,
+                "preMs": 51.001666666666665,
+                "osMs": 119.13933333333334
+              },
+              {
+                "start": 36909401,
+                "kernel": 37062405,
+                "end": 37419043,
+                "harts": 4,
+                "job": "boot-meles-uboot-8c52bb465cbd49c5",
+                "stages": {
+                  "start": 37063132,
+                  "rest": 37085518,
+                  "smp": 37090580,
+                  "basic": 37099753,
+                  "drivers": 37417127,
+                  "exec": 37417687
+                },
+                "supervisor": 36918790,
+                "serialSha256": "f39457ddfbb4f309366e5c66f109bc36ee25c829220d8a888910c58d2a39731c",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-8c52bb465cbd49c5/serial.log",
+                "phases": [
+                  3.1296666666666666,
+                  47.87166666666667,
+                  0.24233333333333335,
+                  7.462,
+                  1.6873333333333334,
+                  3.0576666666666665,
+                  105.79133333333333,
+                  0.18666666666666668,
+                  0.452
+                ],
+                "ms": 169.88066666666666,
+                "preMs": 51.001333333333335,
+                "osMs": 118.87933333333334
+              },
+              {
+                "start": 37079482,
+                "kernel": 37232468,
+                "end": 37591388,
+                "harts": 4,
+                "job": "boot-meles-uboot-15d6ff38cc5a40cd",
+                "stages": {
+                  "start": 37233204,
+                  "rest": 37255643,
+                  "smp": 37260694,
+                  "basic": 37269897,
+                  "drivers": 37589099,
+                  "exec": 37589661
+                },
+                "supervisor": 37088894,
+                "serialSha256": "e148aa64ad40908f1402f4bf6dfe1c82e3eb1ea8532c044d3a98b305b2dffbfa",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-15d6ff38cc5a40cd/serial.log",
+                "phases": [
+                  3.1373333333333333,
+                  47.858,
+                  0.24533333333333332,
+                  7.479666666666667,
+                  1.6836666666666666,
+                  3.0676666666666668,
+                  106.40066666666667,
+                  0.18733333333333332,
+                  0.5756666666666667
+                ],
+                "ms": 170.63533333333334,
+                "preMs": 50.995333333333335,
+                "osMs": 119.64
+              },
+              {
+                "start": 41413786,
+                "kernel": 41566775,
+                "end": 41924411,
+                "harts": 4,
+                "job": "boot-meles-uboot-eb38f0784bdd4457",
+                "stages": {
+                  "start": 41567513,
+                  "rest": 41589918,
+                  "smp": 41595011,
+                  "basic": 41604166,
+                  "drivers": 41922478,
+                  "exec": 41923036
+                },
+                "supervisor": 41423192,
+                "serialSha256": "d88e19f8aaa1b544ebe37385701469a07afbfaa54e552e211e66a6ef25d45faa",
+                "serialUrl": "https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/boot-meles-uboot-eb38f0784bdd4457/serial.log",
+                "phases": [
+                  3.1353333333333335,
+                  47.861,
+                  0.246,
+                  7.468333333333334,
+                  1.6976666666666667,
+                  3.0516666666666667,
+                  106.104,
+                  0.186,
+                  0.4583333333333333
+                ],
+                "ms": 170.20833333333334,
+                "preMs": 50.99633333333333,
+                "osMs": 119.212
+              }
+            ],
+            "stats": {
+              "min": 169.88066666666666,
+              "median": 170.59283333333332,
+              "mean": 170.51163333333335,
+              "p95": 171.01175,
+              "max": 171.173,
+              "preMs": 50.99883333333334,
+              "osMs": 119.6
+            },
+            "sha256": {
+              "bios": "3d97b7538922f86a333c5007a45e20ab96ac550bd8248d65dd0ff433502b01c5",
+              "kernel": "fbfae78977dbbbf4ee8098a6dbf0f4bc55d67aeaf15c57a6b4bcf9ddbdf77431",
+              "dtb": "53c0f60c901c59abdaa49ff43692bc0afb5b277a2ee80997ea0c7a3123278901"
+            },
+            "profile": "b2b3d8a1f2042675e61d4de39780862b71f7b97b33f46fd31f7e3a73def5f4f3",
+            "owner": "riscv-software-src",
+            "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
+          },
+          "date": "2026-12-29",
+          "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
+          "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
+          "buildUrl": null,
+          "finishedAt": "2026-12-29T23:22:46+08:00",
+          "status": "ok",
+          "source": "ci1",
+          "uboot": "f6e8f09ed39347359ebddd983b96993c78b4ec7d",
+          "history": [
+            {
+              "date": "2026-12-29",
+              "profile": "b2b3d8a1f2042675e61d4de39780862b71f7b97b33f46fd31f7e3a73def5f4f3",
+              "median": 148.40433333333334,
+              "p95": 148.63348333333334,
               "runs": 10
             }
           ]
@@ -13671,7 +15051,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -13685,7 +15065,8 @@
               "p95": 7096.79269,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         }
       }
     },
@@ -14387,7 +15768,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -14401,7 +15782,8 @@
               "p95": 58.72952708333334,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "f101-rv32": {
           "config": "7060a0216e341e4991d871c8c37dd26c37ce2606376acbc7e81236651966e18e",
@@ -15089,7 +16471,7 @@
             "owner": "riscv-software-src",
             "commit": "e5b92d32a4c27ffa608353134e29a30291128218"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -15103,7 +16485,8 @@
               "p95": 57.5487875,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         },
         "v821": {
           "config": "582b6306ed0c6b11423d2850571c1cc7b7685aa9778244a14ef6d7ae0fdd9d0e",
@@ -15791,7 +17174,7 @@
             "owner": "riscv-software-src",
             "commit": "10acbbc15b36708edd9db751bd6753a024759201"
           },
-          "finishedAt": "2026-12-29T19:59:07+08:00",
+          "finishedAt": "2026-12-29T23:22:46+08:00",
           "date": "2026-12-29",
           "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
           "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
@@ -15805,7 +17188,8 @@
               "p95": 42.6552025,
               "runs": 10
             }
-          ]
+          ],
+          "firstPublishedAt": "2026-12-29T19:59:07+08:00"
         }
       }
     }
@@ -15814,7 +17198,7 @@
     "d1-uboot",
     "d1-syterkit"
   ],
-  "finishedAt": "2026-12-29T19:59:07+08:00",
+  "finishedAt": "2026-12-29T23:22:46+08:00",
   "date": "2026-12-29",
   "rustsbi": "b5d87aa62ee93f438a6f70d21c7779301f04a907",
   "linux": "19af183557d96c176fa37cbb3788a089c1129dfd",
