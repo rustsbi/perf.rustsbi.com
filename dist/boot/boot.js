@@ -10,7 +10,7 @@ const machines = {
   k3: 'SpacemiT K3', k1: 'SpacemiT K1', d1: '全志 D1', 'f101-rv32': '全志 F101 RV32', f101: '全志 F101 RV64', v821: '全志 V821',
   k230: '嘉楠 K230', eic7700x: 'ESWIN EIC7700X', virt: 'QEMU virt 模拟器',
 };
-const labels = { sbi: 'SBI', uboot: 'U-Boot proper', edk2: 'EDK2', linux: 'Linux', asterinas: 'Asterinas' };
+const labels = { syterkit:'SyterKit', sbi: 'SBI', uboot: 'U-Boot proper', edk2: 'EDK2', linux: 'Linux', asterinas: 'Asterinas' };
 const mode = { power: '断电冷启动', reset: '复位启动', emulator: '新建虚拟机' };
 const ms = n => format(n) + ' ms';
 const nameOf = key => labels[key] || key;
@@ -41,7 +41,7 @@ function logs(data) {
     group.samples.forEach((s,index) => {
       const tr = body.insertRow();
       [index + 1, format(s.preMs), format(s.osMs), format(s.ms)].forEach(v => tr.append(make('td', v)));
-      tr.insertCell().append(logAction(s,index+1));
+      tr.insertCell().append(logAction(s,index+1,label));
       tr.append(make('td', s.job || 'QEMU virt'));
     });
     wrap.append(table);
@@ -56,8 +56,10 @@ function detail(test, id) {
   empty.hidden = !el('detail').hidden;
   if (!empty.hidden) {
     const virt = test.results.virt;
-    empty.replaceChildren(make('span', '该路径暂无可展示的实板数据。'));
-    if (test.component === 'edk2') empty.append('当前 EDK2 镜像适用于 QEMU virt。');
+    empty.replaceChildren(make('h2',title(test)));
+    empty.append(make('p', test.component === 'edk2'
+      ? '当前 EDK2 镜像仅适用于 QEMU virt，实板尚未支持这条路径。'
+      : '这条路径暂时没有完整的实板记录。'));
     if (virt?.samples) {
       const link = make('a','查看 QEMU virt 模拟器实测');
       link.href = addr(test.component + '-' + test.system, 'virt');
@@ -66,13 +68,20 @@ function detail(test, id) {
     return;
   }
   const {samples,history: days} = data;
+  el('stamp').dateTime = data.date;
+  el('stamp').textContent = (data.status === 'stale' ? '上次有效 · ' : '') +
+    new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Shanghai'}).format(new Date(data.date));
+  el('api-note').hidden = id === 'virt';
   el('name').textContent = machines[id] || id;
-  el('measure').textContent = (data.status === 'stale' ? data.date + ' · 上次有效 · ' : '') +
-    [mode[data.mode], '每种固件 ' + samples.length + ' 次', samples[0].harts + ' hart', data.hz / 1e6 + ' MHz'].join(' · ');
+  el('name').classList.toggle('long-name', el('name').textContent.length > 12);
+  el('measure').textContent = mode[data.mode] + ' · 各 ' + samples.length + ' 次' +
+    (data.serialMode === 'quiet' ? '' : ' · 保留启动日志');
   const hasSpl = id === 'virt' && test.component === 'uboot' && samples.every(s => s.spl > 0);
   el('spl-option').hidden = !hasSpl;
   el('spl').checked = false;
   const sequence = ['RustSBI / OpenSBI'];
+  const syter = test.component === 'syterkit';
+  if (syter) sequence.unshift('SyterKit（内存加载）');
   if (test.component === 'uboot') sequence.push('U-Boot proper（S 模式）');
   if (test.component === 'edk2') sequence.push('EDK2 SEC', 'DXE', 'BDS', 'Linux EFI stub');
   sequence.push(nameOf(test.system),'PID 1');
@@ -83,10 +92,10 @@ function detail(test, id) {
     const before = hasSpl ? (spl ? 'QEMU MROM' : 'QEMU MROM → U-Boot SPL') : early[id];
     const chainText = (spl ? ['U-Boot SPL',...sequence] : sequence).join(' → ');
     chain.replaceChildren();
-    for (const [label,value] of [['前级 · 计时外',before], ['计时区间',chainText]]) {
+    for (const [label,value] of [['未计时',before], ['计时',chainText]]) {
       if (value) chain.append(make('span',label),make('span',value));
     }
-    el('meta').textContent = (spl ? 'SPL' : 'SBI') + ' 入口至 PID 1';
+    el('meta').textContent = (spl ? 'SPL' : syter ? 'SyterKit' : 'SBI') + ' 入口至 PID 1';
     chart(source, test.component, spl);
     logs(source);
   };
@@ -99,6 +108,12 @@ function detail(test, id) {
     dd.append(content);
     el('versions').append(make('dt', label), dd);
   };
+  field('平台', (machines[id] || id) + ' · ' + samples[0].harts + ' hart · ' + data.hz/1e6 + ' MHz');
+  field('串口输出', data.serialMode === 'quiet' ? 'SBI 与 Linux 诊断已关闭。计时结束后输出时间戳。' : '保留启动日志');
+  if (data.syterkit) {
+    field('SyterKit', data.syterkit, 'https://github.com/YuzukiHD/SyterKit/commit/' + data.syterkit);
+    field('加载程序 SHA256', data.loaderSha256);
+  }
   field('RustSBI', data.rustsbi, 'https://github.com/rustsbi/rustsbi/commit/' + data.rustsbi);
   const ref = data.openSbi;
   field('OpenSBI', ref.commit, 'https://github.com/' + ref.owner + '/opensbi/commit/' + ref.commit);
@@ -142,28 +157,26 @@ function render(scroll = false) {
   if ((requested && selected !== requested) || (query.has('test') && query.get('test') !== key)) {
     history.replaceState(null, '', addr(key, selected));
   }
-  el('route').textContent = title(test) + ' · 平台汇总';
-  el('groups').replaceChildren();
+  el('route').textContent = '各平台表现';
   el('paths').replaceChildren();
   for (const [k, item] of Object.entries(tests)) {
-    const link = make('a', title(item));
-    link.href = addr(k, selected !== 'virt' && item.results[selected]?.samples ? selected : null);
+    const link = make('a');
+    const compact = { 'sbi-linux':'直启 Linux', 'uboot-linux':'经 U-Boot', 'edk2-linux':'经 EDK2', 'syterkit-linux':'SyterKit' };
+    link.setAttribute('aria-label',title(item));
+    link.append(make('span',title(item),'wide'),make('span',compact[k] || title(item),'short'));
+    link.href = addr(k, item.results[selected]?.samples ? selected : null);
     if (k === key) link.setAttribute('aria-current', 'page');
-    el('groups').append(link.cloneNode(true));
     el('paths').append(link);
   }
-  const count = entries.filter(([,v]) => v.status === 'ok').length;
   const latest = report.date;
   const now = new Date(Date.now() + 8 * 3600000);
-  const due = new Date(now - 5 * 3600000).toISOString().slice(0,10);
+  const due = new Date(now - 8 * 3600000).toISOString().slice(0,10);
   const boards = new Set(hardware.filter(([,row]) => row.status === 'ok').map(([id]) => id.split('-')[0]));
   const configs = hardware.filter(([,row]) => row.status === 'ok').length;
-  el('stamp').textContent = latest + ' · 北京时间 · ' +
-    (boards.size ? boards.size + ' 块实板' + (configs > boards.size ? '（' + configs + ' 种配置）' : '')
-      : '暂无实板记录');
+  el('coverage').textContent = boards.size ? boards.size + ' 块实板' +
+    (configs > boards.size ? ' · ' + configs + ' 种硬件配置' : '') : '仅模拟器';
   const warnings = [];
   if (latest < due) warnings.push('尚未收到最新日报，当前展示 ' + latest + ' 的记录。');
-  if (count < entries.length) warnings.push('部分平台本轮缺测。标有日期的旧结果不计入本次统计。');
   el('status').hidden = warnings.length === 0;
   el('status').textContent = warnings.join(' ');
   el('platform').replaceChildren();
@@ -200,13 +213,15 @@ function render(scroll = false) {
       for (const n of [s.median,s.p95]) tr.append(make('td', format(n), 'number'));
       for (const [,ref] of series(data).slice(1)) {
         const td = make('td',null,'number');
-        td.append(ref ? change(s.median,ref.stats.median) : make('span','—','delta'));
+        td.append(make('span', tr.cells.length === 3 ? '相比 OpenSBI ' : '相比昨天 ', 'short'),
+          ref ? change(s.median,ref.stats.median) : make('span','—','delta'));
         tr.append(td);
       }
     }
     el('rows').append(tr);
   }
   detail(test, selected);
+  el('loading').hidden = true;
   el('results').hidden = false;
   if (scroll) {
     el('detail').tabIndex = -1;
@@ -214,14 +229,6 @@ function render(scroll = false) {
     el('detail').scrollIntoView({block:'start'});
   }
 }
-const toggle = el('sidebar-toggle');
-toggle.onclick = () => {
-  const collapsed = document.body.classList.toggle('sidebar-collapsed');
-  el('sidebar').hidden = collapsed;
-  toggle.setAttribute('aria-expanded', String(!collapsed));
-  toggle.title = collapsed ? '显示侧栏' : '隐藏侧栏';
-  toggle.setAttribute('aria-label', toggle.title);
-};
 try {
   const response = await fetch('./data.json', {cache:'no-cache'});
   if (!response.ok) throw new Error('缺少日报');
@@ -229,11 +236,12 @@ try {
   if (report.kind !== 'boot' || report.schemaVersion !== 2) throw new Error('未知的数据格式');
   if (buildLink(report.buildUrl)) {
     el('build').href = report.buildUrl;
-    el('build').textContent = 'CNB 构建日志';
+    el('build').hidden = false;
   }
   render();
   window.addEventListener('popstate', () => render());
 } catch (error) {
-  el('stamp').textContent = '暂时无法载入启动记录，请稍后重试。';
+  el('loading').hidden = false;
+  el('loading').textContent = '暂时无法载入启动记录，请稍后重试。';
   console.error(error);
 }

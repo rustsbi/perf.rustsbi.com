@@ -60,10 +60,10 @@ CNB 每天北京时间 03:15 运行，也可手动触发 web_trigger_d1_board。
 
 ## 系统启动耗时
 
-[系统启动耗时](https://perf.rustsbi.com/boot/)按启动组件和目标系统的组合选择测试项。三条路径均从 RustSBI 或 OpenSBI 镜像入口计到 Linux PID 1 第一条用户态指令。可选择直启、经 U-Boot proper 或经 EDK2。默认优先 K3 等实板，QEMU 需要主动选择。每种实现分开做十次，在同一张图查看 RustSBI、OpenSBI 和昨天的 RustSBI。中位数与 P95 均按总耗时排序，各阶段使用同一对样本和权重插值。按未取整的分位数计算相比 OpenSBI 和昨天的百分比。仅使用前一北京自然日同配置的实测样本。
+[系统启动耗时](https://perf.rustsbi.com/boot/)按启动组件和目标系统的组合选择测试项。直启、经 U-Boot proper 和经 EDK2 均从 RustSBI 或 OpenSBI 入口计到 Linux PID 1 第一条用户态指令。全志 D1、F101 两种位宽和 V821 另有 SyterKit → SBI → Linux，从 RAM 中的 SyterKit 程序开始，计入加载 SBI 的时间，不含 ROM 和 DDR 训练。默认优先 K3 等实板，QEMU 需要主动选择。两种实现交替运行，各做十次，在同一张图查看 RustSBI、OpenSBI 和昨天的 RustSBI。中位数与 P95 均按总耗时排序，各阶段使用同一对样本和权重插值。按未取整的分位数计算相比 OpenSBI 和昨天的百分比。仅使用前一北京自然日同配置的实测样本。
 
 实板单独列出已识别的前级，包括部分板卡的 U-Boot SPL。板载加载器包含交互与上传，缺少同一计数器的 SPL 入口与出口，故只显示启动顺序。QEMU 的 U-Boot 路径还可切换到 SPL 入口重新计算总耗时和分段。EDK2 路径单独记录 SEC、DXE、BDS 与 Linux EFI stub。详见[计时程序](https://cnb.cool/rustsbi/rustsbi/-/tree/cnb-ci/.cnb/boot)。
 
 [完整日报](https://perf.rustsbi.com/boot/data.json)包含计数器原值、计时频率、当前统计和最近 30 次有效记录。实板样本的 `serialUrl` 需要 CI1 项目授权，页面生成使用本地环境变量 `CI_TOKEN` 的下载命令。QEMU 日志按原始 SHA256 归档，可直接下载。页面不接收令牌。
 
-CNB 每天北京时间 00:05 启动独立测量。Pages 同步 `perf-boot-results/latest.json` 时，会运行 `python3 .github/scripts/boot_report.py dist/boot/data.json` 复核数据。无效快照不会覆盖本站记录。实板使用精简测试镜像，结果不包含上电到固件入口以及 PID 1 后的服务初始化。
+CNB 每天北京时间 00:05 启动独立测量。Pages 同步 `perf-boot-results/latest.json` 时，会运行 `python3 .github/scripts/boot_report.py dist/boot/data.json` 复核数据。无效快照不会覆盖本站记录。实板使用精简测试镜像，关闭 SBI 自身诊断和 Linux 控制台，保留 U-Boot 和 EDK2 自身输出。上电到被测组件入口及 PID 1 后的服务初始化不计时。

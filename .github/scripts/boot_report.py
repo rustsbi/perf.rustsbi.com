@@ -16,7 +16,8 @@ STAGES = ('start', 'rest', 'smp', 'basic', 'drivers', 'exec')
 DIGEST = re.compile('[0-9a-f]{64}')
 COMMIT = re.compile('[0-9a-f]{40}')
 RUNS = 10
-HANDOFF = {'sbi': (), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}
+SYTER_BOARDS = {'d1', 'f101', 'f101-rv32', 'v821'}
+HANDOFF = {'sbi': (), 'syterkit': ('sbi',), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}
 # Counter rate in MHz and online hart count for each CI configuration.
 PLATFORMS = {'virt': (10, 4), 'k1': (24, 8), 'k3': (24, 16), 'eic7700x': (1, 4),
              'k230': (27, 1), 'd1': (24, 1), 'f101': (24, 1), 'f101-rv32': (24, 1),
@@ -80,6 +81,9 @@ def check_sample(sample, component, machine, hz):
     require(isinstance(stages, dict) and set(stages) == set(STAGES))
     require(type(sample['harts']) is int and sample['harts'] == PLATFORMS[machine][1])
     handoff = HANDOFF[component]
+    require(('sbi' in sample) == (component == 'syterkit'))
+    if component == 'syterkit':
+        require(sample['sbi'] != 0)
     ticks = [sample['start'], *(sample[k] for k in handoff), sample['kernel'],
              *(stages[k] for k in STAGES), sample['end']]
     require(all(type(t) is int and 0 <= t < 2**32 for t in ticks) and ticks[0])
@@ -120,7 +124,7 @@ def check_log(sample, machine, component, impl, date, index, jobs):
         expected = f'{ARCHIVE}/{date}/virt-{component}-{impl}-{index:02d}-{digest}.log.gz'
     else:
         job = sample['job']
-        suffix = '(?:-uboot)?' if component == 'uboot' else ''
+        suffix = '(?:-uboot)?' if component == 'uboot' else '-syterkit' if component == 'syterkit' else ''
         require(job not in jobs and re.fullmatch(f'boot-{re.escape(machine)}{suffix}-[0-9a-f]{{16}}', job))
         jobs.add(job)
         expected = f'{JOBS}/{job}/serial.log'
@@ -164,12 +168,20 @@ def check_batch(batch, entry, machine, component, impl, day, jobs):
                     mode=entry['mode'], qemu=entry.get('qemu'), config=entry.get('config'),
                     images={k: v for k, v in hashes.items() if k not in ('bios', 'original', 'fit')},
                     boundaries=HANDOFF[component] + STAGES, harts=PLATFORMS[machine][1])
+    if 'serialMode' in entry:
+        require(entry['serialMode'] == 'quiet')
+        identity['serialMode'] = entry['serialMode']
+    if component == 'syterkit':
+        require(COMMIT.fullmatch(entry['syterkit']) and DIGEST.fullmatch(entry['loaderSha256']))
+        identity.update(syterkit=entry['syterkit'], loaderSha256=entry['loaderSha256'])
     profile = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     require(profile == batch['profile'] == entry['profile'])
     samples = batch['samples']
     require(isinstance(samples, list) and len(samples) == RUNS)
     values = []
     for index, sample in enumerate(samples, 1):
+        if machine == 'virt' and entry.get('serialMode') == 'quiet':
+            require(sample['sbiId'] == ('0x4' if impl == 'rustsbi' else '0x1'))
         values.append(check_sample(sample, component, machine, entry['hz']))
         check_log(sample, machine, component, impl, day, index, jobs)
     totals = [v['ms'] for v in values]
@@ -226,7 +238,9 @@ def verify(data, now=None):
     try:
         require(data['kind'] == 'boot' and type(data['schemaVersion']) is int and data['schemaVersion'] == 2)
         require(COMMIT.fullmatch(data['rustsbi']) and COMMIT.fullmatch(data['linux']))
-        require(data['tests'].keys() == {c + '-linux' for c in HANDOFF})
+        routes = {c + '-linux' for c in HANDOFF}
+        # Continue accepting the previous public three-path snapshots.
+        require(data['tests'].keys() in (routes, routes - {'syterkit-linux'}))
         finished = timestamp(data)
         require(finished <= (now or dt.datetime.now(dt.timezone.utc)) + CLOCK_SKEW)
         jobs = set()
@@ -235,9 +249,14 @@ def verify(data, now=None):
             component = item['component']
             require(name == component + '-linux' and item['system'] == 'linux')
             path = ['sbi', 'linux'] if component == 'sbi' else ['sbi', component, 'linux']
+            if component == 'syterkit':
+                path = ['syterkit', 'sbi', 'linux']
+                require(item['results'].keys() == SYTER_BOARDS)
             require(item['path'] == path and item['results'])
             for machine, entry in item['results'].items():
                 require(machine in PLATFORMS and (component != 'edk2' or machine == 'virt'))
+                if 'syterkit-linux' in data['tests'] and entry['status'] != 'missing':
+                    require(entry.get('serialMode') == 'quiet')
                 check_entry(entry, machine, component, data, finished, jobs)
                 if entry['status'] != 'ok':
                     failures.append(machine if component == 'sbi' and machine != 'virt' else f'{machine}-{component}')

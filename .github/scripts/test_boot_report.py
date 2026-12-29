@@ -21,8 +21,9 @@ STAGES = ('start', 'rest', 'smp', 'basic', 'drivers', 'exec')
 
 def entry(component, machine, day=DAY, stamp=STAMP):
     """Ten samples per group, a wrapping physical clock and a Beijing day boundary."""
-    handoff = {'sbi': (), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}[component]
+    handoff = {'sbi': (), 'syterkit': ('sbi',), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}[component]
     mode, mhz, harts = {'virt': ('emulator', 10, 4), 'k3': ('power', 24, 16),
+                        'd1': ('reset', 24, 1), 'f101': ('reset', 24, 1), 'v821': ('power', 40, 1),
                         'f101-rv32': ('reset', 24, 1)}[machine]
     images = dict(kernel=HASH, dtb='d' * 64)
     if machine == 'virt':
@@ -35,6 +36,9 @@ def entry(component, machine, day=DAY, stamp=STAMP):
                     harts=harts, mode=mode, images=images, boundaries=handoff + STAGES,
                     config=None if machine == 'virt' else HASH,
                     qemu='QEMU test fixture' if machine == 'virt' else None)
+    identity.update(serialMode='quiet')
+    if component == 'syterkit':
+        identity.update(syterkit='a'*40, loaderSha256='b'*64)
     profile = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
 
     def batch(impl, date, number):
@@ -57,7 +61,7 @@ def entry(component, machine, day=DAY, stamp=STAMP):
                           preMs=pre, osMs=7, ms=pre + 7, serialSha256=HASH)
             sample.update(zip(handoff, ticks))
             if machine == 'virt':
-                sample.update(fw=first, fwByHart=[first + 5, first, first + 10, first + 15],
+                sample.update(sbiId='0x4' if impl == 'rustsbi' else '0x1', fw=first, fwByHart=[first + 5, first, first + 10, first + 15],
                               bootHart=0, nextAddress='0x20000000' if component == 'edk2' else '0x80200000',
                               serialUrl=f'{ARCHIVE}/{date}/virt-{component}-{impl}-{i:02d}-{HASH}.log.gz')
                 if component == 'uboot':
@@ -71,7 +75,8 @@ def entry(component, machine, day=DAY, stamp=STAMP):
                     sample['qemuTrace'] = {k: dict(pc=pc, hart=0, virtualNs=t * 100 + 80)
                                            for k, (pc, t) in points.items()}
             else:
-                job = f'boot-{machine}-{number:01x}{i:015x}'
+                prefix = machine + ('-syterkit' if component == 'syterkit' else '')
+                job = f'boot-{prefix}-{number:01x}{i:015x}'
                 sample.update(job=job, serialUrl=f'{JOBS}/{job}/serial.log')
             samples.append(sample)
         offset = len(handoff) + extra
@@ -80,7 +85,9 @@ def entry(component, machine, day=DAY, stamp=STAMP):
         return dict(profile=profile, stats=stats, sha256=hashes, samples=samples)
 
     result = batch('rustsbi', day, 1)
-    result.update(status='ok', date=day, finishedAt=stamp, rustsbi=RUSTSBI, linux=LINUX,
+    if component == 'syterkit':
+        result.update(syterkit=identity['syterkit'], loaderSha256=identity['loaderSha256'])
+    result.update(status='ok', serialMode='quiet', date=day, finishedAt=stamp, rustsbi=RUSTSBI, linux=LINUX,
                   implementation='rustsbi', mode=mode, hz=identity['hz'])
     result['openSbi'] = dict(batch('opensbi', day, 2), owner='riscv-software-src', commit='4' * 40)
     if day == DAY:
@@ -103,6 +110,8 @@ def example():
         results = {'virt': entry(component, 'virt')}
         path = ['sbi', 'linux'] if component == 'sbi' else ['sbi', component, 'linux']
         tests[component + '-linux'] = dict(component=component, system='linux', path=path, results=results)
+    tests['syterkit-linux'] = dict(component='syterkit', system='linux', path=['syterkit','sbi','linux'],
+                                   results={k: entry('syterkit', k) for k in ('d1','f101','f101-rv32','v821')})
     tests['sbi-linux']['results']['f101-rv32'] = entry('sbi', 'f101-rv32')
     tests['uboot-linux']['results']['k3'] = entry('uboot', 'k3')
     return dict(kind='boot', schemaVersion=2, date=DAY, rustsbi=RUSTSBI, linux=LINUX,
@@ -110,6 +119,27 @@ def example():
 
 
 class BootReportTest(unittest.TestCase):
+    def test_syterkit_is_first_and_uses_the_same_loader(self):
+        for key, value in [('loaderSha256','3'*64), ('serialMode', 'verbose'), ('syterkit','3'*40)]:
+            report = example()
+            report['tests']['syterkit-linux']['results']['d1'][key] = value
+            with self.assertRaises(ValueError):
+                verify(report,NOW)
+        for key in ('sbi','start'):
+            report = example()
+            report['tests']['syterkit-linux']['results']['f101']['samples'][0][key]=0
+            with self.assertRaises(ValueError):
+                verify(report,NOW)
+        for key in ('path','results'):
+            report = example()
+            item = report['tests']['syterkit-linux']
+            if key == 'results':
+                del item[key]['v821']
+            else:
+                item[key] = ['sbi','syterkit','linux']
+            with self.assertRaises(ValueError):
+                verify(report,NOW)
+
     def test_wrap_and_clock_tolerance(self):
         self.assertEqual(verify(example(), NOW - dt.timedelta(minutes=10)), NOW)
         with self.assertRaises(ValueError):

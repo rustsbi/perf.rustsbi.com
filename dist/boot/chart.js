@@ -5,7 +5,7 @@ const make = (tag, text, className) => {
   if (className) n.className = className;
   return n;
 };
-const colors = ['#9572dd','#50a0de','#2b64c3','#25a89c','#e59839','#58b868','#d06e7a','#7554b3'];
+const colors = ['#9673de','#56bfeb','#347cdc','#20acb1','#f4a33b','#45b981','#e07473','#6261b7'];
 const decimals = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2, useGrouping:false});
 export const format = n => decimals.format(n);
 const ms = n => format(n) + ' ms';
@@ -13,17 +13,17 @@ const hardware = /^boot-[a-z0-9-]+-[0-9a-f]{16}$/;
 const archive = /^https:\/\/cnb\.cool\/rustsbi\/rustsbi\/-\/git\/raw\/perf-boot-results\/serial\/\d{4}-\d\d-\d\d\/virt-[a-z0-9-]+\.log\.gz$/;
 const api = 'https://rustsbi-huabei-ci1.rustsbi.com:44301/v1/jobs/';
 
-export function logAction(s, index, expanded = false) {
+export function logAction(s, index, group) {
   if (!s.job && archive.test(s.serialUrl)) {
     const link = make('a', '下载串口日志', 'log-button');
     link.href = s.serialUrl;
-    link.setAttribute('aria-label', '下载第 ' + index + ' 次启动日志');
+    link.setAttribute('aria-label', group + '，下载第 ' + index + ' 次启动日志');
     return link;
   }
   if (!hardware.test(s.job) || s.serialUrl !== api + s.job + '/serial.log') return make('span','—');
   const button = make('button', '复制下载命令', 'log-button');
   button.type = 'button';
-  button.setAttribute('aria-label','复制第 ' + index + ' 次串口日志下载命令');
+  button.setAttribute('aria-label',group + '，复制第 ' + index + ' 次串口日志下载命令');
   const command = 'printf \'Authorization: Bearer %s\\n\' "$CI_TOKEN" | curl -fsS -H @- ' + s.serialUrl + ' -o ' + s.job + '.log';
   const wrapper = make('div',null,'log-control');
   const code = make('code',command);
@@ -34,25 +34,17 @@ export function logAction(s, index, expanded = false) {
       setTimeout(() => { button.textContent = '复制下载命令'; }, 2200);
     } catch {
       code.hidden = false;
-      if (expanded) code.parentElement.open = true;
       window.getSelection().selectAllChildren(code);
     }
   };
   wrapper.append(button);
-  if (expanded) {
-    const details = make('details');
-    details.append(make('summary', '串口日志 API'), make('p','在本地设置项目令牌环境变量 CI_TOKEN 后执行。'), code);
-    if (s.serialSha256) details.append(make('code', 'SHA256 ' + s.serialSha256));
-    wrapper.append(details);
-  } else {
-    code.hidden = true;
-    wrapper.append(code);
-  }
+  code.hidden = true;
+  wrapper.append(code);
   return wrapper;
 }
 
 export function change(value, reference) {
-  if (!(reference > 0)) return make('span', '暂无可比数据', 'delta');
+  if (!(reference > 0) || !Number.isFinite(value)) return make('span', '—', 'delta');
   const n = (value / reference - 1) * 100;
   const sign = Math.abs(n) < .005 ? '' : n > 0 ? '+' : '−';
   const span = make('span', sign + format(Math.abs(n)) + '%',
@@ -95,46 +87,124 @@ export function includingSpl(data) {
   return {...extend(data),openSbi:extend(data.openSbi),yesterday:extend(data.yesterday)};
 }
 
-function phases(component, impl, withSpl) {
+function phases(component, withSpl) {
   const loader = component === 'uboot' ? [['U-Boot proper', '#d37b34']]
     : component === 'edk2' ? [['EDK2 SEC','#b56297'], ['EDK2 DXE','#d37b34'],
       ['EDK2 BDS','#376194'], ['Linux EFI stub','#53ab96']] : [];
   const kernel = ['内核入口准备', '内核基础初始化', '初始任务准备', '多核与调度准备',
     '驱动与子系统', '用户空间准备', '执行 /init'];
   const spl = withSpl ? [['U-Boot SPL','#4b7098']] : [];
-  return [...spl, [impl,colors[0]], ...loader, ...kernel.map((label,i) => [label,colors[i+1]])];
+  const syter = component === 'syterkit' ? [['SyterKit','#4b7098']] : [];
+  return [...spl, ...syter, ['SBI 固件',colors[0]], ...loader, ...kernel.map((label,i) => [label,colors[i+1]])];
 }
+
+function breakdown(rows, labels, onPick) {
+  const table = el('legend');
+  table.replaceChildren();
+  const head = table.createTHead().insertRow();
+  head.append(make('th','启动阶段'));
+  for (const [i,row] of rows.entries()) {
+    const cell = make('th');
+    const button = make('button');
+    if (i === 2) button.append(make('span',row.name,'wide'),make('span','昨天','short'));
+    else button.textContent = row.name;
+    button.disabled = !row.times;
+    button.type = 'button';
+    button.setAttribute('aria-label', '查看' + row.name + '分段');
+    button.onclick = () => onPick(i);
+    cell.append(button);
+    head.append(cell);
+  }
+  const comparisons = ['相比 OpenSBI','相比昨天'];
+  for (const label of comparisons) head.append(make('th',label,'comparison'));
+  function highlight(n) {
+    for (const bar of el('bars').querySelectorAll('.bar')) {
+      for (const [i,segment] of [...bar.children].entries()) {
+        segment.classList.toggle('dim', n != null && i !== n);
+      }
+    }
+  }
+  const body = table.createTBody();
+  for (const [n,[label,color]] of labels.entries()) {
+    const tr = body.insertRow();
+    const name = make('th');
+    name.scope = 'row';
+    const marker = make('span',null,'dot');
+    marker.style.backgroundColor = color;
+    name.append(marker,make('span',label));
+    tr.append(name);
+    for (const row of rows) tr.append(make('td',row.times ? row.times[n].toFixed(3) : '—'));
+    for (const [i, label] of comparisons.entries()) {
+      const cell = make('td',null,'comparison');
+      cell.append(make('span',label + ' ','short'),change(rows[0].times[n],rows[i+1].times?.[n]));
+      tr.append(cell);
+    }
+    tr.onmouseenter = () => highlight(n);
+    tr.onmouseleave = () => highlight(null);
+  }
+}
+
+let metric = 'median';
 
 export function chart(data, component, withSpl = false) {
   const groups = series(data);
-  let selected = 0;
   const bars = el('bars');
-  const cards = el('numbers');
-  const metrics = [['median', '中位数', .5], ['p95', 'P95', .95]];
-  function draw(key, title, q) {
-    for (const card of cards.children) card.setAttribute('aria-pressed', String(card.dataset.key === key));
-    el('metric').textContent = '启动阶段 · ' + title + '（ms）';
-    const max = Math.max(...groups.map(([,row]) => row?.stats[key] || 0));
+  const labels = phases(component, withSpl);
+  const controls = el('numbers');
+  let selected = 0;
+
+  function draw() {
+    const title = metric === 'median' ? '中位数' : 'P95';
+    const q = metric === 'median' ? .5 : .95;
+    const rows = groups.map(([name,row]) => ({
+      name, total:row?.stats[metric], times:row ? stacked(row.samples,q) : null,
+    }));
+    for (const choice of controls.children) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.key === metric));
+    }
+    el('metric').textContent = '分阶段启动耗时，' + title + '（ms）';
+    el('primary').replaceChildren(make('span','RustSBI ' + title,'sr-only'),
+      make('strong',format(rows[0].total), rows[0].total >= 999.995 ? 'long' : ''),make('span','ms','unit'));
+    el('comparisons').replaceChildren();
+    for (const [i,label] of [[1,'相比 OpenSBI'],[2,'相比昨天']]) {
+      const line = make('div');
+      line.append(make('span',label),change(rows[0].total,rows[i]?.total));
+      el('comparisons').append(line);
+    }
+
+    const max = Math.max(...rows.map(row => row.total ?? 0));
     const unit = 10 ** Math.floor(Math.log10(max));
     const limit = [1,1.2,1.4,1.6,1.8,2,2.5,3,3.5,4,4.5,5,6,7,8,9,10]
       .map(n => n * unit).find(n => n >= max) || max;
     document.querySelector('.axis').replaceChildren(...[0,1,2,3,4].map(i =>
       make('span',String(Number((i*limit/4).toFixed(3))))));
     bars.replaceChildren();
-    for (const [i,[name,row]] of groups.entries()) {
+    function pick(index) {
+      selected = index;
+      for (const [i,bar] of [...bars.children].entries()) {
+        bar.setAttribute('aria-pressed',String(i === index));
+      }
+      for (const row of el('legend').rows) {
+        for (let i = 1; i < row.cells.length; i++) {
+          const cell = row.cells[i];
+          cell.classList.toggle('emphasis', i === index + 1);
+          cell.querySelector('button')?.setAttribute('aria-pressed', String(i === index + 1));
+        }
+      }
+
+    }
+    for (const [i,{name,total,times}] of rows.entries()) {
+      const line = make('button',null,'sample');
+      line.type = 'button';
       const grid = make('span',null,'gridlines');
-      if (!row) {
-        const line = make('div', null, 'sample no-sample');
-        grid.append(make('span', '暂无可比数据'));
-        line.append(make('span',name), grid, make('span','—'));
+      if (!times) {
+        line.disabled = true;
+        line.title = '昨天没有同配置的完整记录';
+        line.setAttribute('aria-label', name + '，' + line.title);
+        line.append(make('span',name),grid,make('span','—'),make('span','—','delta'));
         bars.append(line);
         continue;
       }
-      const total = row.stats[key];
-      const times = stacked(row.samples, q);
-      const labels = phases(component, i === 1 ? 'OpenSBI' : 'RustSBI', withSpl);
-      const line = make('button',null,'sample');
-      line.type = 'button';
       line.setAttribute('aria-label', name + '，' + title + ' ' + ms(total) + '，查看阶段明细');
       const bar = make('span',null,'bar');
       bar.style.width = 100 * total / limit + '%';
@@ -146,36 +216,19 @@ export function chart(data, component, withSpl = false) {
         bar.append(segment);
       });
       grid.append(bar);
-      line.append(make('span',name),grid,make('span',format(total)));
-      line.onclick = () => {
-        selected = i;
-        for (const b of bars.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b === line));
-        el('picked').textContent = name + ' · ' + title + '分段（ms）';
-        el('legend').replaceChildren(...times.map((time,n) => {
-          const entry = make('div');
-          entry.style.setProperty('--mark',labels[n][1]);
-          entry.append(make('span',labels[n][0]), make('strong',time.toFixed(3)));
-          return entry;
-        }));
-      };
+      line.append(make('span',name),grid,make('span',format(total) + ' ms','duration'),
+        i ? change(rows[0].total,total) : make('span'));
+      line.onclick = () => pick(i);
       bars.append(line);
     }
-    bars.children[selected].click();
+    breakdown(rows,labels,pick);
+    pick(selected);
   }
-  cards.replaceChildren();
-  for (const [key,title,q] of metrics) {
-    const button = make('button');
-    button.type = 'button';
-    button.dataset.key = key;
-    const total = data.stats[key];
-    button.append(make('span','RustSBI · ' + title, 'stat-name'), make('strong',ms(total)));
-    for (const [i,label] of [[1,'相比 OpenSBI'], [2,'相比昨天']]) {
-      const rel = make('span', null, 'comparison');
-      rel.append(make('span', label), change(total, groups[i][1]?.stats[key]));
-      button.append(rel);
-    }
-    button.onclick = () => draw(key,title,q);
-    cards.append(button);
+  for (const choice of controls.children) {
+    choice.onclick = () => {
+      metric = choice.dataset.key;
+      draw();
+    };
   }
-  cards.firstChild.click();
+  draw();
 }
