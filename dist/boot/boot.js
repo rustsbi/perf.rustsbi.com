@@ -73,7 +73,7 @@ function detail(test, id) {
     new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Shanghai'}).format(new Date(data.date));
   el('api-note').hidden = id === 'virt';
   el('name').textContent = machines[id] || id;
-  el('name').classList.toggle('long-name', el('name').textContent.length > 12);
+  el('name').classList.toggle('long-name', el('name').textContent.length >= 12);
   el('measure').textContent = mode[data.mode] + ' · 各 ' + samples.length + ' 次' +
     (data.serialMode === 'quiet' ? '' : ' · 保留启动日志');
   const hasSpl = id === 'virt' && test.component === 'uboot' && samples.every(s => s.spl > 0);
