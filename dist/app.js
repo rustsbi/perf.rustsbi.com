@@ -286,6 +286,12 @@ function showReport(report) {
       : k1
       ? '串口加载，使用适配 K1 的 mbench。两种固件的设备树仅串口配置不同。8 hart 为板上配置，实际参与数视从核启动情况而定。'
       : '每次测试后断电，实测耗时可能受板上频率和温度变化影响。';
+    if (meles && report.openSbi?.commit === 'e5b92d32a4c27ffa608353134e29a30291128218') {
+      byId('timing-note').textContent += ' 此版 OpenSBI 在每次陷入 M 模式时执行 SFENCE.VMA，以规避 TH1520 的 TLB 勘误。'
+        + (report.rustsbiCommit === 'b5d87aa62ee93f438a6f70d21c7779301f04a907'
+          ? '此版 RustSBI 在 Meles 上未启用同一处理，单次 SBI 调用的周期差包含这项开销。'
+          : '单次 SBI 调用的周期数包含这项开销。');
+    }
     const note = byId('board-note');
     note.hidden = false;
     if (!report.openSbi) {
