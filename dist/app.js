@@ -365,7 +365,10 @@ for (const button of document.querySelectorAll('[data-sort]')) {
   });
 }
 
-const platform = new URLSearchParams(location.search).get('machine');
+const requested = new URLSearchParams(location.search).get('machine');
+const platform = [...document.querySelectorAll('.platforms a')].some(
+  link => new URL(link.href).searchParams.get('machine') === requested
+) ? requested : 'k3-board';
 const k3 = platform === 'qemu-k3-pico-itx';
 const k1 = platform === 'k1-board';
 const rv32 = platform === 'f101-rv32-board';

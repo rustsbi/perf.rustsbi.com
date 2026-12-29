@@ -1,5 +1,6 @@
 """Offline checks for the Pages boot snapshot importer."""
 import datetime as dt
+import hashlib
 import json
 import unittest
 from unittest.mock import Mock
@@ -12,31 +13,87 @@ STAMP = NOW.isoformat()
 HASH = 'a' * 64
 
 
-def entry(component, machine):
-    """Small in-memory fixture, including one counter wrap."""
-    samples = []
-    for i in range(1, 4):
-        first = 2**32 - 5000 if i == 1 else 100
-        ticks = [(first + (i + j) * 10000) % 2**32 for j in range(8)]
-        stages = dict(zip(('start', 'rest', 'smp', 'basic', 'drivers', 'exec'), ticks[1:7]))
-        s = dict(start=first, kernel=ticks[0], end=ticks[-1], harts=4, stages=stages,
-                 phases=[i] + [1] * 7, preMs=i, osMs=7, ms=i + 7, serialSha256=HASH)
+YESTERDAY = '2026-12-29'
+LINUX = '2' * 40
+RUSTSBI = '1' * 40
+STAGES = ('start', 'rest', 'smp', 'basic', 'drivers', 'exec')
+
+
+def entry(component, machine, day=DAY, stamp=STAMP):
+    """Ten samples per group, a wrapping physical clock and a Beijing day boundary."""
+    handoff = {'sbi': (), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}[component]
+    mode, mhz, harts = {'virt': ('emulator', 10, 4), 'k3': ('power', 24, 16),
+                        'f101-rv32': ('reset', 24, 1)}[machine]
+    images = dict(kernel=HASH, dtb='d' * 64)
+    if machine == 'virt':
+        images['entry'] = 'e' * 64
+        if component == 'uboot':
+            images.update(uboot=HASH, spl='6'*64)
+        if component == 'edk2':
+            images.update(code=HASH, variables=HASH, plugin=HASH)
+    identity = dict(component=component, machine=machine, system='linux', hz=mhz * 1_000_000,
+                    harts=harts, mode=mode, images=images, boundaries=handoff + STAGES,
+                    config=None if machine == 'virt' else HASH,
+                    qemu='QEMU test fixture' if machine == 'virt' else None)
+    profile = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+
+    def batch(impl, date, number):
+        # Inputs except firmware stay fixed. A one-ms difference changes
+        # every statistic and makes it possible to detect cross-group copies.
+        hashes = dict(images, bios=str(number) * 64)
         if machine == 'virt':
-            s['serialUrl'] = f'{ARCHIVE}/{DAY}/virt-{component}-{i:02d}-{HASH}.log.gz'
-        else:
-            s['job'] = f'boot-{machine}-{i:016x}'
-            s['serialUrl'] = f"{JOBS}/{s['job']}/serial.log"
-        samples.append(s)
-    result = dict(status='ok', date=DAY, finishedAt=STAMP, rustsbi='1' * 40, linux='2' * 40,
-                  hz=10000000, profile=HASH, sha256={'kernel': HASH, 'bios': HASH},
-                  stats=dict(min=8, max=10, mean=9, median=9, p95=9.9, preMs=2, osMs=7),
-                  history=[dict(date=DAY, profile=HASH, median=9, p95=9.9, runs=3)], samples=samples)
+            hashes['original'] = str(number + 3) * 64
+            if component == 'uboot':
+                hashes['fit'] = str(number + 4) * 64
+        samples = []
+        extra = number - 1
+        for i in range(1, 11):
+            first = 2**32 - 5000 if machine != 'virt' and i == 1 else 100
+            phases = [i + extra] + [1] * (len(handoff) + 7)
+            ticks = [(first + (i + extra + j) * mhz * 1000) % 2**32 for j in range(len(phases))]
+            pre = i + extra + len(handoff)
+            sample = dict(start=first, kernel=ticks[-8], end=ticks[-1], harts=harts,
+                          stages=dict(zip(STAGES, ticks[-7:-1])), phases=phases,
+                          preMs=pre, osMs=7, ms=pre + 7, serialSha256=HASH)
+            sample.update(zip(handoff, ticks))
+            if machine == 'virt':
+                sample.update(fw=first, fwByHart=[first + 5, first, first + 10, first + 15],
+                              bootHart=0, nextAddress='0x20000000' if component == 'edk2' else '0x80200000',
+                              serialUrl=f'{ARCHIVE}/{date}/virt-{component}-{impl}-{i:02d}-{HASH}.log.gz')
+                if component == 'uboot':
+                    sample.update(spl=50,splByHart=[50,60,70,80])
+                if component == 'sbi':
+                    sample['supervisor'] = first + 100
+                if component == 'edk2':
+                    points = {'supervisor': ('0x80180000', ticks[0] - 5), 'sec': ('0x20000000', ticks[0]+50),
+                              'dxe': ('0x900002f6', ticks[1]), 'bds': ('0x90000c92', ticks[2]),
+                              'efi': ('0x900003f0', ticks[3])}
+                    sample['qemuTrace'] = {k: dict(pc=pc, hart=0, virtualNs=t * 100 + 80)
+                                           for k, (pc, t) in points.items()}
+            else:
+                job = f'boot-{machine}-{number:01x}{i:015x}'
+                sample.update(job=job, serialUrl=f'{JOBS}/{job}/serial.log')
+            samples.append(sample)
+        offset = len(handoff) + extra
+        stats = dict(min=8 + offset, max=17 + offset, mean=12.5 + offset, median=12.5 + offset,
+                     p95=16.55 + offset, preMs=5.5 + offset, osMs=7)
+        return dict(profile=profile, stats=stats, sha256=hashes, samples=samples)
+
+    result = batch('rustsbi', day, 1)
+    result.update(status='ok', date=day, finishedAt=stamp, rustsbi=RUSTSBI, linux=LINUX,
+                  implementation='rustsbi', mode=mode, hz=identity['hz'])
+    result['openSbi'] = dict(batch('opensbi', day, 2), owner='riscv-software-src', commit='4' * 40)
+    if day == DAY:
+        result['yesterday'] = dict(batch('rustsbi', YESTERDAY, 3), date=YESTERDAY, rustsbi='5' * 40)
+    result['history'] = [dict(date=x['date'], profile=profile, median=x['stats']['median'],
+                              p95=x['stats']['p95'], runs=10)
+                         for x in (result.get('yesterday'), result) if x]
     if component == 'uboot':
         result['uboot'] = '3' * 40
     if machine == 'virt':
-        result.update(mode='emulator', qemu='QEMU test fixture')
+        result['qemu'] = identity['qemu']
     else:
-        result.update(mode='reset', config=HASH)
+        result['config'] = HASH
     return result
 
 
@@ -44,9 +101,12 @@ def example():
     tests = {}
     for component in ('sbi', 'uboot', 'edk2'):
         results = {'virt': entry(component, 'virt')}
-        tests[component + '-linux'] = dict(component=component, system='linux', results=results)
+        path = ['sbi', 'linux'] if component == 'sbi' else ['sbi', component, 'linux']
+        tests[component + '-linux'] = dict(component=component, system='linux', path=path, results=results)
     tests['sbi-linux']['results']['f101-rv32'] = entry('sbi', 'f101-rv32')
-    return dict(kind='boot', schemaVersion=1, date=DAY, finishedAt=STAMP, tests=tests)
+    tests['uboot-linux']['results']['k3'] = entry('uboot', 'k3')
+    return dict(kind='boot', schemaVersion=2, date=DAY, rustsbi=RUSTSBI, linux=LINUX,
+                finishedAt=STAMP, tests=tests, failures=[])
 
 
 class BootReportTest(unittest.TestCase):
@@ -63,16 +123,14 @@ class BootReportTest(unittest.TestCase):
     def test_partial_rerun_preserves_old_log_dates(self):
         report = example()
         results = report['tests']['uboot-linux']['results']
-        results['new-board'] = entry('uboot', 'new-board')
-        results['new-board']['status'] = 'stale'
-        results['other-board'] = {'status': 'missing'}
-        old = results['virt']
-        old.update(status='stale', date='2026-12-29', finishedAt='2026-12-29T23:55:00+08:00')
-        old['history'][0]['date'] = old['date']
-        for sample in old['samples']:
-            sample['serialUrl'] = sample['serialUrl'].replace(DAY, old['date'])
+        results['k3']['status'] = 'stale'
+        results['k1'] = {'status': 'missing'}
+        old = results['virt'] = entry('uboot', 'virt', YESTERDAY, '2026-12-29T23:55:00+08:00')
+        old.update(status='stale', rustsbi='6' * 40)
+        report['failures'] = ['k3-uboot', 'k1-uboot', 'virt-uboot']
         verify(report, NOW)
         old['status'] = 'ok'
+        report['failures'].remove('virt-uboot')
         with self.assertRaises(ValueError):
             verify(report, NOW)
 
@@ -86,7 +144,7 @@ class BootReportTest(unittest.TestCase):
                 report = example()
                 row = report['tests']['sbi-linux']['results']['virt']
                 target = {'entry': row, 'sample': row['samples'][0], 'stats': row['stats'],
-                          'history': row['history'][0]}[section]
+                          'history': row['history'][-1]}[section]
                 target[field] = 9999
                 with self.assertRaises(ValueError):
                     verify(report, NOW)
@@ -97,9 +155,9 @@ class BootReportTest(unittest.TestCase):
     def test_history_is_ordered_and_ends_at_the_report(self):
         report = example()
         row = report['tests']['edk2-linux']['results']['virt']
-        day = row['history'][0]
+        day = row['history'][-1]
         older = dict(day, date='2026-12-28')
-        newer = dict(day, date='2026-12-29')
+        newer = row['history'][0]
         row['history'] = [older, newer, day]
         verify(report, NOW)
         for history in ([], [day, day], [newer, older, day], [older, newer],
@@ -124,7 +182,7 @@ class BootReportTest(unittest.TestCase):
 
     def test_log_url_binds_component_day_index_and_hash(self):
         for key, wrong in [('virt-sbi-', 'virt-edk2-'), (DAY, '2026-12-29'), ('-01-', '-02-'),
-                           (HASH, 'b' * 64), (HASH, HASH.upper()), ('-' + HASH, '')]:
+                           ('virt-sbi-rustsbi-', 'virt-sbi-opensbi-'), (HASH, 'b' * 64), (HASH, HASH.upper()), ('-' + HASH, '')]:
             report = example()
             sample = report['tests']['sbi-linux']['results']['virt']['samples'][0]
             sample['serialUrl'] = sample['serialUrl'].replace(key, wrong)
@@ -140,8 +198,9 @@ class BootReportTest(unittest.TestCase):
             sample['job'] = sample['job'].replace('boot-k3-', 'boot-k3-uboot-')
             sample['serialUrl'] = f"{JOBS}/{sample['job']}/serial.log"
         verify(report, NOW)
-        del report['tests']['uboot-linux']['results']['k3']
-        report['tests']['sbi-linux']['results']['k3'] = board
+        sample = report['tests']['sbi-linux']['results']['f101-rv32']['samples'][0]
+        sample['job'] = sample['job'].replace('boot-f101-rv32-', 'boot-f101-rv32-uboot-')
+        sample['serialUrl'] = f"{JOBS}/{sample['job']}/serial.log"
         with self.assertRaises(ValueError):
             verify(report, NOW)
 
@@ -158,6 +217,109 @@ class BootReportTest(unittest.TestCase):
             else:
                 s['serialUrl'] = samples[1]['serialUrl']
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                verify(report, NOW)
+
+    def test_v2_metadata_and_path(self):
+        for field, value in [('schemaVersion', 1), ('schemaVersion', 2.0), ('rustsbi', HASH),
+                             ('linux', 'f' * 40), ('failures', ['virt-uboot'])]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify(dict(example(), **{field: value}), NOW)
+        report = example()
+        report['tests']['edk2-linux']['path'] = ['edk2', 'linux']
+        with self.assertRaises(ValueError):
+            verify(report, NOW)
+
+    def test_ten_samples_and_independent_stats_in_every_group(self):
+        for name in ('current', 'openSbi', 'yesterday'):
+            for field in ('missing', 'extra', 'median', 'mean', 'preMs', 'osMs', 'p95', 'phases', 'harts'):
+                report = example()
+                entry = report['tests']['uboot-linux']['results']['k3']
+                batch = entry if name == 'current' else entry[name]
+                if field == 'missing':
+                    batch['samples'].pop()
+                elif field == 'extra':
+                    batch['samples'].append(batch['samples'][0])
+                elif field == 'phases':
+                    # The sum and the SBI + U-Boot subtotal stay the same.
+                    phases = batch['samples'][-1]['phases']
+                    phases[0], phases[1] = phases[1], phases[0]
+                elif field == 'harts':
+                    batch['samples'][1][field] = 8
+                else:
+                    batch['stats'][field] += .1
+                with self.subTest(name=name, field=field), self.assertRaises(ValueError):
+                    verify(report, NOW)
+
+    def test_profile_is_recomputed_for_both_comparisons(self):
+        for section in ('openSbi', 'yesterday'):
+            for field in ('kernel', 'dtb', 'entry', 'code', 'variables', 'plugin'):
+                report = example()
+                row = report['tests']['edk2-linux']['results']['virt']
+                row[section]['sha256'][field] = 'b' * 64
+                with self.subTest(section=section, field=field), self.assertRaises(ValueError):
+                    verify(report, NOW)
+            report = example()
+            row = report['tests']['uboot-linux']['results']['virt']
+            row[section]['sha256']['uboot'] = 'b' * 64
+            with self.assertRaises(ValueError):
+                verify(report, NOW)
+        report = example()
+        row = report['tests']['sbi-linux']['results']['virt']
+        row['openSbi']['sha256']['bios'] = row['sha256']['bios']
+        with self.assertRaises(ValueError):
+            verify(report, NOW)
+        report = example()
+        row = report['tests']['sbi-linux']['results']['f101-rv32']
+        for group in (row, row['openSbi'], row['yesterday']):
+            del group['sha256']['dtb']
+        with self.assertRaises(ValueError):
+            verify(report, NOW)
+
+    def test_only_adjacent_beijing_day_can_be_yesterday(self):
+        for day in ('2026-12-28', DAY, '2026-12-31'):
+            report = example()
+            # Physical logs have no embedded date, so only the calendar
+            # check can reject this otherwise well-formed comparison.
+            previous = report['tests']['uboot-linux']['results']['k3']['yesterday']
+            previous['date'] = day
+            with self.subTest(day=day), self.assertRaises(ValueError):
+                verify(report, NOW)
+        report = example()
+        del report['tests']['uboot-linux']['results']['k3']['yesterday']
+        verify(report, NOW)
+
+    def test_cross_group_log_reuse(self):
+        for component, machine in (('uboot', 'k3'), ('edk2', 'virt')):
+            for name in ('openSbi', 'yesterday'):
+                report = example()
+                entry = report['tests'][component+'-linux']['results'][machine]
+                source = entry['samples'][0]
+                other = entry[name]['samples'][0]
+                other['serialUrl'] = source['serialUrl']
+                if 'job' in source:
+                    other['job'] = source['job']
+                with self.subTest(component=component, name=name), self.assertRaises(ValueError):
+                    verify(report, NOW)
+
+    def test_qemu_clocks_and_stages(self):
+        for key, value in [('fwByHart', [100, 100]), ('fwByHart', [99, 100, 100, 100]),
+                           ('fw', 101), ('nextAddress', '0x80200000'), ('bootHart', True),
+                           ('supervisor', 100), ('dxe', 0), ('bds', 20001), ('efi', 2**32)]:
+            report = example()
+            row = report['tests']['edk2-linux']['results']['virt']['openSbi']['samples'][0]
+            row[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify(report, NOW)
+
+    def test_trace_has_matching_pcs_hart_and_virtual_clock(self):
+        for label, key, value in [('supervisor', 'virtualNs', 3_010_100), ('sec', 'virtualNs', 50),
+                                  ('supervisor', 'pc', '0x20000000'), ('efi', 'pc', '0x500003f0'),
+                                  ('dxe', 'pc', '0x90000c92'), ('efi', 'hart', 1),
+                                  ('bds', 'virtualNs', 2_000_000), ('efi', 'virtualNs', True)]:
+            report = example()
+            row = report['tests']['edk2-linux']['results']['virt']['yesterday']['samples'][0]
+            row['qemuTrace'][label][key] = value
+            with self.subTest(label=label, key=key), self.assertRaises(ValueError):
                 verify(report, NOW)
 
     def test_install_rejects_replay_and_preserves_previous_snapshot(self):
