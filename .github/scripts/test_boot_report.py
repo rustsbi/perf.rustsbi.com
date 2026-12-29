@@ -19,13 +19,15 @@ RUSTSBI = '1' * 40
 STAGES = ('start', 'rest', 'smp', 'basic', 'drivers', 'exec')
 
 
-def entry(component, machine, day=DAY, stamp=STAMP):
+def entry(component, machine, day=DAY, stamp=STAMP, *, cold=False):
     """Ten samples per group, a wrapping physical clock and a Beijing day boundary."""
     handoff = {'sbi': (), 'syterkit': ('sbi',), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}[component]
     mode, mhz, harts = {'virt': ('emulator', 10, 4), 'k3': ('power', 24, 16),
                         'd1': ('reset', 24, 1), 'f101': ('reset', 24, 1), 'v821': ('power', 40, 1),
                         'meles': ('reset', 3, 4),
                         'f101-rv32': ('reset', 24, 1)}[machine]
+    if cold:
+        mode = 'power'
     images = dict(kernel=HASH, dtb='d' * 64)
     if machine == 'virt':
         images['entry'] = 'e' * 64
@@ -79,6 +81,8 @@ def entry(component, machine, day=DAY, stamp=STAMP):
                 prefix = machine + ('-syterkit' if component == 'syterkit' else '')
                 job = f'boot-{prefix}-{number:01x}{i:015x}'
                 sample.update(job=job, serialUrl=f'{JOBS}/{job}/serial.log')
+            if cold:
+                sample['powerCycle'] = True
             samples.append(sample)
         offset = len(handoff) + extra
         stats = dict(min=8 + offset, max=17 + offset, mean=12.5 + offset, median=12.5 + offset,
@@ -120,6 +124,21 @@ def example():
 
 
 class BootReportTest(unittest.TestCase):
+    def test_cold_boot_needs_evidence_for_both_firmwares(self):
+        report = example()
+        rows = report['tests']['syterkit-linux']['results']
+        for machine in ('f101', 'f101-rv32'):
+            rows[machine] = entry('syterkit', machine, cold=True)
+            verify(report, NOW)
+            for batch in (rows[machine], rows[machine]['openSbi']):
+                del batch['samples'][0]['powerCycle']
+                with self.assertRaises(ValueError):
+                    verify(report, NOW)
+                batch['samples'][0]['powerCycle'] = True
+        rows['d1'] = entry('syterkit', 'd1', cold=True)
+        with self.assertRaises(ValueError):
+            verify(report, NOW)
+
     def test_meles_timer_and_harts(self):
         report = example()
         result = entry('sbi', 'meles')

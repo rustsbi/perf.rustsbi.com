@@ -19,6 +19,7 @@ BUILD_URL = re.compile(r'https://cnb\.cool/rustsbi/rustsbi/-/build/logs/[A-Za-z0
 RUNS = 10
 SYTER_BOARDS = {'d1', 'f101', 'f101-rv32', 'v821'}
 HANDOFF = {'sbi': (), 'syterkit': ('sbi',), 'uboot': ('supervisor',), 'edk2': ('supervisor', 'dxe', 'bds', 'efi')}
+SWITCHED = {'k1', 'f101', 'f101-rv32', 'eic7700x'}
 # Counter rate in MHz and online hart count for each CI configuration.
 PLATFORMS = {'virt': (10, 4), 'k1': (24, 8), 'k3': (24, 16), 'eic7700x': (1, 4),
              'k230': (27, 1), 'd1': (24, 1), 'f101': (24, 1), 'f101-rv32': (24, 1),
@@ -188,6 +189,11 @@ def check_batch(batch, entry, machine, component, impl, day, jobs):
     for index, sample in enumerate(samples, 1):
         if machine == 'virt' and entry.get('serialMode') == 'quiet':
             require(sample['sbiId'] == ('0x4' if impl == 'rustsbi' else '0x1'))
+        if machine in SWITCHED:
+            if entry['mode'] == 'power':
+                require(sample.get('powerCycle') is True)
+            else:
+                require('powerCycle' not in sample)
         values.append(check_sample(sample, component, machine, entry['hz']))
         check_log(sample, machine, component, impl, day, index, jobs)
     totals = [v['ms'] for v in values]
@@ -220,7 +226,11 @@ def check_entry(entry, machine, component, report, finished, jobs):
     if machine == 'virt':
         require(entry['mode'] == 'emulator' and isinstance(entry['qemu'], str) and entry['qemu'])
     else:
-        require(entry['mode'] == ('power' if machine in ('k3', 'v821') else 'reset'))
+        if machine in SWITCHED:
+            # Archived reset runs remain readable after the cold-boot migration.
+            require(entry['mode'] in ('power', 'reset'))
+        else:
+            require(entry['mode'] == ('power' if machine in ('k3', 'v821') else 'reset'))
         require(DIGEST.fullmatch(entry['config']))
     check_batch(entry, entry, machine, component, 'rustsbi', entry['date'], jobs)
     reference = entry['openSbi']
