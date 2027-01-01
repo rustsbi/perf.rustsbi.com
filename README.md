@@ -4,13 +4,29 @@
 
 CNB 在同一 runner 交错启动当前 RustSBI、参照 RustSBI 和 OpenSBI 各 10 次。表中的中位数和 P95 各取每轮对应指标的中位数。变化百分比取同一轮新旧耗时比值的中位数，悬停百分比可查看四分位范围。
 
-CNB 在 perf-results 分支按北京时间归档报告。GitHub Pages 工作流每 15 分钟检查一次报告，更新各平台的完整 `latest.json`，并在部署时生成页面数据。点击「原始 JSON」可下载完整报告，包含逐轮测量数据。
+CNB 按北京时间归档报告。CNB 定时触发站点发布，GitHub Actions 另每 15 分钟检查一次，补同步较晚完成的报告。点击「原始 JSON」可下载包含逐轮测量数据的 `latest.json`。实板的采样方式、失败数、跨轮状态和 hart 隔离警告可在「测量详情」中展开查看。
 
-浏览器先读取当前平台的 `summary.json`，其中包含表格、提交信息、对比和提示所需的全部指标。每日趋势进入可视区域后，只加载所选基准的 `trends/<内容摘要>.json`。当日数据来自页面，之前 13 天的数据按基准名称、单位和并行 hart 数匹配。切换计量单位或重新选择已加载的基准无需再次下载。各平台独立发布，QEMU virt 使用根目录，QEMU SpacemiT K3 使用 `k3/`，K3 实板使用 `k3-board/`。
+发布时，每个平台生成一份独立的 HTML，包含样式、脚本、图标、本平台的 `summary.json` 和默认基准的 14 天趋势。首页展示 K3 实板，其他平台使用独立入口，例如 `/k1-board.html` 和 `/virt.html`。从平台导航进入时只需一次请求即可显示表格和图表。通过旧的 `?machine=` 链接选择其他平台时，页面仍读取对应的 `summary.json`，超时后可点击「重新加载」进入独立页面。
+
+切换趋势基准时，浏览器按需加载对应的 `trends/<内容摘要>.json`。当日数据来自页面，之前 13 天的数据按基准名称、单位和并行 hart 数匹配。切换计量单位或重新选择已加载的基准无需再次下载。报告和趋势文件沿用原目录，QEMU virt 使用根目录，QEMU SpacemiT K3 使用 `k3/`，K3 实板使用 `k3-board/`。
 
 中位数、P95、配对变化及其四分位数直接取自每日 CNB 报告。Pages 工作流在发布时按同一基准的中位数算出相对 OpenSBI 和前一日的变化，缺测或基线为零时不提供比值。浏览器使用未舍入的变化值排序，显示时将百分比保留到小数点后一位。
 
 在仓库根目录运行 `python .github/scripts/build-history.py` 生成 SBI 页面数据，再运行 `python .github/scripts/boot_summary.py dist/boot/data.json dist/boot/summary.json` 生成启动页数据。运行 `python -m http.server 8000 --directory dist` 可以本地预览。要使用完整的 QEMU virt 历史归档，在启动服务器前运行 `python .github/scripts/build-history.py dist/latest.json <归档目录>/reports dist/summary.json`。归档按 `YYYY-MM-DD.json` 命名。
+
+要验证发布版的首屏请求，生成页面数据后用 Node.js 和 Python 执行以下命令。将 `site` 设为尚不存在的输出目录，构建脚本会保留 `dist` 中的源文件。
+
+```sh
+npx --yes esbuild@0.28.2 dist/app.js --bundle --minify --charset=utf8 --outfile=dashboard.bundle.js
+python .github/scripts/build_dashboard.py dist site dashboard.bundle.js
+python -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+## ESA Pages 发布
+
+站点从同一次构建生成 GitHub Pages 备份和 ESA Pages 发布包。运行 `python .github/scripts/esa_assets.py <已构建站点> <新目录>` 生成发布包。输入目录需要有已嵌入摘要的启动页。每个平台以最新报告的北京日期为准，保留当天及之前 13 个自然日的趋势。启动详情以启动报告的北京日期为准。缺测留空，CNB 原始归档不受影响。
+
+独立的 `publish-esa` 任务仅在 `main` 上执行。仓库变量 `ESA_OIDC_PROVIDER_ARN` 和 `ESA_ROLE_ARN` 指定阿里云身份提供商和角色，任务通过 GitHub OIDC 取得临时凭据并发布到 `rustsbi-perf`。工作流分别检查 GitHub 源站的 `/deployment.json` 和 ESA 的 `/esa-revision.json`，若版本落后则重试。
 
 [CNB 流水线](https://cnb.cool/rustsbi/rustsbi/-/blob/cnb-ci/.cnb.yml) · [CNB 原始报告](https://cnb.cool/rustsbi/rustsbi/-/git/raw/perf-results/latest.json)
 
@@ -66,6 +82,6 @@ CNB 每天北京时间 03:15 运行，也可手动触发 web_trigger_d1_board。
 
 部署时，`boot_summary.py` 根据原始计数生成[摘要](https://perf.rustsbi.com/boot/summary.json)，与样式和脚本一起嵌入启动页。切换主板、路径、中位数与 P95 无需下载完整记录。展开逐次计时、配置或历史时，页面按需读取对应主板和路径的详情，文件名包含内容摘要。
 
-[完整日报](https://perf.rustsbi.com/boot/data.json)包含计数器原值、计时频率、当前统计和最近 30 次有效记录。实板样本的 `serialUrl` 需要 CI1 项目授权，页面生成使用本地环境变量 `CI_TOKEN` 的下载命令。QEMU 日志按原始 SHA256 归档，可直接下载。页面不接收令牌。
+[启动日报](https://perf.rustsbi.com/boot/data.json)包含计数器原值、计时频率、当前统计和 14 天内的历史记录。实板样本的 `serialUrl` 需要 CI1 项目授权，页面生成使用本地环境变量 `CI_TOKEN` 的下载命令。QEMU 日志按原始 SHA256 归档，可直接下载。页面不接收令牌。
 
 CNB 每天北京时间 00:05 启动独立测量。Pages 同步 `perf-boot-results/latest.json` 时，会运行 `python3 .github/scripts/boot_report.py dist/boot/data.json` 复核数据。无效快照不会覆盖本站记录。实板使用精简测试镜像，关闭 SBI 自身诊断和 Linux 控制台，保留 U-Boot 和 EDK2 自身输出。上电到被测组件入口及 PID 1 后的服务初始化不计时。

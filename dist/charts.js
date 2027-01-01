@@ -155,6 +155,11 @@ export function createOverview(report, opensbi, previous, labelGroup, jumpToBenc
   let metric = 'cycles';
   let lines = [];
   const historyCache = new Map();
+  if (report.defaultTrend) {
+    const { benchmark, reports } = report.defaultTrend;
+    historyCache.set(JSON.stringify(benchmark), reports);
+    reports.forEach(addDay);
+  }
   let historyRequested = false;
   let historyLoading = false;
   let historyFailed = false;

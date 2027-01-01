@@ -24,6 +24,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    outputs:
+      esa_artifact: ${{ steps.esa_upload.outputs.artifact-id }}
     environment:
       name: github-pages
       url: ${{ steps.final_deploy.outputs.page_url || steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
@@ -100,11 +102,13 @@ jobs:
           elif [[ "$deploy" == false ]]; then
             # Retry publication when the snapshot commit exists but deployment failed.
             published="$RUNNER_TEMP/deployment.json"
-            if ! curl --fail --silent --show-error --location --max-time 15 \
-              -o "$published" "$DEPLOYED_REVISION_URL" \
-              || ! cmp -s "$published" dist/deployment.json; then
-              deploy=true
-            fi
+            for url in "$DEPLOYED_REVISION_URL" https://perf.rustsbi.com/esa-revision.json; do
+              if ! curl --fail --silent --show-error --location --max-time 15 \
+                -o "$published" "$url" || ! cmp -s "$published" dist/deployment.json; then
+                deploy=true
+                break
+              fi
+            done
           fi
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
@@ -117,6 +121,7 @@ jobs:
           python3 .github/scripts/boot_report.py dist/boot/data.json
           python3 -B .github/scripts/test_boot_report.py
           python3 -B .github/scripts/test_boot_summary.py
+          python3 -B .github/scripts/test_esa_assets.py
           python3 -B .github/scripts/boot_summary.py dist/boot/data.json dist/boot/summary.json \
             --html dist/boot/index.html
           history() {
@@ -148,23 +153,31 @@ jobs:
           # Keep the original EIC7700X seed snapshot in Git only.
           rm -f dist/eic7700x-board/history.json
 
-      - name: Version JavaScript modules for CDN caches
+      - name: Inline each platform's dashboard and initial trend
         if: steps.refresh.outputs.deploy == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          cd dist
-          # Keep the original paths available to cached copies of index.html.
-          version=$(cat app.js charts.js metrics.js | git hash-object --stdin)
-          mkdir "js-$version"
-          cp app.js charts.js metrics.js "js-$version/"
-          sed -i -E "s#[.]/(app[.]js|charts[.]js|metrics[.]js)#./js-$version/\1#g" index.html
+          npx --yes esbuild@0.28.2 dist/app.js --bundle --minify --charset=utf8 --outfile="$RUNNER_TEMP/app.js"
+          python3 .github/scripts/build_dashboard.py dist "$RUNNER_TEMP/site" "$RUNNER_TEMP/app.js"
+          python3 -B .github/scripts/esa_assets.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/esa-site"
+          cp dist/deployment.json "$RUNNER_TEMP/esa-site/esa-revision.json"
+
+      - name: Save the verified ESA Pages site
+        if: steps.refresh.outputs.deploy == 'true'
+        id: esa_upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: esa-pages-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/esa-site
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Upload static site
         if: steps.refresh.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: ${{ runner.temp }}/site
 
       # Pages may not see the artifact immediately after a successful upload.
       - name: Deploy to GitHub Pages
@@ -191,3 +204,37 @@ jobs:
         if: steps.retry.outcome == 'failure'
         id: final_deploy
         uses: actions/deploy-pages@v4
+
+  publish-esa:
+    needs: deploy
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.deploy.outputs.esa_artifact != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.deploy.outputs.esa_artifact }}
+          path: ${{ runner.temp }}/esa-site
+          merge-multiple: true
+      - name: Check the artifact and install the ESA CLI
+        run: |
+          test -s "$RUNNER_TEMP/esa-site/index.html"
+          test -s "$RUNNER_TEMP/esa-site/esa-revision.json"
+          npm install --no-audit --no-fund --ignore-scripts esa-cli@1.0.14
+      - name: Obtain short-lived credentials for this main branch deployment
+        uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6 # v1.1.0
+        with:
+          role-to-assume: ${{ vars.ESA_ROLE_ARN }}
+          oidc-provider-arn: ${{ vars.ESA_OIDC_PROVIDER_ARN }}
+          role-session-name: perf-${{ github.run_id }}
+          audience: sts.aliyuncs.com
+      - name: Publish current reports and the 14-day window to ESA Pages
+        run: |
+          set -euo pipefail
+          revision=$(jq -er .revision "$RUNNER_TEMP/esa-site/esa-revision.json")
+          ./node_modules/.bin/esa-cli deploy --name rustsbi-perf --environment production \
+            --assets "$RUNNER_TEMP/esa-site" --description "Dashboard $revision" \
+            --no-preview --skip-update-check

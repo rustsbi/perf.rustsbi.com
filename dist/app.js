@@ -287,7 +287,7 @@ function showReport(report) {
       ? '串口加载，使用适配 K1 的 mbench。两种固件的设备树仅串口配置不同。8 hart 为板上配置，实际参与数视从核启动情况而定。'
       : '每次测试后断电，实测耗时可能受板上频率和温度变化影响。';
     const note = byId('board-note');
-    note.hidden = false;
+    byId('board-details').hidden = false;
     if (!report.openSbi) {
       byId('opensbi-version').textContent = '暂无数据';
       document.querySelectorAll('[value^="opensbi-change"], [data-sort="opensbi-change"], .series-opensbi')
@@ -367,10 +367,12 @@ for (const button of document.querySelectorAll('[data-sort]')) {
   });
 }
 
+const embedded = byId('dashboard-summary');
 const requested = new URLSearchParams(location.search).get('machine');
-const platform = [...document.querySelectorAll('.platforms a')].some(
-  link => new URL(link.href).searchParams.get('machine') === requested
-) ? requested : 'k3-board';
+const knownPlatform = requested && [...document.querySelectorAll('.platforms a')].some(
+  link => (link.dataset.platform ?? new URL(link.href).searchParams.get('machine')) === requested
+);
+const platform = knownPlatform ? requested : (embedded?.dataset.platform ?? 'k3-board');
 const k3 = platform === 'qemu-k3-pico-itx';
 const k1 = platform === 'k1-board';
 const rv32 = platform === 'f101-rv32-board';
@@ -387,23 +389,36 @@ const dataRoot = board ? `./${machine}/` : k3 ? './k3/' : './';
 byId(machine).setAttribute('aria-current', 'page');
 byId('raw-report').href = dataRoot + 'latest.json';
 
+async function loadReport() {
+  if (embedded?.dataset.platform === platform) return JSON.parse(embedded.textContent);
+  // Old ?machine= bookmarks and unbundled local previews still use the JSON endpoint.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch(dataRoot + 'summary.json?v=2', { signal: controller.signal });
+    if (!response.ok) throw new Error('Benchmark report unavailable');
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 if (byId(machine).dataset.pending) {
   byId('run-subtitle').textContent = boardLabel;
   byId('raw-report').hidden = true;
   const notice = byId('load-error');
   notice.textContent = '正在等待首份通过校验的 mbench 实板报告。CNB 每日测试完成后，此处将展示 RustSBI 和 OpenSBI 的对比结果。';
   notice.hidden = false;
-} else fetch(dataRoot + 'summary.json?v=2')
-  .then(response => {
-    if (!response.ok) throw new Error('Benchmark report unavailable');
-    return response.json();
-  })
+} else loadReport()
   .then(showReport)
-  .catch(() => {
+  .catch(error => {
     byId('run-subtitle').textContent = board ? boardLabel : k3 ? 'QEMU SpacemiT K3 · k3-pico-itx' : 'CNB 每日 mbench 基准测试';
     const notice = byId('load-error');
-    notice.textContent = board ? `暂时没有可用的 ${boardLabel} 报告。` : k3
+    notice.textContent = error.name === 'AbortError' ? '读取测试结果超时。' : board ? `暂时没有可用的 ${boardLabel} 报告。` : k3
       ? '暂时没有可用的 K3 报告。请查看 K3 构建日志，或切换到 QEMU virt。'
       : '暂时无法读取测试结果。你可以刷新页面，或查看 CNB 构建日志。';
+    const retry = element('a', '重新加载');
+    retry.href = byId(machine).href;
+    notice.append(' ', retry);
     notice.hidden = false;
   });

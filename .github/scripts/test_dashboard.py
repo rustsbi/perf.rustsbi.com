@@ -1,8 +1,12 @@
 import json
+import re
 import runpy
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
+
+from build_dashboard import build as publish, page_summary
 
 
 build = runpy.run_path(str(Path(__file__).with_name("build-history.py")))["main"]
@@ -97,6 +101,67 @@ class DashboardTest(unittest.TestCase):
         view = self.generate(latest)
         self.assertNotIn("openSbi", view)
         self.assertNotIn("trend", view["benchmarks"][0])
+
+    def test_only_the_initial_trend_is_embedded(self):
+        latest = report("2026-12-25")
+        latest["previousDay"] = report("2026-12-24")
+        entry = row(1)
+        entry.update(id="base/get_spec_version", note="</script><b>&\u2028\u2029")
+        latest["benchmarks"].append(entry)
+        expected = self.generate(latest)
+        encoded = page_summary(self.root, "k1-board")
+        self.assertFalse(any(ch in encoded for ch in "<>&\u2028\u2029"))
+        embedded = json.loads(encoded)
+        trend = embedded.pop("defaultTrend")
+        self.assertEqual(embedded, expected)
+        self.assertEqual(trend["benchmark"], ["base/get_spec_version", "op", 1])
+        self.assertEqual(len(trend["reports"]), 1)
+        self.assertNotIn("defaultTrend", json.loads((self.root / "summary.json").read_bytes()))
+
+    def test_self_contained_pages_match_platform_links(self):
+        source = Path(__file__).resolve().parents[2] / "dist"
+        root = self.root / "dist"
+        root.mkdir()
+        for name in ("index.html", "style.css", "rustsbi-logo.png"):
+            shutil.copyfile(source / name, root / name)
+        template = (root / "index.html").read_text(encoding="utf-8")
+        links = re.findall(r'href="\?machine=([^"]+)" id="([^"]+)"', template)
+        self.assertGreater(len(links), 2)
+        for platform, machine in links:
+            directory = root / {"virt": ".", "k3-pico-itx": "k3"}.get(machine, machine)
+            directory.mkdir(exist_ok=True)
+            latest = dict(report("2026-12-25"), machine=machine)
+            (directory / "summary.json").write_bytes(json.dumps(latest).encode())
+        output = self.root / "site"
+        publish(root, output, "console.log(123)")
+        self.assertEqual((root / "index.html").read_text(encoding="utf-8"), template)
+        for platform, machine in links:
+            name = "index.html" if platform == "k3-board" else platform + ".html"
+            page = (output / name).read_text(encoding="utf-8")
+            self.assertIn('<script type="module">console.log(123)</script>', page)
+            self.assertNotIn('<link rel="stylesheet"', page)
+            self.assertNotIn("modulepreload", page)
+            self.assertNotIn("./rustsbi-logo.png", page)
+            self.assertNotIn('href="?machine=', page)
+            self.assertIn('href="./" data-platform="k3-board"', page)
+            self.assertIn('href="./virt.html" data-platform="virt"', page)
+            start = f'id="dashboard-summary" data-platform="{platform}">'
+            embedded = json.loads(page.split(start)[1].split("</script>")[0])
+            self.assertEqual(embedded["machine"], machine)
+            self.assertNotIn("defaultTrend", embedded)
+
+    def test_reject_mismatched_page_data(self):
+        latest = report("2026-12-25")
+        latest["previousDay"] = report("2026-12-24")
+        view = self.generate(latest)
+        with self.assertRaises(ValueError):
+            page_summary(self.root, "virt")
+        path = self.root / "trends" / (view["benchmarks"][0]["trend"] + ".json")
+        trend = json.loads(path.read_bytes())
+        trend["latestDay"] = "2026-12-24"
+        path.write_bytes(json.dumps(trend).encode())
+        with self.assertRaises(ValueError):
+            page_summary(self.root, "k1-board")
 
 
 if __name__ == "__main__":

@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="modulepreload" href="./metrics.js">
   <link rel="modulepreload" href="./charts.js">
-  <script src="./app.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#dashboard">跳到测试结果</a>
@@ -81,7 +80,10 @@
           </dl>
         </section>
 
-        <p class="notice" id="board-note" hidden></p>
+        <details class="measurement-details" id="board-details" hidden>
+          <summary>测量详情</summary>
+          <p id="board-note"></p>
+        </details>
 
         <section class="chart-overview" aria-labelledby="chart-heading">
           <div class="section-heading">
@@ -204,5 +206,6 @@
     </footer>
   </div>
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+  <script src="./app.js" type="module"></script>
 </body>
 </html>
