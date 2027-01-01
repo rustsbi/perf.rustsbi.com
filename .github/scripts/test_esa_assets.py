@@ -92,6 +92,12 @@ class AssetsTest(unittest.TestCase):
         build(self.site, self.esa)
         self.assertFalse((self.esa / "deployment.json").exists())
         self.assertEqual(len(list(self.esa.glob("*.html"))), len(pages))
+        for page in self.esa.glob("*.html"):
+            content = page.read_bytes()
+            for platform, _ in pages:
+                slug = "" if platform == build_dashboard.DEFAULT else platform
+                self.assertIn(f'href="./{slug}" data-platform="{platform}"'.encode(), content)
+            self.assertIn(b'href="./k1-board.html"', (self.site / page.name).read_bytes())
         self.assertEqual(len(list(self.esa.rglob("latest.json"))), len(pages))
         self.assertEqual([p.name for p in self.esa.rglob("*.tar.gz")], [f"{DAY}.tar.gz"])
         self.assertEqual(len(list(self.esa.rglob("trends/*.json"))), 2)

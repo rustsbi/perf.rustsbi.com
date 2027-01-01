@@ -84,7 +84,11 @@ def build(source, output):
         raise ValueError("missing dashboard links")
     for platform, machine, pending in links:
         page = page_name(platform)
-        shutil.copyfile(source / page, output / page)
+        # ESA redirects /name.html to /name. Keep the file and link to its final URL.
+        content = (source / page).read_bytes()
+        content = re.sub(rb'href="\./([a-z0-9-]+)\.html" data-platform=',
+                         rb'href="./\1" data-platform=', content)
+        (output / page).write_bytes(content)
         if not pending:
             directory = {"virt": ".", "k3-pico-itx": "k3"}.get(machine, machine)
             copy_dashboard(source / directory, output / directory, machine)
