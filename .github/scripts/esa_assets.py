@@ -8,8 +8,9 @@ from pathlib import Path
 import re
 import shutil
 
+import boot_routes
 import boot_summary
-from build_dashboard import page_name
+from build_dashboard import DEFAULT, page_name
 
 
 def copy_dashboard(source, dest, machine):
@@ -71,6 +72,7 @@ def build_boot(source, dest):
     raw = dest / "data.json"
     raw.write_bytes(boot_summary.encode(data))
     boot_summary.build(raw, dest / "summary.json", html=html)
+    boot_routes.write_pages(dest, clean_urls=True)
 
 
 def build(source, output):
@@ -82,16 +84,19 @@ def build(source, output):
     links = re.findall(r'data-platform="([a-z0-9-]+)" id="([a-z0-9-]+)"( data-pending="true")?', index)
     if not links:
         raise ValueError("missing dashboard links")
+    (output / "sbi").mkdir()
     for platform, machine, pending in links:
         page = page_name(platform)
         # ESA redirects /name.html to /name. Keep the file and link to its final URL.
         content = (source / page).read_bytes()
-        content = re.sub(rb'href="\./([a-z0-9-]+)\.html" data-platform=',
-                         rb'href="./\1" data-platform=', content)
+        content = re.sub(rb'href="/sbi/([a-z0-9-]+)\.html" data-platform=',
+                         rb'href="/sbi/\1" data-platform=', content)
         (output / page).write_bytes(content)
         if not pending:
             directory = {"virt": ".", "k3-pico-itx": "k3"}.get(machine, machine)
             copy_dashboard(source / directory, output / directory, machine)
+    for home in ("index.html", "sbi/index.html"):
+        shutil.copyfile(output / page_name(DEFAULT), output / home)
     build_boot(source / "boot", output / "boot")
 
 

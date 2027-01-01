@@ -91,13 +91,15 @@ class AssetsTest(unittest.TestCase):
         (self.site / "deployment.json").write_text("{}", encoding="utf-8")
         build(self.site, self.esa)
         self.assertFalse((self.esa / "deployment.json").exists())
-        self.assertEqual(len(list(self.esa.glob("*.html"))), len(pages))
-        for page in self.esa.glob("*.html"):
+        self.assertEqual([p.name for p in self.esa.glob("*.html")], ["index.html"])
+        self.assertEqual(len(list((self.esa / "sbi").glob("*.html"))), len(pages) + 1)
+        for home in ("index.html", "sbi/index.html"):
+            self.assertEqual((self.esa / home).read_bytes(), (self.esa / "sbi/k3-board.html").read_bytes())
+        for page in (self.esa / "sbi").glob("*.html"):
             content = page.read_bytes()
             for platform, _ in pages:
-                slug = "" if platform == build_dashboard.DEFAULT else platform
-                self.assertIn(f'href="./{slug}" data-platform="{platform}"'.encode(), content)
-            self.assertIn(b'href="./k1-board.html"', (self.site / page.name).read_bytes())
+                self.assertIn(f'href="/sbi/{platform}" data-platform="{platform}"'.encode(), content)
+            self.assertIn(b'href="/sbi/k1-board.html"', (self.site / "sbi" / page.name).read_bytes())
         self.assertEqual(len(list(self.esa.rglob("latest.json"))), len(pages))
         self.assertEqual([p.name for p in self.esa.rglob("*.tar.gz")], [f"{DAY}.tar.gz"])
         self.assertEqual(len(list(self.esa.rglob("trends/*.json"))), 2)

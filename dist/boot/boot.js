@@ -231,7 +231,13 @@ const early = {
   eic7700x: 'DDR 训练固件 → U-Boot proper（M 模式）', v821: 'E907 U-Boot → A27L2 启动桩',
   virt: 'QEMU MROM，未使用 U-Boot SPL',
 };
-const addr = (test, machine) => '?' + new URLSearchParams(machine ? { test, machine } : { test });
+const pages = JSON.parse(document.documentElement.dataset.bootPages);
+function addr(test, machine) {
+  // The unbuilt preview contains only index.html.
+  if (!pages) return '?' + new URLSearchParams(machine ? { test, machine } : { test });
+  const page = './' + (pages[machine] || '');
+  return test === Object.keys(report.tests)[0] ? page : page + '?' + new URLSearchParams({ test });
+}
 const buildLink = url => typeof url === 'string' && /^https:\/\/cnb\.cool\/rustsbi\/rustsbi\/-\/build\/logs\/[\w-]+$/.test(url);
 let report;
 
@@ -410,9 +416,14 @@ function versions(data, id) {
 function render(scroll = false) {
   const query = new URLSearchParams(location.search);
   const tests = report.tests;
-  const key = Object.hasOwn(tests, query.get('test')) ? query.get('test') : Object.keys(tests)[0];
+  const filename = location.pathname.split('/').at(-1);
+  const requested = pages ? Object.keys(pages).find(id => pages[id] === filename) : query.get('machine');
+  const routes = Object.keys(tests);
+  let key = Object.hasOwn(tests, query.get('test')) ? query.get('test') : routes[0];
+  if (requested && !tests[key].results[requested]?.stats) {
+    key = routes.find(k => tests[k].results[requested]?.stats) || key;
+  }
   const test = tests[key];
-  const requested = query.get('machine');
   const entries = Object.entries(test.results).sort(([a], [b]) => Object.keys(machines).indexOf(a) - Object.keys(machines).indexOf(b));
   const hardware = entries.filter(([id]) => id !== 'virt');
   const selected = entries.find(([id,d]) => id === requested && d.stats)?.[0]

@@ -321,7 +321,7 @@ function showReport(report) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(report.runDate) && capture === `raw/${report.runDate}.tar.gz`) {
     const download = byId('capture-download');
     const branch = v821 ? 'perf-avaota-f1-board-results' : board ? `perf-${machine}-results` : k3 ? 'perf-k3-results' : 'perf-results';
-    download.href = board && !build ? `./${machine}/${capture}` : 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/' + branch + '/' + capture;
+    download.href = board && !build ? `/${machine}/${capture}` : 'https://cnb.cool/rustsbi/rustsbi/-/git/raw/' + branch + '/' + capture;
     download.hidden = false;
   }
   showPreviousDay(report);
@@ -368,11 +368,10 @@ for (const button of document.querySelectorAll('[data-sort]')) {
 }
 
 const embedded = byId('dashboard-summary');
-const requested = new URLSearchParams(location.search).get('machine');
-const knownPlatform = requested && [...document.querySelectorAll('.platforms a')].some(
-  link => (link.dataset.platform ?? new URL(link.href).searchParams.get('machine')) === requested
-);
-const platform = knownPlatform ? requested : (embedded?.dataset.platform ?? 'k3-board');
+// Only an unbundled local preview needs to select a report from the query string.
+const requested = !embedded && new URLSearchParams(location.search).get('machine');
+const platform = embedded?.dataset.platform || (requested && [...document.querySelectorAll('.platforms a')]
+  .some(link => new URL(link.href).searchParams.get('machine') === requested) ? requested : 'k3-board');
 const k3 = platform === 'qemu-k3-pico-itx';
 const k1 = platform === 'k1-board';
 const rv32 = platform === 'f101-rv32-board';
@@ -385,13 +384,16 @@ const meles = platform === 'meles-board';
 const board = meles || v821 || k230 || d1 || eic || neko || k1 || platform === 'k3-board';
 const boardLabel = meles ? '玄铁 TH1520 实板 · Milk-V Meles' : v821 ? '全志 V821 实板 · Avaota F1' : k230 ? '嘉楠 K230 实板 · 01Studio CanMV CPU0' : d1 ? '全志 D1 实板 · LCPI D1 V1.3' : eic ? 'ESWIN EIC7700X 实板 · EBC7700' : neko ? `全志 F101 ${rv32 ? 'RV32' : 'RV64'} 实板 · Yuzuki Neko` : k1 ? 'SpacemiT K1 实板 · MUSE Card V20' : 'SpacemiT K3 实板';
 const machine = board ? platform : k3 ? 'k3-pico-itx' : 'virt';
-const dataRoot = board ? `./${machine}/` : k3 ? './k3/' : './';
+const dataRoot = board ? `/${machine}/` : k3 ? '/k3/' : '/';
 byId(machine).setAttribute('aria-current', 'page');
 byId('raw-report').href = dataRoot + 'latest.json';
+if (embedded && ['/', '/index.html', '/sbi/', '/sbi/index.html'].includes(location.pathname)) {
+  // The home document already contains this board. Do not request it a second time.
+  history.replaceState(null, '', byId(machine).href + location.hash);
+}
 
 async function loadReport() {
   if (embedded?.dataset.platform === platform) return JSON.parse(embedded.textContent);
-  // Old ?machine= bookmarks and unbundled local previews still use the JSON endpoint.
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
   try {

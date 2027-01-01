@@ -121,6 +121,7 @@ jobs:
           python3 .github/scripts/boot_report.py dist/boot/data.json
           python3 -B .github/scripts/test_boot_report.py
           python3 -B .github/scripts/test_boot_summary.py
+          python3 -B .github/scripts/test_boot_routes.py
           python3 -B .github/scripts/test_esa_assets.py
           python3 -B .github/scripts/boot_summary.py dist/boot/data.json dist/boot/summary.json \
             --html dist/boot/index.html

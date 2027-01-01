@@ -7,6 +7,8 @@ import re
 import shutil
 from pathlib import Path
 
+import boot_routes
+
 
 DEFAULT = "k3-board"
 LINK = re.compile(r'href="\?machine=([a-z0-9-]+)" id="([a-z0-9-]+)"')
@@ -14,7 +16,7 @@ ESCAPES = str.maketrans({ch: f"\\u{ord(ch):04x}" for ch in "<>&\u2028\u2029"})
 
 
 def page_name(platform):
-    return "index.html" if platform == DEFAULT else f"{platform}.html"
+    return f"sbi/{platform}.html"
 
 
 def inline_assets(root, bundle):
@@ -65,12 +67,12 @@ def build(root, output, bundle):
 
     def link(match):
         platform, machine = match.groups()
-        href = "./" if platform == DEFAULT else "./" + page_name(platform)
+        href = "/" + page_name(platform)
         return f'href="{href}" data-platform="{platform}" id="{machine}"'
 
     template = LINK.sub(link, template)
-    # Standalone files at the site root keep existing report and download URLs intact.
     shutil.copytree(root, output)
+    (output / "sbi").mkdir()
     for platform, machine in platforms:
         directory = root / {"virt": ".", "k3-pico-itx": "k3"}.get(machine, machine)
         pending = f'id="{machine}" data-pending="true"' in template
@@ -79,6 +81,10 @@ def build(root, output, bundle):
                 f'data-platform="{platform}">{content}</script>')
         page = template.replace("</body>", data + "\n</body>")
         (output / page_name(platform)).write_text(page, encoding="utf-8")
+    for home in ("index.html", "sbi/index.html"):
+        shutil.copyfile(output / page_name(DEFAULT), output / home)
+    if (output / "boot/summary.json").exists():
+        boot_routes.write_pages(output / "boot", clean_urls=False)
 
 
 if __name__ == "__main__":

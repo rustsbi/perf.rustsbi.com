@@ -136,19 +136,21 @@ class DashboardTest(unittest.TestCase):
         publish(root, output, "console.log(123)")
         self.assertEqual((root / "index.html").read_text(encoding="utf-8"), template)
         for platform, machine in links:
-            name = "index.html" if platform == "k3-board" else platform + ".html"
+            name = f"sbi/{platform}.html"
             page = (output / name).read_text(encoding="utf-8")
             self.assertIn('<script type="module">console.log(123)</script>', page)
             self.assertNotIn('<link rel="stylesheet"', page)
             self.assertNotIn("modulepreload", page)
             self.assertNotIn("./rustsbi-logo.png", page)
             self.assertNotIn('href="?machine=', page)
-            self.assertIn('href="./" data-platform="k3-board"', page)
-            self.assertIn('href="./virt.html" data-platform="virt"', page)
+            self.assertIn('href="/sbi/k3-board.html" data-platform="k3-board"', page)
+            self.assertIn('href="/sbi/virt.html" data-platform="virt"', page)
             start = f'id="dashboard-summary" data-platform="{platform}">'
             embedded = json.loads(page.split(start)[1].split("</script>")[0])
             self.assertEqual(embedded["machine"], machine)
             self.assertNotIn("defaultTrend", embedded)
+        for home in ("index.html", "sbi/index.html"):
+            self.assertEqual((output / home).read_bytes(), (output / "sbi/k3-board.html").read_bytes())
 
     def test_reject_mismatched_page_data(self):
         latest = report("2026-12-25")
