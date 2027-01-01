@@ -1,4 +1,5 @@
 import { createOverview } from './charts.js';
+import { unpack } from './inline-report.js';
 import {
   benchmarkKey, formatMeasurement, formatPercent, measurement, metricNames,
   roundedPercent, sameConfiguration,
@@ -368,6 +369,8 @@ for (const button of document.querySelectorAll('[data-sort]')) {
 }
 
 const embedded = byId('dashboard-summary');
+// The bundled page includes the logo only once, as its favicon.
+if (embedded) document.querySelector('.brand img').src = document.querySelector('link[rel="icon"]').href;
 // Only an unbundled local preview needs to select a report from the query string.
 const requested = !embedded && new URLSearchParams(location.search).get('machine');
 const platform = embedded?.dataset.platform || (requested && [...document.querySelectorAll('.platforms a')]
@@ -393,7 +396,7 @@ if (embedded && ['/', '/index.html', '/sbi/', '/sbi/index.html'].includes(locati
 }
 
 async function loadReport() {
-  if (embedded?.dataset.platform === platform) return JSON.parse(embedded.textContent);
+  if (embedded) return unpack(JSON.parse(embedded.textContent));
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
   try {

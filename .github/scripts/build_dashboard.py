@@ -8,6 +8,7 @@ import shutil
 from pathlib import Path
 
 import boot_routes
+from inline_report import pack
 
 
 DEFAULT = "k3-board"
@@ -26,6 +27,7 @@ def inline_assets(root, bundle):
         raise ValueError("unexpected closing tag in dashboard assets")
     logo = base64.b64encode((root / "rustsbi-logo.png").read_bytes()).decode("ascii")
     for tag, replacement in (
+        ('<img src="./rustsbi-logo.png"', '<img'),
         ('<link rel="stylesheet" href="./style.css">', f"<style>{css}</style>"),
         ('<link rel="modulepreload" href="./metrics.js">', ""),
         ('<link rel="modulepreload" href="./charts.js">', ""),
@@ -54,7 +56,7 @@ def page_summary(directory, machine):
             raise ValueError(f"wrong initial trend for {machine}")
         report["defaultTrend"] = trend
     # HTML parses raw script text before JSON.parse. Preserve arbitrary benchmark notes.
-    return json.dumps(report, ensure_ascii=False, allow_nan=False, separators=(",", ":")).translate(ESCAPES)
+    return json.dumps(pack(report), ensure_ascii=False, allow_nan=False, separators=(",", ":")).translate(ESCAPES)
 
 
 def build(root, output, bundle):

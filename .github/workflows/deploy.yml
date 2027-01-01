@@ -118,11 +118,13 @@ jobs:
         run: |
           set -euo pipefail
           python3 .github/scripts/test_dashboard.py
+          python3 -B .github/scripts/test_inline_report.py
           python3 .github/scripts/boot_report.py dist/boot/data.json
           python3 -B .github/scripts/test_boot_report.py
           python3 -B .github/scripts/test_boot_summary.py
           python3 -B .github/scripts/test_boot_routes.py
           python3 -B .github/scripts/test_esa_assets.py
+          npx --yes esbuild@0.28.2 dist/style.css --minify --charset=utf8 --outfile=dist/style.css --allow-overwrite
           python3 -B .github/scripts/boot_summary.py dist/boot/data.json dist/boot/summary.json \
             --html dist/boot/index.html
           history() {

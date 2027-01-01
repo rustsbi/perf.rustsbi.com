@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from build_dashboard import build as publish, page_summary
+from test_inline_report import unpack
 
 
 build = runpy.run_path(str(Path(__file__).with_name("build-history.py")))["main"]
@@ -111,7 +112,7 @@ class DashboardTest(unittest.TestCase):
         expected = self.generate(latest)
         encoded = page_summary(self.root, "k1-board")
         self.assertFalse(any(ch in encoded for ch in "<>&\u2028\u2029"))
-        embedded = json.loads(encoded)
+        embedded = unpack(json.loads(encoded))
         trend = embedded.pop("defaultTrend")
         self.assertEqual(embedded, expected)
         self.assertEqual(trend["benchmark"], ["base/get_spec_version", "op", 1])
@@ -142,11 +143,12 @@ class DashboardTest(unittest.TestCase):
             self.assertNotIn('<link rel="stylesheet"', page)
             self.assertNotIn("modulepreload", page)
             self.assertNotIn("./rustsbi-logo.png", page)
+            self.assertEqual(page.count("data:image/png;base64,"), 1)
             self.assertNotIn('href="?machine=', page)
             self.assertIn('href="/sbi/k3-board.html" data-platform="k3-board"', page)
             self.assertIn('href="/sbi/virt.html" data-platform="virt"', page)
             start = f'id="dashboard-summary" data-platform="{platform}">'
-            embedded = json.loads(page.split(start)[1].split("</script>")[0])
+            embedded = unpack(json.loads(page.split(start)[1].split("</script>")[0]))
             self.assertEqual(embedded["machine"], machine)
             self.assertNotIn("defaultTrend", embedded)
         for home in ("index.html", "sbi/index.html"):
