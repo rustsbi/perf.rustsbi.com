@@ -51,7 +51,7 @@ jobs:
               .schemaVersion == 1 and .machine == $machine and
               (.finishedAt | type == "string") and
               (((.buildUrl // "") | startswith("https://cnb.cool/rustsbi/rustsbi/-/build/logs/")) or
-               (($machine == "meles-board" or $machine == "k1-board" or $machine == "f101-board" or $machine == "f101-rv32-board" or $machine == "eic7700x-board") and .source == "ci1" and .buildUrl == null and
+               (($machine == "d1-board" or $machine == "meles-board" or $machine == "k1-board" or $machine == "f101-board" or $machine == "f101-rv32-board" or $machine == "eic7700x-board") and .source == "ci1" and .buildUrl == null and
                 .sampling.runs.opensbi.consoleReady == true and .sampling.runs.rustsbi.consoleReady == true and
                 .sampling.runs.opensbi.sha256.kernel == .sampling.runs.rustsbi.sha256.kernel)) and
               (.benchmarks | type == "array" and length > 0) and
